@@ -13,4 +13,6 @@ This is a **read-only historical guide**, not a current work-package registry, r
 
 - [Offline Discord mute review (October 14, 2026; PR #605)](offline-discord-mute-review-2026-10-14/README.md) — exact historical contract and handoff, original coordination additions, and the current paired implementation NO-GO track.
 
+- [Early cheat-tester and fake-base implementation reports](early-implementation-reports/README.md) - byte-identical ES-P10/P11 implementation evidence moved from the root reports directory; current acceptance is tracked separately.
+
 Use the [source catalog](../SOURCE-CATALOG.md) for the original 289-path inventory and subsequent content classifications, the [timeline](../TIMELINE.md) for selected milestones, and [cleanup issue #426](https://github.com/wsg138/EnthusiaStaff/issues/426) for current review decisions. Archive navigation does not authorize deleting originals or old Git branches.
