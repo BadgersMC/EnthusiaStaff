@@ -5,6 +5,16 @@
 
 **Latest verified source snapshot:** 2026-11-15, `main` at [`ac6c323`](https://github.com/wsg138/EnthusiaStaff/commit/ac6c323ce5eda0ff2ad04705936a256dbd01659a). The PR states and release blockers below were checked against GitHub on that date; they may change after this snapshot. The live EnthusiaStaff 0.1.1 deployment is distinct from the newer, uninstalled source changes and candidate builds.
 
+## November 30 checkpoint
+
+- Main snapshot [`78c8746c`](https://github.com/wsg138/EnthusiaStaff/commit/78c8746ceb209a7ec79bf2853dc856c17cb86edb): #851 merged after the exact pinned Leaf runtime downloaded successfully, with SHA-256 verification and full compatibility matrix intact. CI-only; CodeRabbit was skipped, so the one-line change was manually reviewed.
+- #848, #849 and #850 updated against the repaired main; exact new-head checks remain required.
+- #846 previous head `c7e8725d` passed hosted checks; follow-up `f3170760` strengthens the non-verified confirmed-alt automatic-revocation/reactivation test. Local compilation timed out; hosted validation remains required. #826 remains draft/NO-GO; #843 runtime feature-flag acceptance is separate.
+- Closed completed worker assignments #829-#834. Their audit findings, runtime blockers and implementation follow-ups remain tracked in #426, #835, #841, #842, #843, #826 and the original PRs.
+- Retired two unused remote refs with exact-head checks: `ai/moderation-active-sanction-rule-id` at `0c043cebefcabb44ea29518c52fcb3ba9049b35f` and `fix/spectator-self-gamemode-authority` at `65f3dd92883ff50f9249ae1b9eaf1f5cd62654ea`. Both tips are ancestors of main; neither was an open PR head/base, had historical PR head matches or recorded branch deployment/workflow runs. Remote deletions verified; source commits remain reachable. Retain artifact, production and integration refs pending further review.
+- Relocated ES-P10/P11 implementation reports to the [historical archive](../history/archive/early-implementation-reports/README.md), preserving exact Git blobs and updating both package references.
+- Six exact duplicate backup website images were identified, but preserved because the site is subject to the cross-repository mirror policy. No deployment, policy activation, live data or runtime configuration changes.
+
 ## November 28 checkpoint — current work
 
 - Current main snapshot: [`1f3e9407`](https://github.com/wsg138/EnthusiaStaff/commit/1f3e940749ce203126d1f6f5616a9427b834ea49); live installation not reverified. Documentation PR #836 is merged. 120 open PRs / 111 drafts in the November 28 GitHub listing; counts include stacked drafts and do not measure release readiness.
