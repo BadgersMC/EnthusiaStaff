@@ -15,4 +15,6 @@ This is a **read-only historical guide**, not a current work-package registry, r
 
 - [Early cheat-tester and fake-base implementation reports](early-implementation-reports/README.md) - byte-identical ES-P10/P11 implementation evidence moved from the root reports directory; current acceptance is tracked separately.
 
+- [DiscordSRV migration-period plan (October 6, 2026; PR #340)](discordsrv-migration-period-2026-10-06/README.md) - exact historical runbook, later safety guidance and current placeholder configuration reconciliation.
+
 Use the [source catalog](../SOURCE-CATALOG.md) for the original 289-path inventory and subsequent content classifications, the [timeline](../TIMELINE.md) for selected milestones, and [cleanup issue #426](https://github.com/wsg138/EnthusiaStaff/issues/426) for current review decisions. Archive navigation does not authorize deleting originals or old Git branches.
