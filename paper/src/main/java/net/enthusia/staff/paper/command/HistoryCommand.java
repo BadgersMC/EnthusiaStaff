@@ -29,6 +29,7 @@ import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.command.ConsoleCommandSender;
 import org.bukkit.command.TabCompleter;
+import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.jetbrains.annotations.NotNull;
 
@@ -119,7 +120,7 @@ public final class HistoryCommand implements CommandExecutor, TabCompleter {
             return;
         }
         if (resolution instanceof PlayerResolution.Ambiguous ambiguous) {
-            responses.send(sender, ambiguousIdentityLines(input, ambiguous));
+            responses.send(sender, ambiguousIdentityLines(input, ambiguous, sender instanceof Player));
             return;
         }
         PlayerResolution.Resolved resolved = (PlayerResolution.Resolved) resolution;
@@ -156,6 +157,7 @@ public final class HistoryCommand implements CommandExecutor, TabCompleter {
                     result,
                     active.historyTimezone(),
                     sensitive,
+                    sender instanceof Player,
                     new PlayerNames(players.get())
             ));
         } catch (IllegalArgumentException exception) {
@@ -165,16 +167,19 @@ public final class HistoryCommand implements CommandExecutor, TabCompleter {
         }
     }
 
-    private static List<Component> ambiguousIdentityLines(String input, PlayerResolution.Ambiguous ambiguous) {
+    private static List<Component> ambiguousIdentityLines(String input, PlayerResolution.Ambiguous ambiguous,
+                                                           boolean clickable) {
         List<Component> lines = new ArrayList<>();
         lines.add(StaffMessageStyle.header("EnthusiaStaff • Player Match"));
         lines.add(Component.text("Multiple historical identities match ", NamedTextColor.GRAY)
                 .append(StaffMessageStyle.player(input))
-                .append(Component.text(". Select a player:", NamedTextColor.GRAY)));
+                .append(Component.text(clickable ? ". Select a player:"
+                        : ". Retry with a current username or an exact UUID.", NamedTextColor.GRAY)));
         for (PlayerIdentity match : ambiguous.matches()) {
             lines.add(Component.text("  • ", NamedTextColor.DARK_GRAY)
                     .append(StaffMessageStyle.player(PlayerNames.label(match)))
-                    .append(Component.text(DETAIL_SEPARATOR + match.platform(), NamedTextColor.GRAY))
+                    .append(Component.text(DETAIL_SEPARATOR + match.platform()
+                            + DETAIL_SEPARATOR + "first seen " + match.firstSeenAt(), NamedTextColor.GRAY))
                     .clickEvent(ClickEvent.runCommand("/history " + match.playerId())));
         }
         if (ambiguous.truncated()) {
@@ -189,6 +194,7 @@ public final class HistoryCommand implements CommandExecutor, TabCompleter {
             ModerationHistoryPage page,
             ZoneId timezone,
             boolean sensitive,
+            boolean clickable,
             Function<java.util.UUID, String> names
     ) {
         List<Component> lines = new ArrayList<>();
@@ -204,8 +210,11 @@ public final class HistoryCommand implements CommandExecutor, TabCompleter {
         DateTimeFormatter formatter = ModerationTimestampFormatter.inZone(timezone);
         page.entries().forEach(entry -> lines.add(formatEntry(entry, formatter, sensitive, names)));
         if (page.page() < page.totalPages()) {
-            lines.add(StaffMessageStyle.command("Next page")
-                    .clickEvent(ClickEvent.runCommand("/history " + identity.playerId() + " " + (page.page() + 1))));
+            int nextPage = page.page() + 1;
+            String selector = PlayerNames.UNKNOWN_PLAYER.equals(currentName) ? "<same player>" : currentName;
+            String label = clickable ? "Next page" : "Next page  /history " + selector + " " + nextPage;
+            lines.add(StaffMessageStyle.command(label)
+                    .clickEvent(ClickEvent.runCommand("/history " + identity.playerId() + " " + nextPage)));
         }
         return List.copyOf(lines);
     }

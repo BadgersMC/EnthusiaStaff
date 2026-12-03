@@ -83,6 +83,15 @@ final class DiscordEventRendererTest {
     }
 
     @Test
+    void punishmentIdentifiesAnUnresolvedStaffActorWhenRankIsPresent() {
+        String actorId = "8667ba71-b85a-4004-af54-457a9734eed7";
+        String rendered = renderer.render(message(PUNISHMENTS, "PUNISHMENT_CREATED",
+                "{\"actorName\":\"" + actorId + "\",\"actorRank\":\"ADMIN\"}"));
+        assertTrue(rendered.contains("actor=Unknown player (Admin)"));
+        assertFalse(rendered.contains(actorId));
+    }
+
+    @Test
     void punishmentArraysAreBoundedAndNestedValuesAreWithheld() {
         String rendered = renderer.render(message(
                 PUNISHMENTS,

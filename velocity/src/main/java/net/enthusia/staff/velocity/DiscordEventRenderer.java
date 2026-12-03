@@ -157,13 +157,17 @@ final class DiscordEventRenderer {
     }
 
     private String staffLabel(JsonNode payload) {
-        String name = PlayerNames.display(firstText(payload, "actorName"));
-        if (PlayerNames.UNKNOWN_PLAYER.equals(name)) {
-            String actorId = firstText(payload, "actorId");
-            name = actorId.isEmpty() ? "" : currentPlayerName(actorId);
-        }
+        String recordedName = firstText(payload, "actorName");
+        String actorId = firstText(payload, "actorId");
         String rank = firstText(payload, "actorRank");
-        return name.isBlank() || rank.isEmpty() ? name : name + " (" + ReportReasonLabel.display(rank) + ")";
+        if (recordedName.isEmpty() && actorId.isEmpty() && rank.isEmpty()) {
+            return "";
+        }
+        String name = PlayerNames.display(recordedName);
+        if (PlayerNames.UNKNOWN_PLAYER.equals(name) && !actorId.isEmpty()) {
+            name = currentPlayerName(actorId);
+        }
+        return rank.isEmpty() ? name : name + " (" + ReportReasonLabel.display(rank) + ")";
     }
 
     private static String punishmentOutcome(JsonNode payload) {

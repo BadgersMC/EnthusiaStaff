@@ -11,6 +11,7 @@ import java.util.UUID;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.RejectedExecutionException;
 import java.util.function.Supplier;
+import java.util.function.Function;
 import java.util.logging.Level;
 import net.enthusia.staff.common.CaseId;
 import net.enthusia.staff.domain.auth.Actor;
@@ -158,18 +159,30 @@ public final class CaseCommand implements CommandExecutor {
                 responses.send(sender, Component.text("That case does not exist."));
                 return;
             }
-            responses.send(sender, render(loaded.orElseThrow(), active, sensitive, new PlayerNames(players.get())));
+            responses.send(sender, render(loaded.orElseThrow(), active, sensitive, casePlayerNames()));
         } catch (RuntimeException exception) {
             plugin.getLogger().log(Level.WARNING, "Sanitized case history query failed for " + caseId, exception);
             responses.send(sender, Component.text("Case history could not be loaded; see the server log."));
         }
     }
 
+    private Function<UUID, String> casePlayerNames() {
+        PlayerNames names = new PlayerNames(players.get());
+        return playerId -> {
+            try {
+                return names.apply(playerId);
+            } catch (RuntimeException failure) {
+                plugin.getLogger().log(Level.FINE, "Case player name lookup failed", failure);
+                return PlayerNames.UNKNOWN_PLAYER;
+            }
+        };
+    }
+
     private static List<Component> render(
             CaseHistoryDetail detail,
             ModerationFeatureSettings settings,
             boolean sensitive,
-            PlayerNames names
+            Function<UUID, String> names
     ) {
         CaseReview review = detail.caseReview();
         DateTimeFormatter formatter = ModerationTimestampFormatter.inZone(settings.historyTimezone());
@@ -186,7 +199,7 @@ public final class CaseCommand implements CommandExecutor {
             List<Component> lines,
             CaseReview review,
             DateTimeFormatter formatter,
-            PlayerNames names
+            Function<UUID, String> names
     ) {
         lines.add(Component.text(
                 "Case " + review.caseId().value() + " | subject "
@@ -212,7 +225,7 @@ public final class CaseCommand implements CommandExecutor {
     }
 
     private static void appendSensitive(List<Component> lines, CaseReview review, boolean sensitive,
-                                        PlayerNames names) {
+                                        Function<UUID, String> names) {
         if (!sensitive) {
             return;
         }
@@ -254,7 +267,7 @@ public final class CaseCommand implements CommandExecutor {
             List<ModerationHistoryEntry> timeline,
             DateTimeFormatter formatter,
             boolean sensitive,
-            PlayerNames names
+            Function<UUID, String> names
     ) {
         lines.add(Component.text("Timeline:"));
         for (ModerationHistoryEntry entry : timeline) {
@@ -266,7 +279,7 @@ public final class CaseCommand implements CommandExecutor {
             ModerationHistoryEntry entry,
             DateTimeFormatter formatter,
             boolean sensitive,
-            PlayerNames names
+            Function<UUID, String> names
     ) {
         StringBuilder line = new StringBuilder(128)
                 .append("- ")
@@ -296,7 +309,7 @@ public final class CaseCommand implements CommandExecutor {
         return line.toString();
     }
 
-    private static String actorName(Optional<String> recordedName, Optional<UUID> id, PlayerNames names) {
+    private static String actorName(Optional<String> recordedName, Optional<UUID> id, Function<UUID, String> names) {
         return recordedName.map(PlayerNames::display).filter(name -> !PlayerNames.UNKNOWN_PLAYER.equals(name))
                 .orElseGet(() -> id.map(names).orElse(PlayerNames.UNKNOWN_PLAYER));
     }

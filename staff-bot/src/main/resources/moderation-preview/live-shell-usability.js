@@ -25,7 +25,7 @@ function hardenedRenderTargetHeader() {
     statusBadge(identity.linkState || 'Link state not provided', 'neutral'));
   const technical = element('details', {className:'technical-meta'},
     element('summary', {text:'Technical IDs'}),
-    element('div', {text:`Discord ${identity.discordId} · Minecraft ${identity.minecraft}`}));
+    element('div', {text:`Discord ${identity.discordId}`}));
   const targetIdentity = element('div', {className:'target-identity'},
     identityLine, element('div', {className:'target-subline', text:linkedIdentitySummary()}), technical);
   const actions = element('div', {className:'target-actions'},

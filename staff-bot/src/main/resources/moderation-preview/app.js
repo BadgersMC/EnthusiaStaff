@@ -17,7 +17,7 @@ function renderTargetHeader() {
     statusBadge('Java + Bedrock linked', 'neutral'));
   const technical = element('details', {className: 'technical-meta'},
     element('summary', {text: 'Technical IDs'}),
-    element('div', {text: `Discord ${identity.discordId} · Minecraft ${identity.minecraft}`}));
+    element('div', {text: `Discord ${identity.discordId}`}));
   const targetIdentity = element('div', {className: 'target-identity'},
     identityLine,
     element('div', {className: 'target-subline', text: `@${identity.username} • ${identity.minecraft} • ${identity.alts.length} linked alt`}),

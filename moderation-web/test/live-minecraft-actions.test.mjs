@@ -30,6 +30,7 @@ function runtime(request) {
     }
   });
   context.window = context;
+  vm.runInContext(identitySource,context);
   vm.runInContext(source,context);
   context.renderMinecraftPunishment = () => {};
   context.fixture = {target:'KnownPlayer',reason:'chat.spam',explanation:'Reviewed evidence',prepared:null,result:null,busy:false,uncertain:false};
@@ -39,7 +40,7 @@ function runtime(request) {
 
 test('Minecraft confirmation uses the prepared UUID and cannot change its configured intent', async () => {
   const calls = [];
-  const prepared = {targetId:'11111111-2222-4333-8444-555555555555',confirmationId:'22222222-2222-4333-8444-555555555555'};
+  const prepared = {targetName:'KnownPlayer',targetId:'11111111-2222-4333-8444-555555555555',confirmationId:'22222222-2222-4333-8444-555555555555'};
   const context = runtime(async (operation,input) => {
     calls.push({operation,input});
     return operation === 'prepare' ? prepared : {state:'APPLIED',caseId:'CASE-1'};
@@ -55,6 +56,17 @@ test('Minecraft confirmation uses the prepared UUID and cannot change its config
   assert.equal(context.fixture.result.caseId,'CASE-1');
 });
 
+test('an unnamed prepared player cannot be confirmed from the web panel', async () => {
+  let requested = false;
+  const context = runtime(async () => { requested = true; });
+  context.fixture.prepared = {
+    targetName:'Unknown player',targetId:'11111111-2222-4333-8444-555555555555',
+    confirmationId:'22222222-2222-4333-8444-555555555555'
+  };
+  await context.performMinecraftAction('confirm');
+  assert.equal(requested,false);
+});
+
 test('uncertain confirmation retains its draft for status recovery and blocks overlapping calls', async () => {
   let release;
   let calls = 0;
@@ -66,7 +78,7 @@ test('uncertain confirmation retains its draft for status recovery and blocks ov
     }
     return {state:'APPLIED',caseId:'CASE-2'};
   });
-  context.fixture.prepared = {targetId:'11111111-2222-4333-8444-555555555555',confirmationId:'22222222-2222-4333-8444-555555555555'};
+  context.fixture.prepared = {targetName:'KnownPlayer',targetId:'11111111-2222-4333-8444-555555555555',confirmationId:'22222222-2222-4333-8444-555555555555'};
   const confirmation = context.performMinecraftAction('confirm');
   await context.performMinecraftAction('confirm');
   assert.equal(calls,1);

@@ -226,9 +226,18 @@ public final class SanctionChangeGuiController implements Listener {
             return true;
         }
         openState(viewer, new SanctionChangeGuiState.Actions(
-                viewer.getUniqueId(), commandName, new PlayerNames(players.get()).apply(targetId), review, Optional.empty()
+                viewer.getUniqueId(), commandName, directCaseTargetName(targetId), review, Optional.empty()
         ));
         return true;
+    }
+
+    private String directCaseTargetName(UUID targetId) {
+        try {
+            return new PlayerNames(players.get()).apply(targetId);
+        } catch (RuntimeException failure) {
+            plugin.getLogger().log(Level.FINE, "Sanction case player name lookup failed", failure);
+            return PlayerNames.UNKNOWN_PLAYER;
+        }
     }
 
     private void openPlayerTarget(
