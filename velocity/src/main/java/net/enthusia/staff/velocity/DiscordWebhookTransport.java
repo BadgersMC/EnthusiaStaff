@@ -1,6 +1,7 @@
 package net.enthusia.staff.velocity;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import java.io.IOException;
 import java.net.URI;
@@ -8,6 +9,9 @@ import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.time.Duration;
+import java.time.Instant;
+import java.time.format.DateTimeParseException;
+import net.enthusia.staff.domain.report.ReportReasonLabel;
 
 @FunctionalInterface
 interface DiscordWebhookTransport {
@@ -131,6 +135,10 @@ interface DiscordWebhookTransport {
             appendConfiguredStaffRoleMention(body, mentions, route, allowRolePing);
             var embeds = body.putArray("embeds");
             ObjectNode embed = embeds.addObject();
+            if ("punishments".equals(route.destination())) {
+                buildPunishmentEmbed(embed, lines);
+                return body;
+            }
             boolean report = "reports".equals(route.destination());
             embed.put("title", report ? reportTitle(lines[0]) : prettyTitle(lines[0]));
             embed.put("color", report ? reportColor(lines[0]) : color(route.destination()));
@@ -155,6 +163,72 @@ interface DiscordWebhookTransport {
                 field.put("inline", report ? reportCompact(name) : isCompact(name));
             }
             return body;
+        }
+
+        private static void buildPunishmentEmbed(ObjectNode embed, String[] lines) {
+            embed.put("title", punishmentTitle(lines[0]));
+            embed.put("color", color("punishments"));
+            var fields = embed.putArray("fields");
+            for (int index = 1; index < lines.length; index++) {
+                int separator = lines[index].indexOf('=');
+                if (separator < 1 || separator == lines[index].length() - 1) {
+                    continue;
+                }
+                String value = lines[index].substring(separator + 1);
+                switch (lines[index].substring(0, separator)) {
+                    case "player" -> embed.putObject("author").put("name", value);
+                    case "reason" -> embed.put("description", value);
+                    case "outcome" -> fields.addObject()
+                            .put("name", "Outcome").put("value", value).put("inline", true);
+                    case "actor" -> fields.addObject()
+                            .put("name", "Staff").put("value", value).put("inline", true);
+                    case "ends" -> addExpirationField(fields, value);
+                    case "avatarId" -> addPlayerAvatar(embed, value);
+                    case "when" -> addEventTimestamp(embed, value);
+                    default -> { }
+                }
+            }
+        }
+
+        private static String punishmentTitle(String eventType) {
+            return switch (eventType) {
+                case "PUNISHMENT_CREATED" -> "Punishment issued";
+                case "PUNISHMENT_REQUEST_SUBMITTED" -> "Punishment request submitted";
+                case "PUNISHMENT_REQUEST_CLAIMED" -> "Punishment request claimed";
+                case "PUNISHMENT_REQUEST_APPROVED" -> "Punishment request approved";
+                case "PUNISHMENT_REQUEST_DENIED" -> "Punishment request denied";
+                case "PUNISHMENT_REQUEST_EXPIRED" -> "Punishment request expired";
+                case "PUNISHMENT_REQUEST_FULFILLED_EXTERNALLY" -> "Punishment request fulfilled externally";
+                case "PLAYER_FROZEN" -> "Player frozen";
+                case "PLAYER_UNFROZEN" -> "Player unfrozen";
+                case "SANCTION_CHANGED" -> "Punishment updated";
+                case "SANCTION_INHERITED" -> "Punishment inherited";
+                case "ALT_SANCTION_EXEMPTION" -> "Punishment exemption";
+                default -> ReportReasonLabel.display(eventType);
+            };
+        }
+
+        private static void addPlayerAvatar(ObjectNode embed, String id) {
+            if (id.matches("[0-9a-f]{32}")) {
+                embed.putObject("thumbnail").put("url", "https://mc-heads.net/avatar/" + id + "/64");
+            }
+        }
+
+        private static void addExpirationField(ArrayNode fields, String raw) {
+            try {
+                long epochSeconds = Instant.parse(raw).getEpochSecond();
+                fields.addObject().put("name", "Ends").put("value", "<t:" + epochSeconds + ":f>").put("inline", true);
+            } catch (DateTimeParseException invalid) {
+                // A malformed legacy expiration does not belong in the card.
+            }
+        }
+
+        private static void addEventTimestamp(ObjectNode embed, String raw) {
+            try {
+                embed.put("timestamp", Instant.parse(raw).toString());
+            } catch (DateTimeParseException invalid) {
+                // A display timestamp is optional.
+            }
         }
 
         private void appendConfiguredStaffRoleMention(

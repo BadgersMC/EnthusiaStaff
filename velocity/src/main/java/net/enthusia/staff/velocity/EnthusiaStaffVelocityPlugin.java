@@ -468,7 +468,7 @@ public final class EnthusiaStaffVelocityPlugin {
     private void initializeStorageResources(VelocityConfiguration loaded, MariaDbRuntime runtime) {
         initializeNetworkIdentity(loaded, runtime.networkIdentityStore());
         initializeChannel(loaded, runtime.networkOutboxStore());
-        initializeDiscord(loaded, runtime.discordOutboxStore());
+        initializeDiscord(loaded, runtime.discordOutboxStore(), runtime.playerDirectory());
         initializeWebsiteApi(loaded, runtime);
     }
 
@@ -968,7 +968,9 @@ public final class EnthusiaStaffVelocityPlugin {
         );
     }
 
-    private void initializeDiscord(VelocityConfiguration loaded, DiscordOutboxStore store) {
+    private void initializeDiscord(
+            VelocityConfiguration loaded, DiscordOutboxStore store, PlayerDirectory players
+    ) {
         if (!loaded.discordEnabled()) {
             logger.warn("Discord outbox delivery is disabled; events remain durable in MariaDB");
             return;
@@ -984,7 +986,8 @@ public final class EnthusiaStaffVelocityPlugin {
                 loaded.discordMaximumAttempts(),
                 loaded.discordFailureThreshold(),
                 Duration.ofSeconds(loaded.discordCircuitOpenSeconds()),
-                Duration.ofMillis(loaded.discordRequestTimeoutMillis())
+                Duration.ofMillis(loaded.discordRequestTimeoutMillis()),
+                players
         );
         worker.start();
         discordOutboxWorker = worker;
