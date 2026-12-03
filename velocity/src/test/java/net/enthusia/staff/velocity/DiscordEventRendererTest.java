@@ -83,6 +83,15 @@ final class DiscordEventRendererTest {
     }
 
     @Test
+    void punishmentIdentifiesAnUnresolvedStaffActorWhenRankIsPresent() {
+        String actorId = "8667ba71-b85a-4004-af54-457a9734eed7";
+        String rendered = renderer.render(message(PUNISHMENTS, "PUNISHMENT_CREATED",
+                "{\"actorName\":\"" + actorId + "\",\"actorRank\":\"ADMIN\"}"));
+        assertTrue(rendered.contains("actor=Unknown player (Admin)"));
+        assertFalse(rendered.contains(actorId));
+    }
+
+    @Test
     void punishmentArraysAreBoundedAndNestedValuesAreWithheld() {
         String rendered = renderer.render(message(
                 PUNISHMENTS,
@@ -150,7 +159,8 @@ final class DiscordEventRendererTest {
         assertFalse(punishment.contains("private-sanction"));
         assertFalse(punishment.contains("relationshipState"));
         String alert = renderer.render(message(ALERTS, "ALT_EVASION_REVIEW", payload));
-        assertTrue(alert.contains("sourcePlayerId=private-source"));
+        assertTrue(alert.contains("sourcePlayerName=Unknown player"));
+        assertFalse(alert.contains("private-source"));
         assertTrue(alert.contains("relationshipState=CONFIRMED_ALT"));
     }
 
@@ -167,6 +177,21 @@ final class DiscordEventRendererTest {
     }
 
     @Test
+    void alertAndStaffLogShowNamesWithoutPlayerIdentifiers() {
+        UUID id = UUID.fromString("8667ba71-b85a-4004-af54-457a9734eed7");
+        DiscordEventRenderer resolved = new DiscordEventRenderer(key -> Optional.of(
+                identity(id, "Alex", PlayerPlatform.JAVA)));
+        String payload = "{\"targetId\":\"" + id + "\",\"staffId\":\"" + id + "\","
+                + "\"actorId\":\"" + id + "\"}";
+
+        for (String destination : new String[]{ALERTS, STAFF_LOGS}) {
+            String rendered = resolved.render(message(destination, "ALT_EVASION_REVIEW", payload));
+            assertTrue(rendered.contains("targetName=Alex"));
+            assertFalse(rendered.contains(id.toString()));
+        }
+    }
+
+    @Test
     void altReviewAlertShowsEvidenceCategoryWithoutRawNetworkAddress() {
         String rendered = renderer.render(message(
                 ALERTS, "ALT_EVASION_REVIEW",
@@ -175,7 +200,8 @@ final class DiscordEventRendererTest {
                         + "\"confidencePolicyGrade\":0.25,\"trigger\":\"JOIN\","
                         + "\"rawIp\":\"private-address\",\"caseId\":\"case-7\"}"
         ));
-        assertTrue(rendered.contains("relatedPlayerId=sanctioned"));
+        assertTrue(rendered.contains("relatedPlayerName=Unknown player"));
+        assertFalse(rendered.contains("relatedPlayerId="));
         assertTrue(rendered.contains("trigger=JOIN"));
         assertTrue(rendered.contains("confidencePolicyGrade=0.25"));
         assertFalse(rendered.contains("private-address"));

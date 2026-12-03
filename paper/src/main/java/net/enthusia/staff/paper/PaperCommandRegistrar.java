@@ -387,7 +387,7 @@ final class PaperCommandRegistrar {
         bindCompleting("history", history, history);
         CaseCommand caseCommand = new CaseCommand(
                 plugin(), cases, dependencies.integrations().confiscation(), histories,
-                moderationSettings::current, activeAuthorization, workers()
+                moderationSettings::current, players, activeAuthorization, workers()
         );
         InventoryRecoveryCoordinator recovery = new InventoryRecoveryCoordinator(
                 clock(), storage(PaperStorageBindings::inventoryRecoveryStore), activeAuthorization

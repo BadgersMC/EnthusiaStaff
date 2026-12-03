@@ -25,7 +25,7 @@ final class AltRelationshipPresentation {
             boolean linkedAccountsAvailable,
             List<AltRelationshipSummary> relationships
     ) {
-        return render(target, linkedAccounts, linkedAccountsAvailable, relationships, PlayerNames::unknown);
+        return render(target, linkedAccounts, linkedAccountsAvailable, relationships, ignored -> PlayerNames.UNKNOWN_PLAYER);
     }
 
     static List<Component> render(

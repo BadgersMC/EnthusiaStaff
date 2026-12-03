@@ -1,5 +1,6 @@
 package net.enthusia.staff.paper.sanction;
 
+import net.enthusia.staff.domain.player.PlayerNames;
 import net.enthusia.staff.paper.presentation.StaffMessageStyle;
 import io.papermc.paper.event.player.AsyncChatEvent;
 import java.time.Clock;
@@ -225,9 +226,18 @@ public final class SanctionChangeGuiController implements Listener {
             return true;
         }
         openState(viewer, new SanctionChangeGuiState.Actions(
-                viewer.getUniqueId(), commandName, targetId.toString(), review, Optional.empty()
+                viewer.getUniqueId(), commandName, directCaseTargetName(targetId), review, Optional.empty()
         ));
         return true;
+    }
+
+    private String directCaseTargetName(UUID targetId) {
+        try {
+            return new PlayerNames(players.get()).apply(targetId);
+        } catch (RuntimeException failure) {
+            plugin.getLogger().log(Level.FINE, "Sanction case player name lookup failed", failure);
+            return PlayerNames.UNKNOWN_PLAYER;
+        }
     }
 
     private void openPlayerTarget(
@@ -237,7 +247,7 @@ public final class SanctionChangeGuiController implements Listener {
             CaseReviewStore reviewStore,
             CaseLookup caseLookup
     ) {
-        String targetLabel = target.currentUsername().orElse(target.playerId().toString());
+        String targetLabel = PlayerNames.label(target);
         if (REMOVE_PUNISHMENT_COMMAND.equals(commandName)) {
             openRemovalCases(viewer, commandName, target, targetLabel, reviewStore);
             return;

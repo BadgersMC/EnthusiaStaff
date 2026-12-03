@@ -1,5 +1,6 @@
 package net.enthusia.staff.paper.command;
 
+import net.enthusia.staff.domain.player.PlayerNames;
 import java.time.Clock;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
@@ -29,7 +30,7 @@ final class InspectFreezeSection {
     }
 
     List<Component> render(UUID playerId, boolean canManage) {
-        return render(playerId, canManage, net.enthusia.staff.domain.player.PlayerNames::unknown);
+        return render(playerId, canManage, ignored -> PlayerNames.UNKNOWN_PLAYER);
     }
 
     List<Component> render(UUID playerId, boolean canManage,
