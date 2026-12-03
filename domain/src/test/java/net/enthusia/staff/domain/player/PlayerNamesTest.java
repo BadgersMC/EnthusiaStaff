@@ -32,15 +32,17 @@ class PlayerNamesTest {
     }
 
     @Test
-    void missingOrBlankNamesKeepDistinctExplicitUnknownIdentities() {
+    void missingOrBlankNamesUseAReadableFallbackWithoutIdentifiers() {
         UUID first = UUID.randomUUID();
         UUID second = UUID.randomUUID();
         PlayerNames labels = new PlayerNames(directory(input -> Optional.of(
                 identity(UUID.fromString(input), Optional.of(" ")))));
-        assertEquals("Unknown player (" + first + ")", labels.apply(first));
-        assertEquals("Unknown player (" + second + ")", labels.apply(second));
-        assertEquals(PlayerNames.unknown(first), new PlayerNames(null).apply(first));
-        assertEquals(PlayerNames.unknown(first), new PlayerNames(directory(input -> Optional.empty())).apply(first));
+        assertEquals("Unknown player", labels.apply(first));
+        assertEquals("Unknown player", labels.apply(second));
+        assertEquals(PlayerNames.UNKNOWN_PLAYER, new PlayerNames(null).apply(first));
+        assertEquals(PlayerNames.UNKNOWN_PLAYER, PlayerNames.display(first.toString()));
+        assertEquals("*BedrockUser", PlayerNames.display("*BedrockUser"));
+        assertEquals(PlayerNames.UNKNOWN_PLAYER, new PlayerNames(directory(input -> Optional.empty())).apply(first));
     }
 
     @Test

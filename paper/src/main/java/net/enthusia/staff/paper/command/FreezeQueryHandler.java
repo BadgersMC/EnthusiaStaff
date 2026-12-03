@@ -15,6 +15,7 @@ import net.enthusia.staff.domain.player.PlayerResolution;
 import net.enthusia.staff.domain.ports.FreezeStore;
 import net.enthusia.staff.domain.ports.PlayerDirectory;
 import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.event.ClickEvent;
 import org.bukkit.command.CommandSender;
 
 final class FreezeQueryHandler {
@@ -104,12 +105,13 @@ final class FreezeQueryHandler {
             PlayerResolution.Ambiguous ambiguous
     ) {
         List<Component> lines = new ArrayList<>();
-        lines.add(Component.text("The name '" + input + "' matches more than one player. Use an exact UUID:"));
+        lines.add(Component.text("The name '" + input + "' matches more than one player. Select a player:"));
         for (PlayerIdentity match : ambiguous.matches()) {
-            lines.add(Component.text("- " + identityLabel(match) + " (" + match.playerId() + ")"));
+            lines.add(Component.text("- " + identityLabel(match) + " | " + match.platform())
+                    .clickEvent(ClickEvent.runCommand("/freeze status " + match.playerId())));
         }
         if (ambiguous.truncated()) {
-            lines.add(Component.text("Additional matches exist; use an exact UUID."));
+            lines.add(Component.text("Additional matches exist. Search by a current username."));
         }
         return List.copyOf(lines);
     }

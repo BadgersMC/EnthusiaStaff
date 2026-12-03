@@ -4,6 +4,18 @@ import {readFile} from 'node:fs/promises';
 import vm from 'node:vm';
 
 const source = await readFile(new URL('../../staff-bot/src/main/resources/moderation-preview/live-minecraft-actions.js',import.meta.url),'utf8');
+const identitySource = await readFile(new URL('../../staff-bot/src/main/resources/moderation-preview/real-data.js',import.meta.url),'utf8');
+
+test('linked accounts render usernames and keep legacy UUID labels out of the display', () => {
+  const context = vm.createContext({});
+  vm.runInContext(identitySource,context);
+  const playerId = '11111111-2222-4333-8444-555555555555';
+  assert.equal(context.linkedAccountName({playerId,username:'KnownPlayer'}),'KnownPlayer');
+  assert.equal(context.linkedAccountName({playerId,username:'*BedrockPlayer'}),'*BedrockPlayer');
+  assert.equal(context.linkedAccountName({playerId,username:playerId}),'Unknown player');
+  assert.equal(context.linkedAccountName({playerId}),'Unknown player');
+});
+
 function runtime(request) {
   const nodes = new Map();
   const context = vm.createContext({

@@ -406,7 +406,6 @@ final class PunishmentGuiRenderer {
         lore.add(booleanLine("Online", online));
         lore.add(Component.text("Last seen: " + formatInstant(state.target().lastSeenAt(), state.overview()),
                 NamedTextColor.GRAY));
-        lore.add(Component.text("ID: " + state.target().playerId(), NamedTextColor.DARK_GRAY));
         return playerHead(
                 state.target().playerId(),
                 targetName(state.target()),
@@ -772,7 +771,6 @@ final class PunishmentGuiRenderer {
                     NamedTextColor.WHITE,
                     List.of(
                             booleanLine("Online", true),
-                            Component.text(target.getUniqueId().toString(), NamedTextColor.DARK_GRAY),
                             Component.text("Click to open punishment categories.", NamedTextColor.YELLOW)
                     )
             ));

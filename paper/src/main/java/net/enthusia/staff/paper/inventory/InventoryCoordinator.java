@@ -1,5 +1,6 @@
 package net.enthusia.staff.paper.inventory;
 
+import net.enthusia.staff.domain.player.PlayerNames;
 import io.papermc.paper.threadedregions.scheduler.ScheduledTask;
 import java.time.Clock;
 import java.time.Duration;
@@ -755,7 +756,7 @@ public final class InventoryCoordinator implements Listener, InventoryLockServic
             ModerationInventoryHolder holder = new ModerationInventoryHolder(
                     viewer.getUniqueId(),
                     target.playerId(),
-                    target.currentUsername().orElse(target.playerId().toString()),
+                    PlayerNames.label(target),
                     kind,
                     offline,
                     observation,

@@ -11,6 +11,7 @@ import java.util.UUID;
 import java.util.function.Function;
 import net.enthusia.staff.domain.discord.DiscordOutboxMessage;
 import net.enthusia.staff.domain.player.PlayerIdentity;
+import net.enthusia.staff.domain.player.PlayerNames;
 import net.enthusia.staff.domain.player.PlayerPlatform;
 import net.enthusia.staff.domain.report.ReportReasonLabel;
 
@@ -24,6 +25,14 @@ final class DiscordEventRenderer {
     private static final String PUNISHMENTS = "punishments";
     private static final String TARGET_ID = "targetId";
     private static final String STATE = "state";
+    private static final Map<String, String> PLAYER_FIELDS = Map.of(
+            TARGET_ID, "targetName",
+            "actorId", "actorName",
+            "staffId", "staffName",
+            "relatedPlayerId", "relatedPlayerName",
+            "sourcePlayerId", "sourcePlayerName",
+            "requesterId", "requesterName"
+    );
     private static final Map<String, List<String>> ALLOWED_FIELDS = Map.of(
             PUNISHMENTS, List.of(),
             "reports", List.of("reportId", "targetName", "reporterName", "reasonId", "serverId", "status", STATE),
@@ -76,11 +85,7 @@ final class DiscordEventRenderer {
             JsonNode value = payload.get(field);
             String safe = safeValue(value);
             if (safe != null) {
-                if ("reports".equals(message.destination()) && "reasonId".equals(field)) {
-                    appendField(rendered, "reason", ReportReasonLabel.display(safe));
-                } else {
-                    appendField(rendered, field, safe);
-                }
+                appendEventField(rendered, message.destination(), field, safe);
             }
         }
         if ("PUNISHMENT_APPROVAL_REQUIRED".equals(message.eventType())) {
@@ -93,11 +98,29 @@ final class DiscordEventRenderer {
         return truncateWithEllipsis(rendered.toString(), MAX_CONTENT_CHARACTERS);
     }
 
+    private void appendEventField(StringBuilder rendered, String destination, String field, String value) {
+        String playerLabel = PLAYER_FIELDS.get(field);
+        if (playerLabel != null) {
+            appendField(rendered, playerLabel, currentPlayerName(value));
+        } else if ("reports".equals(destination) && "reasonId".equals(field)) {
+            appendField(rendered, "reason", ReportReasonLabel.display(value));
+        } else if ("actor".equals(field) || "name".equals(field)
+                || "targetName".equals(field) || "reporterName".equals(field)) {
+            appendField(rendered, field, PlayerNames.display(value));
+        } else {
+            appendField(rendered, field, value);
+        }
+    }
+
+    private String currentPlayerName(String rawId) {
+        return findPlayer(rawId).map(PlayerNames::label).map(DiscordEventRenderer::sanitize)
+                .orElse(PlayerNames.UNKNOWN_PLAYER);
+    }
+
     private void appendPunishment(StringBuilder rendered, JsonNode payload, DiscordOutboxMessage message) {
         Optional<PlayerIdentity> target = findPlayer(firstText(payload, TARGET_ID, "subjectId"));
-        appendField(rendered, "player", target.flatMap(PlayerIdentity::currentUsername)
-                .map(DiscordEventRenderer::sanitize).filter(name -> !name.isBlank())
-                .orElse("Unknown player"));
+        appendField(rendered, "player", target.map(PlayerNames::label).map(DiscordEventRenderer::sanitize)
+                .orElse(PlayerNames.UNKNOWN_PLAYER));
         String reason = firstText(payload, "publicReason", "reason");
         if (reason.isEmpty()) {
             String reasonId = firstText(payload, "reasonId");
@@ -134,10 +157,10 @@ final class DiscordEventRenderer {
     }
 
     private String staffLabel(JsonNode payload) {
-        String name = firstText(payload, "actorName");
-        if (name.isEmpty()) {
-            name = findPlayer(firstText(payload, "actorId")).flatMap(PlayerIdentity::currentUsername)
-                    .map(DiscordEventRenderer::sanitize).orElse("");
+        String name = PlayerNames.display(firstText(payload, "actorName"));
+        if (PlayerNames.UNKNOWN_PLAYER.equals(name)) {
+            String actorId = firstText(payload, "actorId");
+            name = actorId.isEmpty() ? "" : currentPlayerName(actorId);
         }
         String rank = firstText(payload, "actorRank");
         return name.isBlank() || rank.isEmpty() ? name : name + " (" + ReportReasonLabel.display(rank) + ")";

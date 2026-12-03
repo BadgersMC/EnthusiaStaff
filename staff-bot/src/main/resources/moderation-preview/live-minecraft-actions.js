@@ -212,7 +212,7 @@ function renderMinecraftReasonChoices(workflow, body, reasons) {
 
 function renderPreparedMinecraftSummary(workflow, body) {
   const prepared = workflow.prepared;
-  body.appendChild(summaryList([['Minecraft player',prepared.targetName],['Player UUID',prepared.targetId],['Reason',prepared.reason],
+  body.appendChild(summaryList([['Minecraft player',prepared.targetName],['Reason',prepared.reason],
     ['Consequences',(prepared.consequences || []).map(value => value.type + ' · ' + value.duration).join(', ')],
     ['Internal explanation',prepared.explanation || 'None']]));
 }

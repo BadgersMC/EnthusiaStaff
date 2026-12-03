@@ -529,7 +529,7 @@ public final class ReportGuiController implements Listener {
     ) {
         if (authorized(viewer)) {
             viewer.openInventory(renderer.render(state, gui, id -> names.getOrDefault(id,
-                    PlayerNames.unknown(id))));
+                    PlayerNames.UNKNOWN_PLAYER)));
         }
     }
 

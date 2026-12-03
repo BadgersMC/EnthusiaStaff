@@ -916,7 +916,7 @@ public final class PunishmentGuiController implements Listener {
             if (!applied.accepted().replayed() && state.assessment().isPresent()) {
                 PunishmentAssessment assessment = state.assessment().orElseThrow();
                 PunishmentPublicAnnouncement.publish(plugin, state.draft().visibility(), false,
-                        state.target().currentUsername().orElse(state.target().playerId().toString()),
+                        PlayerNames.label(state.target()),
                         assessment.sanctions(), assessment.policy().publicReason());
             }
             return;

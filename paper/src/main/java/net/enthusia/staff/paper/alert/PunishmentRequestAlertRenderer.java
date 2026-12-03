@@ -1,7 +1,7 @@
 package net.enthusia.staff.paper.alert;
 
+import net.enthusia.staff.domain.player.PlayerNames;
 import java.util.Objects;
-import java.util.UUID;
 import net.enthusia.staff.domain.application.PunishmentApprovalRequest;
 import net.enthusia.staff.domain.application.PunishmentRequestAlertAudience;
 import net.enthusia.staff.domain.application.PunishmentRequestAlertClaim;
@@ -28,8 +28,8 @@ public final class PunishmentRequestAlertRenderer {
         Objects.requireNonNull(request, "request");
         PunishmentRequestAlertIntent intent = claim.intent();
         validate(intent, request);
-        String target = fallback(targetName, request.proposal().targetId());
-        String actor = fallback(lifecycleActorName, intent.occurrence().actorId());
+        String target = PlayerNames.display(targetName);
+        String actor = PlayerNames.display(lifecycleActorName);
         Component message = switch (intent.audience()) {
             case DIRECT_RECIPIENT -> direct(intent, request, target, actor);
             case ELIGIBLE_REVIEWERS -> reviewer(intent, request, target, actor);
@@ -143,13 +143,6 @@ public final class PunishmentRequestAlertRenderer {
     private static boolean hasCase(PunishmentRequestLifecycleEventType eventType) {
         return eventType == PunishmentRequestLifecycleEventType.REQUEST_APPROVED
                 || eventType == PunishmentRequestLifecycleEventType.REQUEST_EXTERNALLY_FULFILLED;
-    }
-
-    private static String fallback(String name, UUID playerId) {
-        if (name != null && !name.isBlank()) {
-            return name;
-        }
-        return playerId == null ? "unknown" : playerId.toString();
     }
 
     private static void validate(PunishmentRequestAlertIntent intent, PunishmentApprovalRequest request) {

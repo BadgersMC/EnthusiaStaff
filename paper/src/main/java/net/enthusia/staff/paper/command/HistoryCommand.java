@@ -5,6 +5,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import java.util.Optional;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.RejectedExecutionException;
 import java.util.function.Function;
@@ -21,6 +22,7 @@ import net.enthusia.staff.domain.ports.PlayerDirectory;
 import net.enthusia.staff.paper.config.ModerationFeatureSettings;
 import net.enthusia.staff.paper.presentation.StaffMessageStyle;
 import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.event.ClickEvent;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
@@ -168,16 +170,15 @@ public final class HistoryCommand implements CommandExecutor, TabCompleter {
         lines.add(StaffMessageStyle.header("EnthusiaStaff • Player Match"));
         lines.add(Component.text("Multiple historical identities match ", NamedTextColor.GRAY)
                 .append(StaffMessageStyle.player(input))
-                .append(Component.text(". Use an exact UUID:", NamedTextColor.GRAY)));
+                .append(Component.text(". Select a player:", NamedTextColor.GRAY)));
         for (PlayerIdentity match : ambiguous.matches()) {
             lines.add(Component.text("  • ", NamedTextColor.DARK_GRAY)
-                    .append(StaffMessageStyle.player(match.currentUsername().orElse("unknown")))
-                    .append(Component.text(DETAIL_SEPARATOR, NamedTextColor.DARK_GRAY))
-                    .append(StaffMessageStyle.id(match.playerId()))
-                    .append(Component.text(DETAIL_SEPARATOR + match.platform(), NamedTextColor.GRAY)));
+                    .append(StaffMessageStyle.player(PlayerNames.label(match)))
+                    .append(Component.text(DETAIL_SEPARATOR + match.platform(), NamedTextColor.GRAY))
+                    .clickEvent(ClickEvent.runCommand("/history " + match.playerId())));
         }
         if (ambiguous.truncated()) {
-            lines.add(Component.text("  … Additional matches exist; use an exact UUID.", NamedTextColor.DARK_GRAY));
+            lines.add(Component.text("  … Additional matches exist. Search by a current username.", NamedTextColor.DARK_GRAY));
         }
         return List.copyOf(lines);
     }
@@ -203,10 +204,8 @@ public final class HistoryCommand implements CommandExecutor, TabCompleter {
         DateTimeFormatter formatter = ModerationTimestampFormatter.inZone(timezone);
         page.entries().forEach(entry -> lines.add(formatEntry(entry, formatter, sensitive, names)));
         if (page.page() < page.totalPages()) {
-            lines.add(Component.text("Next page  ", NamedTextColor.DARK_GRAY)
-                    .append(StaffMessageStyle.command(
-                            "/history " + identity.currentUsername().orElse(identity.playerId().toString()) + " " + (page.page() + 1)
-                    )));
+            lines.add(StaffMessageStyle.command("Next page")
+                    .clickEvent(ClickEvent.runCommand("/history " + identity.playerId() + " " + (page.page() + 1))));
         }
         return List.copyOf(lines);
     }
@@ -298,9 +297,11 @@ public final class HistoryCommand implements CommandExecutor, TabCompleter {
     private static Component appendSensitive(Component line, ModerationHistoryEntry entry,
             Function<java.util.UUID, String> names) {
         Component result = line;
-        if (entry.actorName().filter(value -> !value.isBlank()).isPresent()) {
+        Optional<String> actorName = entry.actorName().map(PlayerNames::display)
+                .filter(name -> !PlayerNames.UNKNOWN_PLAYER.equals(name));
+        if (actorName.isPresent()) {
             result = result.append(Component.text(DETAIL_SEPARATOR + "actor ", NamedTextColor.DARK_GRAY))
-                    .append(StaffMessageStyle.player(entry.actorName().orElseThrow()));
+                    .append(StaffMessageStyle.player(actorName.orElseThrow()));
         } else if (entry.actorId().isPresent()) {
             result = appendId(result, "actor", names.apply(entry.actorId().orElseThrow()));
         }

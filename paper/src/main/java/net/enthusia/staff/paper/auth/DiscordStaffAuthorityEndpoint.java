@@ -1,5 +1,6 @@
 package net.enthusia.staff.paper.auth;
 
+import net.enthusia.staff.domain.player.PlayerNames;
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpServer;
 import java.io.IOException;
@@ -406,7 +407,7 @@ public final class DiscordStaffAuthorityEndpoint implements AutoCloseable {
                 permission -> permissions.checkPermission(permission).asBoolean())
                 .orElseThrow(() -> new SecurityException("current staff rank is required"));
         return new net.enthusia.staff.domain.auth.Actor(playerId,
-                user.getUsername() == null ? playerId.toString() : user.getUsername(), rank);
+                PlayerNames.display(user.getUsername()), rank);
     }
 
     private boolean reviewOfflineAllowed(UUID playerId) {
@@ -425,7 +426,7 @@ public final class DiscordStaffAuthorityEndpoint implements AutoCloseable {
                 permission -> permissions.checkPermission(permission).asBoolean())
                 .orElseThrow(() -> new SecurityException("current staff rank is required"));
         return new net.enthusia.staff.domain.auth.Actor(playerId,
-                user.getUsername() == null ? playerId.toString() : user.getUsername(), rank);
+                PlayerNames.display(user.getUsername()), rank);
     }
 
     private net.enthusia.staff.domain.auth.Actor punishmentActor(UUID playerId) {
@@ -437,7 +438,7 @@ public final class DiscordStaffAuthorityEndpoint implements AutoCloseable {
         StaffRank rank = PaperStaffRankResolver.resolve(permission -> permissions.checkPermission(permission).asBoolean())
                 .orElseThrow(() -> new SecurityException("current staff rank is required"));
         return new net.enthusia.staff.domain.auth.Actor(playerId,
-                user.getUsername() == null ? playerId.toString() : user.getUsername(), rank);
+                PlayerNames.display(user.getUsername()), rank);
     }
 
     private DiscordStaffAuthorityAuthenticator.Result authenticate(HttpExchange exchange) {

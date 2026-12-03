@@ -8,6 +8,10 @@ import net.enthusia.staff.domain.ports.PlayerDirectory;
 
 /** Per-response player labels. Directory access belongs on a storage worker, never a region thread. */
 public final class PlayerNames implements Function<UUID, String> {
+    public static final String UNKNOWN_PLAYER = "Unknown player";
+    private static final java.util.regex.Pattern UUID_TEXT = java.util.regex.Pattern.compile(
+            "[0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}"
+    );
     private static final int MAX_NAMES = 512;
     private final PlayerDirectory directory;
     private final Map<UUID, String> names = new HashMap<>();
@@ -23,22 +27,24 @@ public final class PlayerNames implements Function<UUID, String> {
             return names.get(playerId);
         }
         if (names.size() >= MAX_NAMES) {
-            return unknown(playerId);
+            return UNKNOWN_PLAYER;
         }
-        String name = directory == null ? unknown(playerId) : directory.find(playerId.toString())
-                .flatMap(PlayerIdentity::currentUsername)
-                .filter(value -> !value.isBlank())
-                .orElseGet(() -> unknown(playerId));
+        String name = directory == null ? UNKNOWN_PLAYER : directory.find(playerId.toString())
+                .filter(identity -> identity.playerId().equals(playerId))
+                .map(PlayerNames::label)
+                .orElse(UNKNOWN_PLAYER);
         names.put(playerId, name);
         return name;
     }
 
     public static String label(PlayerIdentity identity) {
-        return identity.currentUsername().filter(value -> !value.isBlank())
-                .orElseGet(() -> unknown(identity.playerId()));
+        return display(identity.currentUsername().orElse(null));
     }
 
-    public static String unknown(UUID playerId) {
-        return "Unknown player (" + playerId + ")";
+    public static String display(String username) {
+        if (username == null || username.isBlank() || UUID_TEXT.matcher(username.strip()).matches()) {
+            return UNKNOWN_PLAYER;
+        }
+        return username;
     }
 }

@@ -72,10 +72,10 @@ class AltRelationshipPresentationTest {
                 true,
                 List.of(new AltRelationshipSummary(unknown, AltRelationshipState.CONFIDENT, 0.75, true, CREATED)),
                 id -> id.equals(linked) ? "OfflineJavaPlayer"
-                        : net.enthusia.staff.domain.player.PlayerNames.unknown(id)
+                        : net.enthusia.staff.domain.player.PlayerNames.UNKNOWN_PLAYER
         );
         assertEquals(Component.text("- OfflineJavaPlayer (linked 2026-09-10T12:00:00Z)"), lines.get(2));
-        assertEquals(Component.text("- Unknown player (" + unknown + ") CONFIDENT confidence=75% locked"),
+        assertEquals(Component.text("- Unknown player CONFIDENT confidence=75% locked"),
                 lines.get(4));
     }
 }
