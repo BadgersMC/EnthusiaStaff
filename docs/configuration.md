@@ -48,6 +48,15 @@ The existing coordinator validates a candidate before publication, rejects resta
 
 `messages.yml` participates in that same reload chain. A message candidate is parsed and validated before the existing reload runs, then published as one immutable snapshot only after the delegated reload succeeds. If message validation or the delegated reload fails, the previous message catalog remains active.
 
+## Staff Mode for in-game moderation
+
+Both settings in the `config.yml` `moderation-duty` section default to `true`, including when the section is absent. They can be changed independently and take effect after a successful `/estaff config reload`.
+
+- `require-staff-mode-for-punishments` controls the in-game punishment workflow, including `/punish`, direct punishment aliases, and approval requests and decisions in commands and menus.
+- `require-staff-mode-for-report-changes` controls staff report changes made through `/reports` or its menu, such as claiming, routing for review, and closing a report.
+
+Set a requirement to `false` to allow that workflow outside Staff Mode. Staff still need the normal rank and permissions. If the server grants those permissions only in a LuckPerms duty context, grant the intended command permissions outside that context as well. Helpers still submit punishment requests for approval and have no authority to apply or approve bans. Sanction changes and removals, web and Discord actions, and Staff Mode tools keep their existing requirements.
+
 ## Message configuration
 
 C1 introduced the strict `messages.yml` catalog with `/estaff` responses. C1.1 adds `/vanish` command responses without changing the authorization or persistence rules. Shipped defaults reproduce the current wording.

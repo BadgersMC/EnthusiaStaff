@@ -78,6 +78,11 @@ history:
   # Any valid IANA timezone is accepted, such as UTC or America/Chicago.
   timezone: UTC
 
+# Reloadable Staff Mode requirements for in-game moderation.
+moderation-duty:
+  require-staff-mode-for-punishments: true
+  require-staff-mode-for-report-changes: true
+
 # Reloadable validation settings for sanction lifecycle changes.
 sanction-actions:
   minimum-reason-length: 3
