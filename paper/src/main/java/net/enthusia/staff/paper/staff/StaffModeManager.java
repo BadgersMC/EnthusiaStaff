@@ -89,6 +89,7 @@ public final class StaffModeManager implements Listener {
     private final java.util.concurrent.ConcurrentMap<UUID, Object> pendingRankChecks =
             new ConcurrentHashMap<>();
     private final java.util.Set<UUID> scheduledRecoveryRetries = ConcurrentHashMap.newKeySet();
+    private final java.util.Set<UUID> storageNotReadyNotices = ConcurrentHashMap.newKeySet();
     private final StaffModeHandoffIntentRegistry handoffResumes;
     private final StaffModeSourceHandoffRegistry sourceHandoffs = new StaffModeSourceHandoffRegistry();
     private final StaffModeActivationCoordinator activation;
@@ -566,12 +567,22 @@ public final class StaffModeManager implements Listener {
             StaffSessionStore loaded = store.get();
             if (loaded == null) {
                 recoveryGate.retry(playerId, recoveryAttempt);
-                message(
-                        playerId,
-                        "Staff session storage is not ready; interaction remains blocked until startup recovery retries."
-                );
+                // Actually schedule the retry the old message only promised: a
+                // backend whose storage is briefly not ready at join (startup
+                // race, or a degraded destination during a transfer) otherwise
+                // stranded the player until they happened to re-run /staff.
+                // The notice fires once per continuous outage so a permanently
+                // degraded backend does not spam the player on every retry.
+                if (storageNotReadyNotices.add(playerId)) {
+                    message(
+                            playerId,
+                            "Staff session storage is not ready; recovery will keep retrying while you stay online."
+                    );
+                }
+                scheduleRecoveryRetry(playerId);
                 return;
             }
+            storageNotReadyNotices.remove(playerId);
             try {
                 StaffSessionSnapshot session = loaded.active(playerId).orElse(null);
                 if (session == null) {
@@ -1221,6 +1232,7 @@ public final class StaffModeManager implements Listener {
         snapshotRestorations.remove(playerId);
         pendingRankChecks.remove(playerId);
         scheduledRecoveryRetries.remove(playerId);
+        storageNotReadyNotices.remove(playerId);
         handoffGaps.remove(playerId);
         unrestrictedIdentities.remove(playerId);
         toolInventoryPreferences.remove(playerId);
