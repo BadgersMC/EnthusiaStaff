@@ -27,7 +27,8 @@ class AltRelationshipPresentationTest {
                 player(targetId, "Target"),
                 List.of(new CurrentLinkedMinecraftAccount(linkedId, Optional.of("VerifiedLink"), CREATED)),
                 true,
-                List.of(new AltRelationshipSummary(networkId, AltRelationshipState.CONFIDENT, 0.75, false, CREATED))
+                List.of(new AltRelationshipSummary(networkId, AltRelationshipState.CONFIDENT, 0.75, false, CREATED)),
+                java.util.Map.of(networkId, "NetworkAlt")
         );
 
         assertEquals(List.of(
@@ -35,7 +36,28 @@ class AltRelationshipPresentationTest {
                 Component.text("Verified linked Minecraft accounts: 1"),
                 Component.text("- VerifiedLink (linked 2026-09-10T12:00:00Z)"),
                 Component.text("Network relationships: 1"),
-                Component.text("- " + networkId + " CONFIDENT confidence=75%")
+                Component.text("- NetworkAlt CONFIDENT confidence=75%")
+        ), rendered);
+    }
+
+    @Test
+    void fallsBackToUuidWhenRelatedPlayerNameIsUnknown() {
+        UUID targetId = UUID.fromString("00000000-0000-0000-0000-000000000021");
+        UUID networkId = UUID.fromString("00000000-0000-0000-0000-000000000022");
+
+        List<Component> rendered = AltRelationshipPresentation.render(
+                player(targetId, "Target"),
+                List.of(),
+                true,
+                List.of(new AltRelationshipSummary(networkId, AltRelationshipState.POSSIBLE, 0.4, true, CREATED)),
+                java.util.Map.of()
+        );
+
+        assertEquals(List.of(
+                Component.text("Alt review for Target:"),
+                Component.text("Verified linked Minecraft accounts: 0"),
+                Component.text("Network relationships: 1"),
+                Component.text("- " + networkId + " POSSIBLE confidence=40% locked")
         ), rendered);
     }
 
@@ -47,7 +69,8 @@ class AltRelationshipPresentationTest {
                 player(targetId, "Target"),
                 List.of(),
                 false,
-                List.of()
+                List.of(),
+                java.util.Map.of()
         );
 
         assertEquals(List.of(
