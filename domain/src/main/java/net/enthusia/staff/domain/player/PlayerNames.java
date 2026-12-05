@@ -10,7 +10,7 @@ import net.enthusia.staff.domain.ports.PlayerDirectory;
 public final class PlayerNames implements Function<UUID, String> {
     public static final String UNKNOWN_PLAYER = "Unknown player";
     private static final java.util.regex.Pattern UUID_TEXT = java.util.regex.Pattern.compile(
-            "[0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}"
+            "[0-9a-fA-F]{32}|[0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}"
     );
     private static final int MAX_NAMES = 512;
     private final PlayerDirectory directory;

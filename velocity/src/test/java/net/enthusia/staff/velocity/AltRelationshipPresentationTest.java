@@ -48,7 +48,8 @@ class AltRelationshipPresentationTest {
                 player(targetId, "Target"),
                 List.of(),
                 false,
-                List.of()
+                List.of(),
+                id -> { throw new AssertionError("No player name should be looked up"); }
         );
 
         assertEquals(List.of(
@@ -68,11 +69,11 @@ class AltRelationshipPresentationTest {
         UUID unknown = UUID.randomUUID();
         List<Component> lines = AltRelationshipPresentation.render(
                 player(UUID.randomUUID(), "Target"),
-                List.of(new CurrentLinkedMinecraftAccount(linked, Optional.empty(), CREATED)),
+                List.of(new CurrentLinkedMinecraftAccount(linked, Optional.of(linked.toString()), CREATED)),
                 true,
                 List.of(new AltRelationshipSummary(unknown, AltRelationshipState.CONFIDENT, 0.75, true, CREATED)),
                 id -> id.equals(linked) ? "OfflineJavaPlayer"
-                        : net.enthusia.staff.domain.player.PlayerNames.UNKNOWN_PLAYER
+                        : unknown.toString()
         );
         assertEquals(Component.text("- OfflineJavaPlayer (linked 2026-09-10T12:00:00Z)"), lines.get(2));
         assertEquals(Component.text("- Unknown player CONFIDENT confidence=75% locked"),

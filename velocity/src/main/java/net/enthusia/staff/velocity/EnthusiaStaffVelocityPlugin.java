@@ -68,6 +68,7 @@ import net.enthusia.staff.domain.ports.DiscordOutboxStore;
 import net.enthusia.staff.domain.ports.EconomyJournalStore;
 import net.enthusia.staff.domain.ports.FreezeStore;
 import net.enthusia.staff.domain.ports.InventoryJournalStore;
+import net.enthusia.staff.domain.player.PlayerNames;
 import net.enthusia.staff.domain.ports.NetworkIdentityStore;
 import net.enthusia.staff.domain.ports.NetworkOutboxStore;
 import net.enthusia.staff.domain.ports.PlayerDirectory;
@@ -2126,7 +2127,8 @@ public final class EnthusiaStaffVelocityPlugin {
                         target,
                         linkedAccounts.orElseGet(List::of),
                         linkedAccounts.isPresent(),
-                        relationships
+                        relationships,
+                        new PlayerNames(directory)
                 ).forEach(source::sendMessage);
             });
         }

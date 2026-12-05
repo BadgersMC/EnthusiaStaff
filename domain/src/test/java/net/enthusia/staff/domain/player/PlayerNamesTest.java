@@ -41,6 +41,7 @@ class PlayerNamesTest {
         assertEquals("Unknown player", labels.apply(second));
         assertEquals(PlayerNames.UNKNOWN_PLAYER, new PlayerNames(null).apply(first));
         assertEquals(PlayerNames.UNKNOWN_PLAYER, PlayerNames.display(first.toString()));
+        assertEquals(PlayerNames.UNKNOWN_PLAYER, PlayerNames.display(first.toString().replace("-", "")));
         assertEquals("*BedrockUser", PlayerNames.display("*BedrockUser"));
         assertEquals(PlayerNames.UNKNOWN_PLAYER, new PlayerNames(directory(input -> Optional.empty())).apply(first));
     }

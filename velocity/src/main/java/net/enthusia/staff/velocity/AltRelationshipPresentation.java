@@ -23,15 +23,6 @@ final class AltRelationshipPresentation {
             PlayerIdentity target,
             List<CurrentLinkedMinecraftAccount> linkedAccounts,
             boolean linkedAccountsAvailable,
-            List<AltRelationshipSummary> relationships
-    ) {
-        return render(target, linkedAccounts, linkedAccountsAvailable, relationships, ignored -> PlayerNames.UNKNOWN_PLAYER);
-    }
-
-    static List<Component> render(
-            PlayerIdentity target,
-            List<CurrentLinkedMinecraftAccount> linkedAccounts,
-            boolean linkedAccountsAvailable,
             List<AltRelationshipSummary> relationships,
             Function<UUID, String> names
     ) {
@@ -58,8 +49,9 @@ final class AltRelationshipPresentation {
         }
         lines.add(Component.text("Verified linked Minecraft accounts: " + linkedAccounts.size()));
         for (CurrentLinkedMinecraftAccount account : linkedAccounts) {
-            String name = account.currentUsername().filter(value -> !value.isBlank())
-                    .orElseGet(() -> names.apply(account.playerId()));
+            String name = account.currentUsername().map(PlayerNames::display)
+                    .filter(value -> !PlayerNames.UNKNOWN_PLAYER.equals(value))
+                    .orElseGet(() -> PlayerNames.display(names.apply(account.playerId())));
             lines.add(Component.text("- " + name + " (linked " + TIMESTAMP.format(account.linkedAt()) + ')'));
         }
     }
@@ -68,7 +60,7 @@ final class AltRelationshipPresentation {
             Function<UUID, String> names) {
         lines.add(Component.text("Network relationships: " + relationships.size()));
         for (AltRelationshipSummary relationship : relationships) {
-            lines.add(Component.text("- " + names.apply(relationship.otherPlayerId()) + " "
+            lines.add(Component.text("- " + PlayerNames.display(names.apply(relationship.otherPlayerId())) + " "
                     + relationship.state() + " confidence="
                     + Math.round(relationship.confidence() * 100.0) + "%"
                     + (relationship.lockedUntilReopened() ? " locked" : "")));

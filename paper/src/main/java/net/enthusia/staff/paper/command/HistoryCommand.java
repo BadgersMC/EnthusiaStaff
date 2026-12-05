@@ -116,7 +116,7 @@ public final class HistoryCommand implements CommandExecutor, TabCompleter {
             return;
         }
         if (resolution instanceof PlayerResolution.Missing) {
-            responses.send(sender, StaffMessageStyle.warning("No known player matches '" + input + "'."));
+            responses.send(sender, StaffMessageStyle.warning("No known player matches that input."));
             return;
         }
         if (resolution instanceof PlayerResolution.Ambiguous ambiguous) {
