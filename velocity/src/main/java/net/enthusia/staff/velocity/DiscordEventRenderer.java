@@ -19,17 +19,25 @@ final class DiscordEventRenderer {
     private static final String STATE = "state";
     private static final Map<String, List<String>> ALLOWED_FIELDS = Map.of(
             "punishments", List.of(
-                    "caseId", TARGET_ID, "subjectId", "reasonId", "family",
-                    // Internal case notes remain in case storage, never in webhook embeds.
-                    "publicReason", "issuedAt",
-                    "sanctionId", "sanctionIds", "sanctionType", "sanctionTypes", "sanctionDetails",
-                    "requestId", "actorId", "actorName", "actorRank",
-                    "action", "status", "previousStatus", "resultingStatus",
-                    "previousExpiration", "resultingExpiration",
+                    // Curated for the public punishment log: who was punished first,
+                    // then the action, the public reason, the staff member and the
+                    // outcome. Internal identifiers (reasonId, family, sanctionId(s),
+                    // requestId, actorId, previousStatus) stay out of the card; the
+                    // approval review hint in render() reads requestId from the
+                    // payload directly, so hiding it here does not break approvals.
+                    // Internal case notes (internalExplanation, investigationNotes)
+                    // remain in case storage, never in webhook embeds.
+                    "targetName", "targetDiscordUserId",
+                    "sanctionTypes", "sanctionType", "action",
+                    "publicReason",
                     // Freeze/unfreeze events land here too (see JdbcFreezeStore): keep their
                     // free-form reason visible in #in-game-punishments.
                     "reason",
-                    STATE, "type", "decision", "outcome"
+                    "actorName", "actorRank",
+                    "status", "resultingStatus", "inheritedStatus", "inherited",
+                    "sanctionDetails", "resultingExpiration", "previousExpiration",
+                    "issuedAt", "decision", "outcome",
+                    STATE, "type", "caseId", TARGET_ID, "subjectId"
             ),
             "reports", List.of("reportId", "targetName", "reporterName", "reasonId", "serverId", "status", STATE),
             "logs-staffmode", List.of(

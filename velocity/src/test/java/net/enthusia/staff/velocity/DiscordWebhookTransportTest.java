@@ -91,6 +91,47 @@ final class DiscordWebhookTransportTest {
     }
 
     @Test
+    void punishmentEmbedsUseCuratedTitlesLabelsColorsAndFooter() throws Exception {
+        AtomicReference<String> sent = new AtomicReference<>();
+        DiscordWebhookTransport.Jdk transport = new DiscordWebhookTransport.Jdk(
+                Duration.ofSeconds(2), (uri, timeout, body) -> { sent.set(body); return 204; });
+        DiscordWebhookRoute route = DiscordWebhookRoute.approvedStaging(
+                "punishments", URI.create("https://" + STAGING_HOST + "/punishments"), Set.of(STAGING_HOST)
+        );
+        assertTrue(transport.send(route,
+                "PUNISHMENT_CREATED\ntargetName=Steve\ntargetDiscordUserId=123456789012345678"
+                        + "\nsanctionTypes=BAN\npublicReason=Griefing\nactorName=ModMolly"
+                        + "\nactorRank=MOD\nsanctionDetails=BAN (7 days)\ncaseId=case-9").success());
+        JsonNode payload = new ObjectMapper().readTree(sent.get());
+        JsonNode embed = payload.path("embeds").get(0);
+        assertEquals("Punishment Issued", embed.path("title").asText());
+        assertEquals(0xD64545, embed.path("color").asInt());
+        assertEquals("Enthusia • In-game punishments", embed.path("footer").path("text").asText());
+        assertEquals("Player", embed.path("fields").get(0).path("name").asText());
+        assertEquals("Steve", embed.path("fields").get(0).path("value").asText());
+        assertTrue(embed.path("fields").get(0).path("inline").asBoolean());
+        assertEquals("Discord", embed.path("fields").get(1).path("name").asText());
+        assertEquals("<@123456789012345678>", embed.path("fields").get(1).path("value").asText());
+        assertEquals("Action", embed.path("fields").get(2).path("name").asText());
+        assertEquals("Reason", embed.path("fields").get(3).path("name").asText());
+        assertFalse(embed.path("fields").get(3).path("inline").asBoolean());
+        assertEquals("Staff Member", embed.path("fields").get(4).path("name").asText());
+        assertEquals("Details", embed.path("fields").get(6).path("name").asText());
+        assertFalse(embed.path("fields").get(6).path("inline").asBoolean());
+        assertEquals("Case ID", embed.path("fields").get(7).path("name").asText());
+        // The Discord mention renders as a name but must never ping.
+        assertTrue(payload.path("content").isMissingNode());
+        assertEquals(0, payload.path("allowed_mentions").path("parse").size());
+
+        assertTrue(transport.send(route, "SANCTION_CHANGED\naction=REVOKE\nresultingStatus=REVOKED").success());
+        embed = new ObjectMapper().readTree(sent.get()).path("embeds").get(0);
+        assertEquals("Punishment Updated", embed.path("title").asText());
+        assertEquals(0x27AE60, embed.path("color").asInt());
+        assertEquals("Change", embed.path("fields").get(0).path("name").asText());
+        assertEquals("Status", embed.path("fields").get(1).path("name").asText());
+    }
+
+    @Test
     void staffActionUsesEmbedsWithMentionsDisabled() throws Exception {
         AtomicReference<String> sent = new AtomicReference<>();
         DiscordWebhookTransport.Jdk transport = new DiscordWebhookTransport.Jdk(
