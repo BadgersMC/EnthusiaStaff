@@ -50,7 +50,7 @@ final class FreezeQueryHandler {
         }
         PlayerResolution resolution = directory.resolve(targetInput);
         if (resolution instanceof PlayerResolution.Missing) {
-            respond(sender, "No known player matches '" + targetInput + "'.");
+            respond(sender, "No known player matches that input.");
             return;
         }
         if (resolution instanceof PlayerResolution.Ambiguous ambiguous) {

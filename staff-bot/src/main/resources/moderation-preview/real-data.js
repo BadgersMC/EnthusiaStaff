@@ -75,7 +75,7 @@ function firstText(...values) {
 
 function minecraftUsername(value) {
     const text = firstText(value).trim();
-    return /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(text) ? '' : text;
+    return /^(?:[0-9a-f]{32}|[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12})$/i.test(text) ? '' : text;
 }
 
 function optionalText(value) {
