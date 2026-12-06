@@ -26,7 +26,7 @@ The authority bridge is a narrow transition runtime, not another full Paper feat
 Web components deploy separately:
 
 - `components/enthusia-site/` — public Enthusia site + Cloudflare Pages Functions;
-- `moderation-web/` — staging-only Cloudflare Worker/static-assets staff moderation workspace.
+- `moderation-web/` — Cloudflare Worker/static-assets staff moderation workspace (production and separate staging preview).
 
 ## Gradle modules
 
@@ -117,10 +117,10 @@ A Discord role or visible command is never sufficient authority by itself. Staff
 
 There are distinct web boundaries:
 
-1. **Velocity website API** — authoritative public projections and authenticated punishment-code/appeal/reviewer workflow.
+1. **Velocity website API** — public-safe projections and authenticated account-linking, punishment-code and appeal/reviewer workflows.
 2. **`components/enthusia-site/`** — public site and Cloudflare Pages Functions.
-3. **`moderation-web/`** — staging-only browser staff workspace.
-4. **StaffBot private moderation-read API** — protected data source for that staging workspace.
+3. **`moderation-web/`** — private production browser staff workspace and separate staging preview.
+4. **StaffBot private moderation read/action API** — authenticated service boundary for the workspace.
 
 The browser/Cloudflare layer is not a privileged database client or punishment writer. See [[Website and Web API]].
 
@@ -128,12 +128,15 @@ The browser/Cloudflare layer is not a privileged database client or punishment w
 
 MariaDB stores core moderation, recovery, identity, report/evidence, session, player-state, network delivery, Discord moderation/linking, website appeal, migration and audit state.
 
-Current merged Flyway history reaches **V20**:
+Current merged Flyway history reaches **V31** (not all version numbers are present):
 
 - V17 — website appeal workflow;
 - V18 — Cheat Tester session journal;
 - V19 — Discord moderation persistence/reconciliation;
-- V20 — Discord/Minecraft account linking.
+- V20 — Discord/Minecraft account linking;
+- V21, V24–V27 — vanish game mode, investigation flags, custom-duration drafts, vanish preference and Staff preferences;
+- V28–V30 — Policy v2 persistence, remedy and full-overturn foundations;
+- V31 — Discord investigation state.
 
 Applied migrations are immutable. Later versions visible only on open branches are not current schema.
 
@@ -168,7 +171,7 @@ Different boundaries fail differently:
 
 Discord/Minecraft linking is now a real merged domain/runtime, backed by V20. Link codes are one-use/short-lived and hashed at rest; ownership/history and main-account selection are durable.
 
-`discord-platform-api` separately defines a provider-neutral managed-role contract. It does not mean all old DiscordSRV role-sync consumers have already migrated. Consumer plugins should not import JDA/StaffBot internals.
+`discord-platform-api` separately defines a provider-neutral managed-role contract; StaffBot also contains role reconciliation/SHADOW services. The authenticated console bridge and ephemeral chat relay are separate from durable moderation transport. It does not mean all old DiscordSRV role-sync consumers have already migrated. Consumer plugins should not import JDA/StaffBot internals.
 
 ## Security/privacy boundaries
 

@@ -52,7 +52,7 @@ Never deploy an artifact whose exact source revision/hash/validation evidence ar
 Web surfaces are deployed separately from the Java runtimes:
 
 - `components/enthusia-site/` — public site + Cloudflare Pages Functions;
-- `moderation-web/` — staging-only Cloudflare Worker/static-assets moderation workspace.
+- `moderation-web/` — Cloudflare Worker/static-assets private moderation workspace (production and staging).
 
 The moderation web workspace must not be treated as a public punishment writer. See [[Website and Web API]].
 
@@ -117,7 +117,7 @@ Build/run details live in [[Staff Bot Runtime and Operations]]. Key staging rule
 
 - use the staging Discord application/guild/channel fences;
 - keep real token/signing material in protected secret storage;
-- the supported file-backed mode requires the complete token/config-file pair and is staging-only;
+- the supported file-backed mode requires the complete token/config-file pair; staging and production application identities/configurations must be validated independently;
 - verify health before/after update/restart;
 - keep destructive Discord enforcement default-off unless the test explicitly authorizes it;
 - do not expose private health/read/authority listeners publicly for convenience.
@@ -159,6 +159,10 @@ During LiteBans shadow:
 - known-good rollback artifacts/data remain available.
 
 Discord authority, DiscordSRV console/role-sync retirement and website public launch have separate cutover boundaries. Do not use one successful subsystem as authorization for another.
+
+## Production StaffBot and private web
+
+Use the [production startup runbook](https://github.com/wsg138/EnthusiaStaff/blob/main/staff-bot/PRODUCTION-FILE-STARTUP.md) and [production web runbook](https://github.com/wsg138/EnthusiaStaff/blob/main/docs/staff-bot-production-web.md) for the distinct production configuration and artifact. Verify exact artifact, application identity, authority health and protected launch/session/access behavior before enabling action capabilities. Do not copy staging identity or route settings into production.
 
 ## Staging checkpoint record
 

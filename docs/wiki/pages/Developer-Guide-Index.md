@@ -71,7 +71,7 @@ paper-authority-bridge/ narrow private bridge for authorized Minecraft-side oper
 velocity/              proxy enforcement, transport workers, website API, migration
 staff-bot/             standalone Java/JDA Discord runtime and private read/launch services
 integration-tests/     MariaDB/cross-module/recovery tests; never deployed
-moderation-web/         staging-only Cloudflare staff moderation workspace
+moderation-web/         Cloudflare private staff moderation workspace (production and staging)
 components/enthusia-site/ public site + Cloudflare Pages Functions component
 ```
 
@@ -138,3 +138,5 @@ For Discord/web changes also ask: **is this public data, privileged staff data, 
 - [[Developer Code Guide]]
 - [[Recovery and Troubleshooting]]
 - [[Wiki Maintenance]]
+
+For newer feature entry points, see [[AI Moderation Review]], [[Discord Moderation Platform]] and [[Website and Web API]]. Staff procedure starts in [[Staff Handbook]], not developer or historical package records.

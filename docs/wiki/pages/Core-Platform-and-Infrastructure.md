@@ -14,7 +14,7 @@ For Discord runtime/product behavior use [[Discord Moderation Platform]] and [[S
 | Authority bridge runtime | **Implemented transition runtime** | Narrow migration/authority role; must not become a second full moderation implementation. |
 | Velocity lifecycle | **Implemented foundations with remaining acceptance** | Distributed reload/outage/provider acceptance remains. |
 | StaffBot lifecycle | **Implemented** | Production destructive authority remains separately gated/default-off. |
-| MariaDB/Flyway | **Implemented through V20** | Production-like load/process-kill/multi-runtime acceptance remains. |
+| MariaDB/Flyway | **Implemented through V31** | Production-like load/process-kill/multi-runtime acceptance remains. |
 | Safe-write/recovery controls | **Partial by workflow** | High-risk external/player-state workflows still need complete interruption/recovery evidence. |
 | Paper–Velocity protocol | **Implemented, not fully staging-verified** | Multi-backend reconnect/backpressure/certificate/outage acceptance remains. |
 | Configuration/reload | **Partial platform-wide** | Paper, Velocity, StaffBot and web components have separate lifecycle/config boundaries. |
@@ -37,7 +37,7 @@ Paper and Velocity are Minecraft runtimes. StaffBot is a standalone Java/JDA app
 Web components are deployed separately:
 
 - `components/enthusia-site/` — public site + Cloudflare Pages Functions;
-- `moderation-web/` — staging-only Cloudflare moderation workspace.
+- `moderation-web/` — private production Cloudflare moderation workspace and staging preview.
 
 Primary paths:
 
@@ -117,7 +117,7 @@ See [[Staff Bot Runtime and Operations]].
 MariaDB is durable authority for moderation/recovery state. Current merged Flyway history reaches:
 
 ```text
-V20__discord_account_linking.sql
+V31__discord_investigation_state.sql
 ```
 
 Recent schema milestones:
@@ -125,7 +125,10 @@ Recent schema milestones:
 - V17 — website appeal workflow;
 - V18 — Cheat Tester session journal;
 - V19 — Discord moderation persistence/reconciliation foundations;
-- V20 — Discord/Minecraft account linking.
+- V20 — Discord/Minecraft account linking;
+- V21, V24–V27 — vanish game mode, investigation flags, custom-duration drafts, vanish preference and Staff preferences;
+- V28–V30 — Policy v2 persistence, remedy and full-overturn foundations;
+- V31 — Discord investigation state.
 
 Applied migration history is forward-only/immutable. Later versions visible on open branches are not current `main`.
 
@@ -160,7 +163,7 @@ See [[Configuration]].
 
 UUID remains authoritative. Verified Floodgate evidence may establish Java/Bedrock platform; unavailable/incompatible evidence remains `UNKNOWN`; unverified proxy observations cannot downgrade verified platform identity. `*` aliases remain lookup compatibility, not platform proof.
 
-Discord/Minecraft ownership/link history is now separately persisted under V20. Public projections must not leak private link/alt history.
+Discord/Minecraft ownership/link history is now separately persisted under V20. Public projections must not leak private link/alt history. Current identity enforcement also contains verified-account inherited-sanction safeguards; do not interpret an unverified network association as the same authority.
 
 ## Runtime health
 

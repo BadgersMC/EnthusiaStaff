@@ -81,7 +81,7 @@ See [[Staff Bot Runtime and Operations]].
 
 ## Moderation web validation
 
-The staging browser moderation workspace has its own Node/Cloudflare validation:
+The browser moderation workspace has its own Node/Cloudflare validation for production and staging builds:
 
 ```bash
 cd moderation-web
@@ -91,7 +91,7 @@ npm run check
 
 The protected staging deployment additionally exercises signed first-use launches, unauthenticated rejection, browser session establishment, direct-read authorization/CORS and replay rejection.
 
-That evidence supports the recorded staging **read/simulation workspace**. It is not proof of production website launch or destructive moderation authority. See [[Website and Web API]].
+That evidence supports the recorded staging **read/simulation workspace**. It is not proof of production website launch or destructive moderation authority. Production-mode action tests, actual signed prepare/confirm/status, provider failures and exact deployed authority must be verified separately. See [[Website and Web API]].
 
 ## Public site/component validation
 
@@ -124,14 +124,17 @@ A passing unit test is not staging evidence. A skipped/unavailable runtime workf
 
 Persistence changes should exercise the applicable combination of clean schema creation, relevant upgrades, constraints/indexes, transaction rollback, idempotent replay, revisions, leases/fences, restart recovery, duplicate/out-of-order delivery and concurrent runtimes.
 
-Current merged `main` includes Flyway migrations through **`V20__discord_account_linking.sql`**.
+The highest merged migration at the current Wiki checkpoint is **`V31__discord_investigation_state.sql`**; V22/V23 are absent.
 
 Recent milestones:
 
 - V17 — website appeal workflow;
 - V18 — Cheat Tester session journal;
 - V19 — Discord moderation persistence;
-- V20 — Discord account linking.
+- V20 — Discord/Minecraft account linking;
+- V21, V24–V27 — vanish game mode, investigation flags, custom-duration drafts, vanish preference and Staff preferences;
+- V28–V30 — Policy v2 persistence, remedy and full-overturn foundations;
+- V31 — Discord investigation state.
 
 Applied migrations are immutable history. Do not use Flyway repair/history rewrites as a normal development shortcut.
 
