@@ -49,7 +49,7 @@ class AltRelationshipPresentationTest {
                 player(targetId, "Target"),
                 List.of(),
                 true,
-                List.of(new AltRelationshipSummary(networkId, AltRelationshipState.POSSIBLE, 0.4, true, CREATED)),
+                List.of(new AltRelationshipSummary(networkId, AltRelationshipState.LOW_CONFIDENCE, 0.4, true, CREATED)),
                 java.util.Map.of()
         );
 
@@ -57,7 +57,7 @@ class AltRelationshipPresentationTest {
                 Component.text("Alt review for Target:"),
                 Component.text("Verified linked Minecraft accounts: 0"),
                 Component.text("Network relationships: 1"),
-                Component.text("- " + networkId + " POSSIBLE confidence=40% locked")
+                Component.text("- " + networkId + " LOW_CONFIDENCE confidence=40% locked")
         ), rendered);
     }
 
