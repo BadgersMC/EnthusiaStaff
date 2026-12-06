@@ -69,9 +69,10 @@ final class DiscordEventRendererTest {
 
         assertTrue(rendered.contains("caseId=case-privacy"));
         assertTrue(rendered.contains("targetId=target-1"));
-        assertTrue(rendered.contains("reasonId=griefing"));
         assertTrue(rendered.contains("publicReason=Damaging builds"));
         assertTrue(rendered.contains("sanctionDetails=BAN (7 days)"));
+        // Internal identifiers are no longer part of the public card.
+        assertFalse(rendered.contains("reasonId="));
         assertFalse(rendered.contains("Private investigation notes"));
         assertFalse(rendered.contains("home IP"));
         assertFalse(rendered.contains("internalExplanation"));
@@ -79,16 +80,41 @@ final class DiscordEventRendererTest {
     }
 
     @Test
+    void punishmentRenderingLeadsWithPlayerIdentityInCuratedOrder() {
+        String rendered = renderer.render(message(
+                PUNISHMENTS,
+                "PUNISHMENT_CREATED",
+                "{\"caseId\":\"case-9\",\"targetId\":\"target-9\","
+                        + "\"targetName\":\"Steve\",\"targetDiscordUserId\":\"123456789012345678\","
+                        + "\"sanctionTypes\":[\"BAN\"],\"publicReason\":\"Griefing\","
+                        + "\"actorName\":\"ModMolly\",\"actorRank\":\"MOD\","
+                        + "\"sanctionDetails\":[\"BAN (7 days)\"],\"issuedAt\":\"2026-12-05T00:00:00Z\"}"
+        ));
+
+        assertTrue(rendered.contains("targetName=Steve"));
+        assertTrue(rendered.contains("targetDiscordUserId=123456789012345678"));
+        int nameIndex = rendered.indexOf("targetName=");
+        int actionIndex = rendered.indexOf("sanctionTypes=");
+        int reasonIndex = rendered.indexOf("publicReason=");
+        int staffIndex = rendered.indexOf("actorName=");
+        int caseIndex = rendered.indexOf("caseId=");
+        assertTrue(nameIndex >= 0 && nameIndex < actionIndex);
+        assertTrue(actionIndex < reasonIndex);
+        assertTrue(reasonIndex < staffIndex);
+        assertTrue(staffIndex < caseIndex);
+    }
+
+    @Test
     void punishmentArraysAreBoundedAndNestedValuesAreWithheld() {
         String rendered = renderer.render(message(
                 PUNISHMENTS,
                 "PUNISHMENT_CREATED",
-                "{\"caseId\":\"case-1\",\"sanctionIds\":[\"1\",\"2\",\"3\",\"4\",\"5\","
+                "{\"caseId\":\"case-1\",\"sanctionTypes\":[\"1\",\"2\",\"3\",\"4\",\"5\","
                         + "\"6\",\"7\",\"8\",\"9\"],\"reasonId\":{\"raw\":\"secret\"}}"
         ));
 
         assertTrue(rendered.contains("caseId=case-1"));
-        assertTrue(rendered.contains("sanctionIds=1, 2, 3, 4, 5, 6, 7, 8"));
+        assertTrue(rendered.contains("sanctionTypes=1, 2, 3, 4, 5, 6, 7, 8"));
         assertFalse(rendered.contains(", 9"));
         assertFalse(rendered.contains("secret"));
     }

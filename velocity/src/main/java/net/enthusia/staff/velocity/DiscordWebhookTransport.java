@@ -132,11 +132,17 @@ interface DiscordWebhookTransport {
             var embeds = body.putArray("embeds");
             ObjectNode embed = embeds.addObject();
             boolean report = "reports".equals(route.destination());
-            embed.put("title", report ? reportTitle(lines[0]) : prettyTitle(lines[0]));
-            embed.put("color", report ? reportColor(lines[0]) : color(route.destination()));
+            boolean punishment = "punishments".equals(route.destination());
+            embed.put("title", report ? reportTitle(lines[0])
+                    : punishment ? punishmentTitle(lines[0]) : prettyTitle(lines[0]));
+            embed.put("color", report ? reportColor(lines[0])
+                    : punishment ? punishmentColor(lines[0]) : color(route.destination()));
             if (report) {
                 embed.put("description", "Private staff report • Treat the report as an investigation lead, not proof.");
                 embed.putObject("footer").put("text", "Enthusia • Staff reports");
+            }
+            if (punishment) {
+                embed.putObject("footer").put("text", "Enthusia • In-game punishments");
             }
             var fields = embed.putArray("fields");
             for (int index = 1; index < lines.length; index++) {
@@ -150,9 +156,17 @@ interface DiscordWebhookTransport {
                     continue;
                 }
                 ObjectNode field = fields.addObject();
-                field.put("name", report ? reportFieldLabel(name) : prettyTitle(name));
+                field.put("name", report ? reportFieldLabel(name)
+                        : punishment ? punishmentFieldLabel(name) : prettyTitle(name));
+                if (punishment && "targetDiscordUserId".equals(name)
+                        && value.matches("[1-9][0-9]{15,19}")) {
+                    // Render the verified link as a mention so staff can click
+                    // through; allowed_mentions stays empty, so it never pings.
+                    value = "<@" + value + ">";
+                }
                 field.put("value", value.length() > 950 ? value.substring(0, 949) + "…" : value);
-                field.put("inline", report ? reportCompact(name) : isCompact(name));
+                field.put("inline", report ? reportCompact(name)
+                        : punishment ? punishmentCompact(name) : isCompact(name));
             }
             return body;
         }
@@ -202,6 +216,65 @@ interface DiscordWebhookTransport {
         private static boolean reportCompact(String name) {
             return switch (name) {
                 case "targetName", "reporterName", "serverId", "status", "state" -> true;
+                default -> false;
+            };
+        }
+
+        private static String punishmentTitle(String eventType) {
+            return switch (eventType) {
+                case "PUNISHMENT_CREATED" -> "Punishment Issued";
+                case "SANCTION_CHANGED" -> "Punishment Updated";
+                case "PUNISHMENT_APPROVAL_REQUIRED" -> "Punishment Approval Required";
+                case "ALT_SANCTION_EXEMPTION" -> "Alt Sanction Exemption";
+                case "SANCTION_INHERITED" -> "Sanction Inherited";
+                case "PLAYER_FROZEN" -> "Player Frozen";
+                case "PLAYER_UNFROZEN" -> "Player Unfrozen";
+                case "PLAYER_FREEZE_EXTENDED" -> "Player Freeze Extended";
+                default -> prettyTitle(eventType);
+            };
+        }
+
+        private static int punishmentColor(String eventType) {
+            return switch (eventType) {
+                case "PUNISHMENT_CREATED" -> 0xD64545;
+                case "SANCTION_CHANGED" -> 0x27AE60;
+                case "PUNISHMENT_APPROVAL_REQUIRED" -> 0x8968C6;
+                case "PLAYER_FROZEN", "PLAYER_FREEZE_EXTENDED" -> 0x4688D5;
+                case "PLAYER_UNFROZEN" -> 0x3F9C75;
+                default -> 0x7B8796;
+            };
+        }
+
+        private static String punishmentFieldLabel(String name) {
+            return switch (name) {
+                case "targetName" -> "Player";
+                case "targetDiscordUserId" -> "Discord";
+                case "targetId", "subjectId" -> "Player ID";
+                case "sanctionTypes", "sanctionType" -> "Action";
+                case "action" -> "Change";
+                case "publicReason", "reason" -> "Reason";
+                case "actorName" -> "Staff Member";
+                case "actorRank" -> "Rank";
+                case "status", "resultingStatus", "inheritedStatus", "state" -> "Status";
+                case "sanctionDetails" -> "Details";
+                case "resultingExpiration" -> "Expires";
+                case "previousExpiration" -> "Previous Expiry";
+                case "issuedAt" -> "Issued At";
+                case "caseId" -> "Case ID";
+                case "decision" -> "Decision";
+                case "outcome" -> "Outcome";
+                case "type" -> "Type";
+                case "inherited" -> "Inherited";
+                default -> prettyTitle(name);
+            };
+        }
+
+        private static boolean punishmentCompact(String name) {
+            return switch (name) {
+                case "targetName", "targetDiscordUserId", "sanctionTypes", "sanctionType",
+                        "action", "actorName", "actorRank", "status", "resultingStatus",
+                        "inheritedStatus", "inherited", "state", "resultingExpiration",
+                        "issuedAt", "caseId" -> true;
                 default -> false;
             };
         }
