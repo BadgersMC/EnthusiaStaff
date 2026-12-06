@@ -76,7 +76,7 @@ A failed attempt receives bounded exponential backoff. Repeated destination fail
 Webhook delivery and StaffBot solve different problems:
 
 - **Webhook delivery:** one-way durable notification projection from Velocity.
-- **StaffBot:** interactive Discord gateway, staff read/moderation UX, linked staff authority, account linking support, Discord punishment/reconciliation and private moderation-web read services.
+- **StaffBot:** interactive Discord gateway, staff read/moderation UX, linked staff authority, account linking support, Discord punishment/reconciliation and private moderation-web read/action services. StaffBot also has curated punishment notification paths; verify the exact active notification owner and do not send duplicate notifications from both systems.
 
 A failure in one subsystem should not be treated as proof that the other is unavailable. Keep their credentials, retry semantics, runtime ownership and acceptance evidence separate.
 
@@ -89,3 +89,5 @@ A failure in one subsystem should not be treated as proof that the other is unav
 - [[Privacy and Data Handling]] — sensitive-data rules.
 - [[Developer Code Guide]] — source trace.
 - [[Code Review Guide]] — privacy/retry/idempotency review.
+
+Current merged StaffBot punishment notification work includes [curated embeds with player identity](https://github.com/wsg138/EnthusiaStaff/pull/860). Do not equate that projection with a raw moderation record or with actual enforcement confirmation. Private report notification expansions still need their own review/acceptance.

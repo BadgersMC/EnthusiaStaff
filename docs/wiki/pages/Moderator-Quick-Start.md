@@ -62,7 +62,7 @@ A client brand, investigation flag, AI alert or suspected alt is not proof of mi
 
 Use the approved StaffBot `/moderate` or private user/message context action for the relevant platform. `/review-queue` exposes authorized review queues, and `/review-request` supports eligible reviewers. Use only your own verified linked staff identity; do not share a staff launch link. Confirm the target, platform, intent and actual result. The private staff browser workspace is separate from the public appeal/punishment site.
 
-See [[Discord Moderation Platform]] and [[Website and Web API]].
+See [[Discord Moderation Platform]], [[Website and Web API]] and [[AI Moderation Review]].
 
 ## Stop rather than retry
 

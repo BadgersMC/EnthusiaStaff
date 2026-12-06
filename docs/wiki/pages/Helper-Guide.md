@@ -42,7 +42,7 @@ This is an example of the workflow, not an additional punishment rule. If the fa
 
 ## Discord and review queues
 
-Use only approved StaffBot commands in appropriate private staff channels. The linked Minecraft staff identity and current policy control your authority, not a Discord role alone. If you can access a report queue but not a punishment/alt queue, do not seek a workaround. AI-review access, if granted, is also separate; evaluate the available evidence independently.
+Use only approved StaffBot commands in appropriate private staff channels. The linked Minecraft staff identity and current policy control your authority, not a Discord role alone. If you can access a report queue but not a punishment/alt queue, do not seek a workaround. [[AI Moderation Review]] access, if granted, is also separate; evaluate the available evidence independently.
 
 ## Important boundaries
 

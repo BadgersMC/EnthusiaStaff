@@ -123,7 +123,7 @@ Use the authorized website appeal process for appeals. Keep staff evidence and d
 
 When configured and permitted, `/aireview` opens the in-game AI review queue while on duty. Read the original context available to you, judge the conduct independently and use only the permitted review/correction controls. Do not blindly approve a model result, manufacture missing evidence, or punish separately merely because an AI label exists. If context is insufficient or the service is stale/unavailable, defer and escalate. Review actions and actual sanctions are distinct.
 
-See [[Discord Moderation Platform]] and [[Website and Web API]] for current implementation boundaries.
+See [[AI Moderation Review]] for the detailed queue and permission guide, and [[Discord Moderation Platform]] and [[Website and Web API]] for current implementation boundaries.
 
 ## 9. Communicating with players
 

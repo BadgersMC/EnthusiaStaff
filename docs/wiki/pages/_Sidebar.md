@@ -7,6 +7,9 @@
 
 - [[Staff Handbook]]
 - [[Staff Quick Start|Moderator-Quick-Start]]
+- [[AI Moderation Review]]
+- [[Discord Moderation Platform]]
+- [[Website and Web API]]
 - [[Helper Guide]]
 - [[Commands and Permissions]]
 - [[Punishment System]]
@@ -44,8 +47,6 @@
 - [[Moderation, Punishments, and Reports]]
 - [[Staff Tools, Investigations, and Player-State Safety]]
 - [[Integrations, Migration, and Release Readiness]]
-- [[Discord Moderation Platform]]
-- [[Website and Web API]]
 - [[Discord Delivery]]
 - [[Cheat Tester]]
 - [[Inventory and Confiscation Safety]]
@@ -55,5 +56,5 @@
 ## Source of truth
 
 - [Product goals](https://github.com/wsg138/EnthusiaStaff/blob/main/ENTHUSIASTAFF-GOALS.md)
-- [Requirements matrix](https://github.com/wsg138/EnthusiaStaff/blob/main/reports/REQUIREMENTS-MATRIX.md)
+- [Repository documentation](https://github.com/wsg138/EnthusiaStaff/blob/main/docs/README.md)
 - [Source repository](https://github.com/wsg138/EnthusiaStaff)

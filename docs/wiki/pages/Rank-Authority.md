@@ -24,7 +24,7 @@ Legacy rank aggregates/fallback behavior remain relevant during transition. The 
 
 ## Active duty / Staff Mode context
 
-Paper publishes an active duty context:
+Paper and Velocity publish the active-duty context from their authoritative session views:
 
 ```text
 enthusiastaff-duty=active
@@ -38,13 +38,13 @@ Important distinction:
 - active duty context = current Paper Staff Mode state;
 - final destructive authority = central service policy using current actor, target, operation, platform, mode and other preconditions.
 
-Player-originated destructive Paper mutations may require active Staff Mode. Console/SYSTEM, Discord/global services and website authority are not automatically forced through the Paper-local duty context.
+Player-originated destructive Paper mutations may require active Staff Mode. The merged `enthusiastaff.punish.offduty` permission explicitly permits the `/punish` path without active Staff Mode and defaults false; it does not bypass other rank/target/policy checks or grant general off-duty authority. Console/SYSTEM, Discord/global services and website authority have their own specific service checks; the configured console bridge separately requires usable duty.
 
 ## Quick authority map
 
 | Role | Minecraft/Paper policy | Discord policy | Approval/recovery |
 | --- | --- | --- | --- |
-| Helper | configured limited/temporary moderation and investigation; severe/permanent outcomes route upward as policy requires | warning and configured short temporary mute scope | no ordinary approval; restricted investigation tools |
+| Helper | configured limited/temporary moderation and investigation; severe/permanent outcomes route upward as policy requires | warning and configured short temporary mute scope | no ordinary approval; restricted visible Staff Mode, no full vanish |
 | Mod | ordinary configured moderation, supported corrections and investigation tools | configured temporary Discord outcomes/custom temporary durations within policy | may review eligible requests |
 | Developer | separate technical role; does not inherit normal Minecraft Mod punishment authority merely from technical access | deliberately Mod-equivalent for approved **Discord-only temporary** moderation scope | technical/investigation/recovery access as configured |
 | Admin | advanced/custom moderation and correction/overturn authority as configured | permanent Discord ban/mute/channel restriction plus temporary actions | advanced review/recovery |
@@ -69,7 +69,7 @@ Reviewers should expect important writes to recheck:
 
 If those facts cannot be established, fail closed rather than infer authority from presentation metadata.
 
-## Discord authority is now operational code
+## Discord and web authority
 
 Merged StaffBot uses the Discord authorization policy through linked-staff resolution and action-time reauthorization. The old statement that only domain policy existed while no runtime used it is no longer true.
 
@@ -163,3 +163,7 @@ Before changing authority:
 - [[Punishment System]]
 - [[Code Review Guide]]
 - [[Developer Code Guide]]
+
+## AI review
+
+Queue, detail, correction and separately enabled admin override have distinct permissions. Player-originated AI review requires active duty; a model classification never grants punishment authority. See [[AI Moderation Review]].

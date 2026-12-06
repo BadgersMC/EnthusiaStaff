@@ -2,7 +2,7 @@
 
 This hub covers cases, sanctions, punishment selection and approval, escalation, history, appeals, player reports, retained evidence, and strict automod/client evidence.
 
-For staff procedure, start with [[Punishment System]] or [[Reports and Evidence]]. For detailed source tracing, use [[Developer Code Guide]]. For review invariants, use [[Code Review Guide]].
+For staff procedure, start with [[Staff Handbook]], [[Punishment System]], [[Reports and Evidence]] or [[AI Moderation Review]]. For detailed source tracing, use [[Developer Code Guide]]. For review invariants, use [[Code Review Guide]].
 
 ## Quick status
 
@@ -18,6 +18,12 @@ For staff procedure, start with [[Punishment System]] or [[Reports and Evidence]
 | Report submission, queues and GUI | **Available with limitations** | RoseChat private-message provider and complete distributed notification/provider staging remain. |
 | Evidence capture/privacy/retention | **Available with limitations** | Provider-specific PM/client evidence and full operational privacy review remain. |
 | Strict automod/client evidence | **Partial** | Supported RoseChat/AutoClicker provider contracts and representative false-positive/runtime validation remain. |
+
+## Policy and authority checkpoint
+
+Policy v1 remains the authoritative configured punishment path. The merged [Policy v2 manifest](https://github.com/wsg138/EnthusiaStaff/blob/main/paper/src/main/resources/policy-v2.yml) defaults to disabled; its shadow publication/review, persistence (V28), remedy (V29) and full-overturn (V30) foundations are not live Policy v2 sanction authority. Guided punishment UI and approval changes on open branches remain separate.
+
+The explicit `enthusiastaff.punish.offduty` permission is a narrow exception to active-duty entry for `/punish`; all applicable policy and hierarchy checks remain. Current source also includes verified-account sanction inheritance safeguards. Do not manually duplicate those effects or infer a verified relationship from a shared network address.
 
 ## Cases, sanctions and authoritative writes
 
@@ -35,7 +41,7 @@ Important review properties are combined-sanction atomicity, idempotency, locked
 
 ## Punishment interface and durable drafts
 
-The main staff path starts with `/punish <player>` or a filtered command such as `/ban`, `/mute`, `/warn`, `/kick`, or `/ipban`. Presentation should lead into the same central policy rather than contain a second punishment implementation.
+The main staff path starts with `/punish` (online-player picker), `/punish <player>` or a filtered command such as `/ban`, `/mute`, `/warn`, `/kick`, or `/ipban`. Presentation should lead into the same central policy rather than contain a second punishment implementation.
 
 Primary paths:
 
@@ -183,3 +189,7 @@ Do not invent RoseChat or client-provider APIs. If the required provider contrac
 - [[Code Review Guide]] — authority, transaction, distributed and privacy review checklist.
 - [[Build and Testing]] — what automated versus runtime evidence proves.
 - [[Implementation Status]] — overall product status.
+
+## AI review and newer cross-surface behavior
+
+Paper includes a permission-gated AI review interface with active-duty checks, separate detail/correction/admin permissions and stale response protection. See [[AI Moderation Review]]. StaffBot has investigation/case/note/linked-alt alert paths backed by V31, and the private browser has configured Minecraft and Discord action paths. Public website account linking and appeal edit/claim/reopen are merged. See [[Discord Moderation Platform]] and [[Website and Web API]]. These surfaces retain separate action, evidence and acceptance boundaries.
