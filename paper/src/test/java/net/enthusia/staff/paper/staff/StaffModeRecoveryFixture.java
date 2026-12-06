@@ -27,6 +27,7 @@ import net.enthusia.staff.domain.ports.StaffSessionStore;
 import net.enthusia.staff.domain.staff.StaffSessionSnapshot;
 import net.enthusia.staff.domain.staff.StaffSessionState;
 import net.enthusia.staff.domain.staff.StaffSessionOwnership;
+import org.bukkit.GameMode;
 import org.bukkit.NamespacedKey;
 import org.bukkit.Material;
 import org.bukkit.Server;
@@ -52,6 +53,12 @@ final class StaffModeRecoveryFixture {
     final ItemStack ordinaryItem = new TaggedItem(false);
     final ItemStack[] contents = new ItemStack[41];
     ItemStack cursor = tool;
+    boolean invulnerable;
+    boolean collidable = true;
+    boolean canPickupItems = true;
+    boolean allowFlight;
+    boolean flying;
+    GameMode gameMode = GameMode.SURVIVAL;
     boolean storageAvailable = true;
     boolean failRead;
     boolean closeAccepted = true;
@@ -158,6 +165,32 @@ final class StaffModeRecoveryFixture {
                 yield null;
             }
             case "updateInventory", "sendMessage" -> null;
+            case "isInvulnerable" -> invulnerable;
+            case "setInvulnerable" -> {
+                invulnerable = (boolean) args[0];
+                yield null;
+            }
+            case "isCollidable" -> collidable;
+            case "setCollidable" -> {
+                collidable = (boolean) args[0];
+                yield null;
+            }
+            case "getCanPickupItems" -> canPickupItems;
+            case "setCanPickupItems" -> {
+                canPickupItems = (boolean) args[0];
+                yield null;
+            }
+            case "getAllowFlight" -> allowFlight;
+            case "setAllowFlight" -> {
+                allowFlight = (boolean) args[0];
+                yield null;
+            }
+            case "isFlying" -> flying;
+            case "setFlying" -> {
+                flying = (boolean) args[0];
+                yield null;
+            }
+            case "getGameMode" -> gameMode;
             default -> throw new AssertionError(method);
         };
     }

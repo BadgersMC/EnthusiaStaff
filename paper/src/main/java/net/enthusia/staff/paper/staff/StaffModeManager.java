@@ -688,12 +688,28 @@ public final class StaffModeManager implements Listener {
      * before the entry snapshot is captured). Unrestricted identities are exempt:
      * their permanent duty context is deliberate.</p>
      */
+    /**
+     * Reads the stored invulnerability flag for the leak repair. A repair must
+     * never break the session cleanup around it, so when the stored flag cannot
+     * be verified for a player implementation the invulnerability check is
+     * skipped (and logged) instead of aborting the remaining flag repairs.
+     */
+    private boolean storedInvulnerabilityFlagSet(UUID playerId, Player player) {
+        try {
+            return StaffInvulnerabilityFlag.read(player);
+        } catch (IllegalStateException exception) {
+            plugin.getLogger().log(Level.FINE,
+                    "Stored invulnerability flag could not be verified for " + playerId, exception);
+            return false;
+        }
+    }
+
     private void repairLeakedStaffFlags(UUID playerId, Player player) {
         if (isUnrestricted(player)) {
             return;
         }
         boolean repaired = false;
-        if (StaffInvulnerabilityFlag.read(player)) {
+        if (storedInvulnerabilityFlagSet(playerId, player)) {
             player.setInvulnerable(false);
             repaired = true;
         }
