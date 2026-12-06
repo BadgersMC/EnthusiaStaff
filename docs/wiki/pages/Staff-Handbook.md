@@ -40,13 +40,15 @@ Permanent rank is not the same as active duty. Enter Staff Mode when the workflo
 
 These are practical responsibilities, not a substitute for [[Rank-Authority]]. Permissions, current duty state, target protection, platform and the configured policy determine whether an individual action is allowed. Never use a different command, another staff account or another platform to bypass a denial or required approval.
 
-## 3. A normal staff session
+## 3. Helping while online
 
-1. Check staff chat and pending work. Use `/staffwho` to see the authorized staff roster and pending request count when available.
-2. Enter `/staff` for active work. Helpers remain visible; vanish-capable ranks can choose visible or vanished entry. See [[Staff-Mode-Vanish-and-Freeze]].
+Enthusia does not schedule staff shifts. Staff help whenever they are online and available. Joining the server does not mean you have to enter Staff Mode or stop normal gameplay. Use Staff Mode when you need it for staff work.
+
+1. When you are available to help, check staff chat and pending work. Use `/staffwho` to see the authorized staff roster and pending request count when available.
+2. Enter `/staff` when the staff action requires active duty. Helpers remain visible; vanish-capable ranks can choose visible or vanished entry. See [[Staff-Mode-Vanish-and-Freeze]].
 3. Open `/reports` or the appropriate authorized review queue. Take responsibility for one investigation rather than duplicating another staff member's work.
 4. Collect the facts, choose a response, and record the outcome using the workflow below.
-5. Finish or hand off open work before leaving. Release temporary restrictions you own when they are no longer justified, using the approved procedure.
+5. If you need to return to gameplay or log off, finish or hand off any investigation you have taken responsibility for. Release temporary restrictions you own when they are no longer justified, using the approved procedure.
 6. Exit Staff Mode and ensure your normal state has returned. If restoration is incomplete, stop normal gameplay and escalate rather than forcing it.
 
 The separately granted `enthusiastaff.punish.offduty` permission permits the `/punish` path without an active Staff Mode session. Do not assume your rank automatically has this grant or that it applies to all other staff tools.
@@ -144,7 +146,7 @@ For a handoff, include the report or case reference, what you observed, permitte
 
 See [[Incident Playbooks]], [[Recovery and Troubleshooting]] and [[Inventory and Confiscation Safety]].
 
-## Before you finish
+## Before returning to gameplay or logging off
 
 - Every claimed report is resolved or explicitly handed off.
 - Every submitted action has a known recorded outcome or a named person following up.
