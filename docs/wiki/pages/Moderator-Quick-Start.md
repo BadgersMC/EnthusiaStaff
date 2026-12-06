@@ -1,116 +1,71 @@
 # Staff Quick Start
 
-This page is the practical reference for ordinary staff work. Read [[Staff Handbook]]
-for conduct and judgment, and [[Helper Guide]] if you are joining as a Helper.
+Use this as a practical command reference. Read [[Staff Handbook]] for judgment and conduct, [[Helper Guide]] for new Helpers, and [[Implementation Status]] for component-specific deployment boundaries. Commands below describe merged interfaces; use them only where approved and authorized.
 
-> Some EnthusiaStaff workflows are still in development. Continue using the
-> currently approved live-server procedure until [[Implementation Status]] says a
-> replacement is ready.
+## Start a shift
 
-## Handling a report
+| Need | Command or action |
+| --- | --- |
+| See available staff and pending requests | `/staffwho` |
+| Toggle the configured staff chat | `/staffchat` |
+| Enter or exit Staff Mode | `/staff` |
+| Enter visibly / vanished (eligible ranks) | `/staff -nv` / `/staff -v` |
+| Toggle staff-tool inventory | `/staffinv` |
+| Open staff tools | `/stafftools` |
+| See open player reports | `/reports` |
+| See AI review queue (authorized, configured) | `/aireview` |
 
-1. Open `/reports`, then use `/reports view <report-id>` to read the current
-   details and revision.
-2. Claim it with `/reports claim <report-id> <revision> <note>`.
-3. Read the captured chat or location context and investigate before deciding what
-   happened.
-4. Save the useful evidence.
-5. Use `/punish <player>` only when the violation is reasonably clear.
-6. Reopen the report if needed to obtain its latest revision.
-7. Close it with `/reports close <report-id> <revision> <note> CONFIRM`.
+Helpers cannot use full vanish, even if a stale preference exists. Do not enter Staff Mode to escape combat or gain normal gameplay information. Most sensitive in-game actions require usable active duty; the `enthusiastaff.punish.offduty` permission is a specific, deliberate exception for the punishment path, not general off-duty authority.
 
-The exact uppercase `CONFIRM` is required to save close, no-violation, and
-awaiting-review actions. Without it, the command is review-only. See
-[[Reports and Evidence]] for the detailed report syntax.
+## Handle a report
 
-Do not reveal the reporter’s identity, private messages, or coordinates to the
-reported player.
+1. Open `/reports`. Read the target, reason, description and available context.
+2. Claim the report through the GUI, or use the documented revision-bound text command if needed.
+3. Investigate using tools you are permitted to use. A report is not proof on its own.
+4. Preserve the relevant allowed evidence and factual notes.
+5. If warranted, apply the configured punishment or submit an approval request.
+6. Check the recorded outcome. Finish the report using the relevant close, no-violation or awaiting-review action and private action note.
 
-## Choosing an action
+The current GUI asks for a private note and separate confirmation for state changes. The text fallbacks are in [[Reports and Evidence]]; use the latest report revision and uppercase `CONFIRM` when required. Never reveal who reported the player.
 
-### Warning
+## Issue a punishment
 
-Use for minor behavior that should stop after a clear reminder, such as light
-spam, minor chat misconduct, or a first-time low-level issue.
+| Need | Command |
+| --- | --- |
+| Pick an online target | `/punish` |
+| Open the selected target | `/punish <player>` |
+| Resume a saved review | `/punish resume <player>` |
+| Filter by sanction | `/warn <player>`, `/mute <player>`, `/kick <player>`, `/ban <player>` |
+| Read history | `/history <player>` |
+| Inspect a case | `/case view <case-id>` |
 
-### Mute
+Select the configured reason; review the recommended sanction(s), duration, relevant history and visibility; add a factual explanation/evidence reference; confirm once. A preview or draft is not a sanction. If approval is required, submit the request and wait for an eligible reviewer. Do not bypass it using a filtered command.
 
-Use for continued or serious chat disruption, including repeated spam, excessive
-toxicity, slurs, sexually inappropriate comments, or ignoring earlier warnings.
-Save a screenshot or the relevant chat context.
+If a sanction must be corrected, identify the exact sanction and use the authorized [[Punishment System]] procedure. Do not create a replacement or erase history.
 
-### Kick
+## Investigate
 
-Use to stop immediate disruption, get a player’s attention, require a reconnect,
-or remove an inappropriate skin or username until it is changed. A kick is not a
-replacement for the proper punishment when the behavior continues.
+| Need | Command or action |
+| --- | --- |
+| Observe without interference | `/stafftools spectate <player>` or authorized staff tools |
+| Inspect player context | `/inspect <player>` |
+| Capture client context | `/client <player>` |
+| Read permitted investigation flags | `/staffflags list <player>` |
+| View inventory / Ender chest | `/invsee <player>` / `/endersee <player>` |
+| Temporarily freeze during an investigation | `/freeze <player> <reason>` |
+| Check an existing freeze | `/freeze status <player>` |
+| Release a freeze | `/unfreeze <player> <reason> CONFIRM` |
 
-### Freeze
+A client brand, investigation flag, AI alert or suspected alt is not proof of misconduct. View-only access is not permission to edit assets. Keep sensitive coordinates, private messages, and investigation data out of ordinary chat. See [[Incident Playbooks]] and [[Inventory and Confiscation Safety]].
 
-Use during an active investigation when the player must be kept in place or
-prevented from changing evidence. A freeze is temporary and should have a staff
-member actively handling it.
+## Discord and web
 
-### Escalation
+Use the approved StaffBot `/moderate` or private user/message context action for the relevant platform. `/review-queue` exposes authorized review queues, and `/review-request` supports eligible reviewers. Use only your own verified linked staff identity; do not share a staff launch link. Confirm the target, platform, intent and actual result. The private staff browser workspace is separate from the public appeal/punishment site.
 
-Ask another staff member when the evidence is unclear, the incident is unusually
-serious, a permanent action may be needed, or the interface asks for approval.
-Do not work around an approval requirement with another command.
+See [[Discord Moderation Platform]] and [[Website and Web API]].
 
-## Applying a punishment
+## Stop rather than retry
 
-1. Run `/punish <player>`.
-2. Select the category and the reason that best match the evidence.
-3. Read the result shown by the interface.
-4. Add a clear internal note and attach or reference the evidence.
-5. Confirm once.
+Do not repeatedly click or rerun a destructive action when it reports an error, changed recommendation, conflict, pending approval, unknown delivery or recovery state. Check history/case/status, record the ID and escalate if the outcome is uncertain. If a staff snapshot is not restored correctly, stop normal play and follow [[Recovery and Troubleshooting]].
 
-The interface is intended to calculate the configured result from the reason and
-relevant history. Staff should not need to memorize punishment durations.
-
-See [[Punishment System]] for more detail.
-
-## Staff mode and vanish
-
-- Use `/staff` when beginning active staff work that needs staff tools.
-- Use `/vanish` when hidden observation is actually needed.
-- Leave staff mode when the investigation is finished.
-- Never use vanish or staff tools to gain gameplay information for yourself or
-  other players.
-
-See [[Staff Mode, Vanish, and Freeze|Staff-Mode-Vanish-and-Freeze]].
-
-## Inventory and inspection tools
-
-Use `/invsee`, `/endersee`, `/inspect`, and related tools only for a report, case,
-or legitimate investigation.
-
-Viewing an inventory does not mean you should edit it. Use the case-linked
-confiscation workflow when evidence or prohibited assets must be removed. Do not
-manually delete items as a shortcut.
-
-See [[Inventory and Confiscation Safety]].
-
-## When something goes wrong
-
-Stop and ask for help when:
-
-- a command reports an error, conflict, pending approval, or recovery state;
-- the action appears to have happened only partially;
-- the wrong player, reason, or item may have been selected;
-- an inventory or balance does not match what was expected;
-- a player disconnects during a sensitive action;
-- you are unsure whether repeating the command is safe.
-
-Do not repeatedly click or rerun a destructive action. Record what happened and
-send it to an Admin or Founder with the relevant report or case.
-
-## Useful pages
-
-- [[Staff Handbook]]
-- [[Helper Guide]]
-- [[Punishment System]]
-- [[Reports and Evidence]]
-- [[Staff Mode, Vanish, and Freeze|Staff-Mode-Vanish-and-Freeze]]
-- [[Incident Playbooks]]
-- [[Privacy and Data Handling]]
+When finished, hand off unresolved reports, release justified temporary restrictions when no longer needed, exit Staff Mode, and confirm your normal state is restored.
