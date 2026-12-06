@@ -2,13 +2,15 @@
 
 Helpers are the first level of staff support. Help players, handle ordinary permitted moderation, collect useful facts, and hand more complex incidents to an eligible Moderator or above. Read [[Staff Handbook]] first and use [[Moderator-Quick-Start]] as a command reference.
 
-## Your first shift
+## Getting started as a Helper
 
-1. Check `/staffwho`, staff chat and `/reports` if those interfaces are available and authorized.
+There are no scheduled staff shifts. You can play normally and help when you are online and available. Use Staff Mode for active staff work when required.
+
+1. When you are available to help, check `/staffwho`, staff chat and `/reports` if those interfaces are available and authorized.
 2. Enter `/staff` when performing active staff work. Helper Staff Mode is visible and starts in Spectator; Helpers may use their permitted protected Survival/Spectator profile but cannot use full vanish or Creative.
 3. Take one report, read its full context and find out whether another staff member is already handling it.
 4. Collect evidence and decide whether an ordinary response is justified. Ask for help if unsure.
-5. Record the outcome or hand it off, then exit Staff Mode and check that your regular state has returned.
+5. When returning to gameplay or logging off, record the outcome or hand it off. If you entered Staff Mode, exit it and check that your regular state has returned.
 
 ## What to do yourself
 

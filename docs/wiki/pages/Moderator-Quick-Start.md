@@ -2,7 +2,9 @@
 
 Use this as a practical command reference. Read [[Staff Handbook]] for judgment and conduct, [[Helper Guide]] for new Helpers, and [[Implementation Status]] for component-specific deployment boundaries. Commands below describe merged interfaces; use them only where approved and authorized.
 
-## Start a shift
+## When you are online and available
+
+Staff have no scheduled shifts. Help when you are online and available; enter Staff Mode for the work that requires it, rather than as a routine login step.
 
 | Need | Command or action |
 | --- | --- |
