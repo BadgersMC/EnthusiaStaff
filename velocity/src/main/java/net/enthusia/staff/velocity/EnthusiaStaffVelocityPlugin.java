@@ -2130,7 +2130,8 @@ public final class EnthusiaStaffVelocityPlugin {
                         target,
                         linkedAccounts.orElseGet(List::of),
                         linkedAccounts.isPresent(),
-                        relationships
+                        relationships,
+                        relatedPlayerNames(directory, relationships)
                 ).forEach(source::sendMessage);
             });
         }
@@ -2139,6 +2140,20 @@ public final class EnthusiaStaffVelocityPlugin {
         public boolean hasPermission(Invocation invocation) {
             return invocation.source().hasPermission("enthusiastaff.alts.view");
         }
+    }
+
+    /** Resolves display names for alt-related accounts; unknown accounts stay absent so the presentation falls back to the UUID. */
+    private Map<UUID, String> relatedPlayerNames(
+            net.enthusia.staff.domain.ports.PlayerDirectory directory,
+            List<AltRelationshipSummary> relationships
+    ) {
+        Map<UUID, String> names = new java.util.HashMap<>();
+        for (AltRelationshipSummary relationship : relationships) {
+            directory.find(relationship.otherPlayerId().toString())
+                    .flatMap(net.enthusia.staff.domain.player.PlayerIdentity::currentUsername)
+                    .ifPresent(name -> names.put(relationship.otherPlayerId(), name));
+        }
+        return Map.copyOf(names);
     }
 
     private Optional<List<CurrentLinkedMinecraftAccount>> currentLinkedAccounts(UUID playerId) {

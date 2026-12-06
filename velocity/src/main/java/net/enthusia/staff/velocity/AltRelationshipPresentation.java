@@ -4,6 +4,8 @@ import java.time.ZoneOffset;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.UUID;
 import net.enthusia.staff.domain.alt.AltRelationshipSummary;
 import net.enthusia.staff.domain.moderation.CurrentLinkedMinecraftAccount;
 import net.enthusia.staff.domain.player.PlayerIdentity;
@@ -20,16 +22,17 @@ final class AltRelationshipPresentation {
             PlayerIdentity target,
             List<CurrentLinkedMinecraftAccount> linkedAccounts,
             boolean linkedAccountsAvailable,
-            List<AltRelationshipSummary> relationships
+            List<AltRelationshipSummary> relationships,
+            Map<UUID, String> relatedPlayerNames
     ) {
-        if (target == null || linkedAccounts == null || relationships == null) {
+        if (target == null || linkedAccounts == null || relationships == null || relatedPlayerNames == null) {
             throw new IllegalArgumentException("alt relationship presentation fields must be present");
         }
         List<Component> lines = new ArrayList<>();
         String targetName = target.currentUsername().orElse(target.playerId().toString());
         lines.add(Component.text("Alt review for " + targetName + ":"));
         appendVerifiedLinks(lines, linkedAccounts, linkedAccountsAvailable);
-        appendNetworkRelationships(lines, relationships);
+        appendNetworkRelationships(lines, relationships, relatedPlayerNames);
         return List.copyOf(lines);
     }
 
@@ -49,10 +52,18 @@ final class AltRelationshipPresentation {
         }
     }
 
-    private static void appendNetworkRelationships(List<Component> lines, List<AltRelationshipSummary> relationships) {
+    private static void appendNetworkRelationships(
+            List<Component> lines,
+            List<AltRelationshipSummary> relationships,
+            Map<UUID, String> relatedPlayerNames
+    ) {
         lines.add(Component.text("Network relationships: " + relationships.size()));
         for (AltRelationshipSummary relationship : relationships) {
-            lines.add(Component.text("- " + relationship.otherPlayerId() + " "
+            // Show the player's name when the directory knows it; the raw UUID is
+            // only a fallback for accounts the directory has never recorded.
+            String displayName = relatedPlayerNames.getOrDefault(
+                    relationship.otherPlayerId(), relationship.otherPlayerId().toString());
+            lines.add(Component.text("- " + displayName + " "
                     + relationship.state() + " confidence="
                     + Math.round(relationship.confidence() * 100.0) + "%"
                     + (relationship.lockedUntilReopened() ? " locked" : "")));
