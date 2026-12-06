@@ -430,6 +430,9 @@ public final class StaffModeManager implements Listener {
         }
         StaffStateCodec.Captured captured;
         try {
+            // Never let a leaked staff flag be captured as the player's normal
+            // state; the exit restore would then reapply it forever.
+            repairLeakedStaffFlags(playerId, player);
             captured = codec.capture(player, serverId);
         } catch (RuntimeException exception) {
             failEntry(playerId);
@@ -675,11 +678,71 @@ public final class StaffModeManager implements Listener {
             return false;
         }
         removeStaffTools(player);
+        repairLeakedStaffFlags(playerId, player);
         if (closedSession != null) {
             removeCompletedRuntimeState(playerId);
             completedExit.set(true);
         }
         return true;
+    }
+
+    /**
+     * Reads the stored invulnerability flag for the leak repair. A repair must
+     * never break the session cleanup around it, so when the stored flag cannot
+     * be verified for a player implementation the invulnerability check is
+     * skipped (and logged) instead of aborting the remaining flag repairs.
+     */
+    private boolean storedInvulnerabilityFlagSet(UUID playerId, Player player) {
+        try {
+            return StaffInvulnerabilityFlag.read(player);
+        } catch (IllegalStateException exception) {
+            plugin.getLogger().log(Level.FINE,
+                    "Stored invulnerability flag could not be verified for " + playerId, exception);
+            return false;
+        }
+    }
+
+    /**
+     * Repairs staff-profile flags that leaked into a player's persistent state.
+     *
+     * <p>Staff mode owns the persistent invulnerability flag (Paper stores it in
+     * playerdata). When a session ended without its snapshot restore — a quit,
+     * crash, or failed transfer while on duty — the flag survived the relog, and
+     * the session-less join cleanup previously removed tools only, so nothing ever
+     * cleared it. Worse, the next staff-mode entry captured the leaked flag as the
+     * player's normal state, so every later exit faithfully restored it. Callers
+     * invoke this only where no staff profile is applied (no active session, or
+     * before the entry snapshot is captured). Unrestricted identities are exempt:
+     * their permanent duty context is deliberate.</p>
+     */
+    private void repairLeakedStaffFlags(UUID playerId, Player player) {
+        if (isUnrestricted(player)) {
+            return;
+        }
+        boolean repaired = false;
+        if (storedInvulnerabilityFlagSet(playerId, player)) {
+            player.setInvulnerable(false);
+            repaired = true;
+        }
+        if (!player.isCollidable()) {
+            player.setCollidable(true);
+            repaired = true;
+        }
+        if (!player.getCanPickupItems()) {
+            player.setCanPickupItems(true);
+            repaired = true;
+        }
+        if (player.getAllowFlight()
+                && (player.getGameMode() == GameMode.SURVIVAL
+                        || player.getGameMode() == GameMode.ADVENTURE)) {
+            player.setFlying(false);
+            player.setAllowFlight(false);
+            repaired = true;
+        }
+        if (repaired) {
+            plugin.getLogger().warning("Repaired leaked staff-mode state flags for " + playerId);
+            logStaffAction(player, "staff-state-leak-repaired", "flags reset outside an active session");
+        }
     }
 
     private void finishRetiredInactiveRecovery(UUID playerId, Object recoveryAttempt) {
@@ -811,6 +874,9 @@ public final class StaffModeManager implements Listener {
 
     private StaffStateCodec.Captured captureDetachedState(UUID playerId, Player player) {
         try {
+            // The rebind snapshot becomes the session's return state; it must be
+            // the destination's native state, not a leaked staff profile.
+            repairLeakedStaffFlags(playerId, player);
             return codec.capture(player, serverId);
         } catch (RuntimeException exception) {
             recoveryGate.retry(playerId);
