@@ -1,6 +1,6 @@
 # Remaining Development Map
 
-EnthusiaStaff is live and under active development. This map is not a package-worker dashboard or a declaration that the entire project is pre-release. [[Implementation Status]] tracks merged source; [current roadmap](https://github.com/wsg138/EnthusiaStaff/blob/main/docs/current-roadmap.md), open issues and PRs track assigned work.
+EnthusiaStaff is live and under active development. This map is not a package-worker dashboard or a declaration that the entire project is pre-release. [Implementation Status](https://github.com/wsg138/EnthusiaStaff/wiki/Implementation-Status) tracks merged source; [current roadmap](https://github.com/wsg138/EnthusiaStaff/blob/main/docs/current-roadmap.md), open issues and PRs track assigned work.
 
 ## Remaining areas
 
@@ -34,9 +34,9 @@ LiteBans has been removed from the current network according to the [current fea
 
 ## Start here
 
-- [[Developer Guide Index]] and [[Developer Code Guide]] — source navigation
-- [[Build and Testing]] and [[Code Review Guide]] — evidence and review
-- [[Moderation, Punishments, and Reports]] and [[AI Moderation Review]] — moderation
-- [[Staff Tools, Investigations, and Player-State Safety]] — staff and recovery
-- [[Discord Moderation Platform]] and [[Website and Web API]] — Discord/web
-- [[Integrations, Migration, and Release Readiness]] — provider and cutover boundaries
+- [Developer Guide Index](https://github.com/wsg138/EnthusiaStaff/wiki/Developer-Guide-Index) and [Developer Code Guide](https://github.com/wsg138/EnthusiaStaff/wiki/Developer-Code-Guide) — source navigation
+- [Build and Testing](https://github.com/wsg138/EnthusiaStaff/wiki/Build-and-Testing) and [Code Review Guide](https://github.com/wsg138/EnthusiaStaff/wiki/Code-Review-Guide) — evidence and review
+- [Moderation, Punishments, and Reports](https://github.com/wsg138/EnthusiaStaff/wiki/Moderation%2C-Punishments%2C-and-Reports) and [AI Moderation Review](https://github.com/wsg138/EnthusiaStaff/wiki/AI-Moderation-Review) — moderation
+- [Staff Tools, Investigations, and Player State Safety](https://github.com/wsg138/EnthusiaStaff/wiki/Staff-Tools%2C-Investigations%2C-and-Player-State-Safety) — staff and recovery
+- [Discord Moderation Platform](https://github.com/wsg138/EnthusiaStaff/wiki/Discord-Moderation-Platform) and [Website and Web API](https://github.com/wsg138/EnthusiaStaff/wiki/Website-and-Web-API) — Discord/web
+- [Integrations, Migration, and Release Readiness](https://github.com/wsg138/EnthusiaStaff/wiki/Integrations%2C-Migration%2C-and-Release-Readiness) — provider and cutover boundaries

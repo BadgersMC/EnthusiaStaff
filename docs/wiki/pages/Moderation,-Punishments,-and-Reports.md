@@ -2,7 +2,7 @@
 
 This hub covers cases, sanctions, punishment selection and approval, escalation, history, appeals, player reports, retained evidence, and strict automod/client evidence.
 
-For staff procedure, start with [[Staff Handbook]], [[Punishment System]], [[Reports and Evidence]] or [[AI Moderation Review]]. For detailed source tracing, use [[Developer Code Guide]]. For review invariants, use [[Code Review Guide]].
+For staff procedure, start with [Staff Handbook](https://github.com/wsg138/EnthusiaStaff/wiki/Staff-Handbook), [Punishment System](https://github.com/wsg138/EnthusiaStaff/wiki/Punishment-System), [Reports and Evidence](https://github.com/wsg138/EnthusiaStaff/wiki/Reports-and-Evidence) or [AI Moderation Review](https://github.com/wsg138/EnthusiaStaff/wiki/AI-Moderation-Review). For detailed source tracing, use [Developer Code Guide](https://github.com/wsg138/EnthusiaStaff/wiki/Developer-Code-Guide). For review invariants, use [Code Review Guide](https://github.com/wsg138/EnthusiaStaff/wiki/Code-Review-Guide).
 
 ## Quick status
 
@@ -37,7 +37,7 @@ Primary source:
 - [JdbcModerationStore](https://github.com/wsg138/EnthusiaStaff/blob/main/persistence/src/main/java/net/enthusia/staff/persistence/JdbcModerationStore.java)
 - [JdbcCaseReviewStore](https://github.com/wsg138/EnthusiaStaff/blob/main/persistence/src/main/java/net/enthusia/staff/persistence/JdbcCaseReviewStore.java)
 
-Important review properties are combined-sanction atomicity, idempotency, locked authority checks, stable reason identity, append-only history, safe public projections and durable network/notification state. See [[Code Review Guide]].
+Important review properties are combined-sanction atomicity, idempotency, locked authority checks, stable reason identity, append-only history, safe public projections and durable network/notification state. See [Code Review Guide](https://github.com/wsg138/EnthusiaStaff/wiki/Code-Review-Guide).
 
 ## Punishment interface and durable drafts
 
@@ -53,7 +53,7 @@ Primary paths:
 
 Drafts are durable and resumable, but a resumed draft must still revalidate current history, policy, target state and authority before final commit.
 
-Staff procedure: [[Punishment System]].
+Staff procedure: [Punishment System](https://github.com/wsg138/EnthusiaStaff/wiki/Punishment-System).
 
 ## Authority and approval requests
 
@@ -74,7 +74,7 @@ Primary paths:
 - [PunishmentRequestService](https://github.com/wsg138/EnthusiaStaff/blob/main/domain/src/main/java/net/enthusia/staff/domain/application/PunishmentRequestService.java)
 - [JdbcPunishmentRequestStore](https://github.com/wsg138/EnthusiaStaff/blob/main/persistence/src/main/java/net/enthusia/staff/persistence/JdbcPunishmentRequestStore.java)
 
-See [[Roles and Permissions|Rank-Authority]].
+See [Roles and Permissions](https://github.com/wsg138/EnthusiaStaff/wiki/Rank-Authority).
 
 ## Request notifications
 
@@ -163,7 +163,7 @@ Primary paths:
 
 The supported RoseChat private-message bridge and complete provider/Discord/distributed staging are still limitations. A report is investigation input, not proof of a violation.
 
-Staff procedure: [[Reports and Evidence]]. Configuration: [[Report Configuration]]. Privacy: [[Privacy and Data Handling]].
+Staff procedure: [Reports and Evidence](https://github.com/wsg138/EnthusiaStaff/wiki/Reports-and-Evidence). Configuration: [Report Configuration](https://github.com/wsg138/EnthusiaStaff/wiki/Report-Configuration). Privacy: [Privacy and Data Handling](https://github.com/wsg138/EnthusiaStaff/wiki/Privacy-and-Data-Handling).
 
 ## Strict automod and client evidence
 
@@ -180,16 +180,16 @@ Do not invent RoseChat or client-provider APIs. If the required provider contrac
 
 ## Go deeper
 
-- [[Punishment System]] — staff punishment procedure.
-- [[Reports and Evidence]] — report/evidence procedure.
-- [[Report Configuration]] — report policy/GUI configuration.
-- [[Roles and Permissions|Rank-Authority]] — rank authority.
-- [[Privacy and Data Handling]] — evidence/public-data boundaries.
-- [[Developer Code Guide]] — detailed source traces.
-- [[Code Review Guide]] — authority, transaction, distributed and privacy review checklist.
-- [[Build and Testing]] — what automated versus runtime evidence proves.
-- [[Implementation Status]] — overall product status.
+- [Punishment System](https://github.com/wsg138/EnthusiaStaff/wiki/Punishment-System) — staff punishment procedure.
+- [Reports and Evidence](https://github.com/wsg138/EnthusiaStaff/wiki/Reports-and-Evidence) — report/evidence procedure.
+- [Report Configuration](https://github.com/wsg138/EnthusiaStaff/wiki/Report-Configuration) — report policy/GUI configuration.
+- [Roles and Permissions](https://github.com/wsg138/EnthusiaStaff/wiki/Rank-Authority) — rank authority.
+- [Privacy and Data Handling](https://github.com/wsg138/EnthusiaStaff/wiki/Privacy-and-Data-Handling) — evidence/public-data boundaries.
+- [Developer Code Guide](https://github.com/wsg138/EnthusiaStaff/wiki/Developer-Code-Guide) — detailed source traces.
+- [Code Review Guide](https://github.com/wsg138/EnthusiaStaff/wiki/Code-Review-Guide) — authority, transaction, distributed and privacy review checklist.
+- [Build and Testing](https://github.com/wsg138/EnthusiaStaff/wiki/Build-and-Testing) — what automated versus runtime evidence proves.
+- [Implementation Status](https://github.com/wsg138/EnthusiaStaff/wiki/Implementation-Status) — overall product status.
 
 ## AI review and newer cross-surface behavior
 
-Paper includes a permission-gated AI review interface with active-duty checks, separate detail/correction/admin permissions and stale response protection. See [[AI Moderation Review]]. StaffBot has investigation/case/note/linked-alt alert paths backed by V31, and the private browser has configured Minecraft and Discord action paths. Public website account linking and appeal edit/claim/reopen are merged. See [[Discord Moderation Platform]] and [[Website and Web API]]. These surfaces retain separate action, evidence and acceptance boundaries.
+Paper includes a permission-gated AI review interface with active-duty checks, separate detail/correction/admin permissions and stale response protection. See [AI Moderation Review](https://github.com/wsg138/EnthusiaStaff/wiki/AI-Moderation-Review). StaffBot has investigation/case/note/linked-alt alert paths backed by V31, and the private browser has configured Minecraft and Discord action paths. Public website account linking and appeal edit/claim/reopen are merged. See [Discord Moderation Platform](https://github.com/wsg138/EnthusiaStaff/wiki/Discord-Moderation-Platform) and [Website and Web API](https://github.com/wsg138/EnthusiaStaff/wiki/Website-and-Web-API). These surfaces retain separate action, evidence and acceptance boundaries.

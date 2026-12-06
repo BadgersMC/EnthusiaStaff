@@ -2,7 +2,7 @@
 
 This page explains EnthusiaStaff authority, rank identity and the difference between permission discovery, active duty context, and final application-service authorization.
 
-Exact command nodes belong in [[Commands and Permissions]]. Discord product behavior belongs in [[Discord Moderation Platform]].
+Exact command nodes belong in [Commands and Permissions](https://github.com/wsg138/EnthusiaStaff/wiki/Commands-and-Permissions). Discord product behavior belongs in [Discord Moderation Platform](https://github.com/wsg138/EnthusiaStaff/wiki/Discord-Moderation-Platform).
 
 ## Quick rule
 
@@ -82,7 +82,7 @@ Important rules:
 - Developer’s Discord-only temporary exception does not change the global Minecraft rank hierarchy.
 - Cross-platform consequences are authorized independently; there is no blanket “Discord authorized, therefore Minecraft authorized” shortcut.
 
-See [[Discord Moderation Platform]].
+See [Discord Moderation Platform](https://github.com/wsg138/EnthusiaStaff/wiki/Discord-Moderation-Platform).
 
 ## Helper
 
@@ -137,7 +137,7 @@ Application policy can always be stricter than the permission tree.
 
 Key domain areas include `DiscordModerationAuthorizationService` and related authorization request/snapshot/limit/operation/consequence/precondition policy types under `domain/.../auth/`.
 
-Runtime use is in StaffBot through linked actor resolution and punishment/moderation services. See [[Developer Code Guide]] for the current source trace.
+Runtime use is in StaffBot through linked actor resolution and punishment/moderation services. See [Developer Code Guide](https://github.com/wsg138/EnthusiaStaff/wiki/Developer-Code-Guide) for the current source trace.
 
 ## Review checklist
 
@@ -156,14 +156,14 @@ Before changing authority:
 
 ## See also
 
-- [[Commands and Permissions]]
-- [[Discord Moderation Platform]]
-- [[Staff Bot Runtime and Operations]]
-- [[Staff Mode, Vanish, and Freeze|Staff-Mode-Vanish-and-Freeze]]
-- [[Punishment System]]
-- [[Code Review Guide]]
-- [[Developer Code Guide]]
+- [Commands and Permissions](https://github.com/wsg138/EnthusiaStaff/wiki/Commands-and-Permissions)
+- [Discord Moderation Platform](https://github.com/wsg138/EnthusiaStaff/wiki/Discord-Moderation-Platform)
+- [Staff Bot Runtime and Operations](https://github.com/wsg138/EnthusiaStaff/wiki/Staff-Bot-Runtime-and-Operations)
+- [Staff Mode, Vanish, and Freeze](https://github.com/wsg138/EnthusiaStaff/wiki/Staff-Mode-Vanish-and-Freeze)
+- [Punishment System](https://github.com/wsg138/EnthusiaStaff/wiki/Punishment-System)
+- [Code Review Guide](https://github.com/wsg138/EnthusiaStaff/wiki/Code-Review-Guide)
+- [Developer Code Guide](https://github.com/wsg138/EnthusiaStaff/wiki/Developer-Code-Guide)
 
 ## AI review
 
-Queue, detail, correction and separately enabled admin override have distinct permissions. Player-originated AI review requires active duty; a model classification never grants punishment authority. See [[AI Moderation Review]].
+Queue, detail, correction and separately enabled admin override have distinct permissions. Player-originated AI review requires active duty; a model classification never grants punishment authority. See [AI Moderation Review](https://github.com/wsg138/EnthusiaStaff/wiki/AI-Moderation-Review).

@@ -73,7 +73,7 @@ current production tooling, rank limits, or recovery procedures.
 2. Record operation, patch, profile, case, fence, lease, backend, and checksums.
 3. Do not reopen the inventory editor.
 4. Do not clear rows or locks manually.
-5. Follow [[Recovery and Troubleshooting]].
+5. Follow [Recovery and Troubleshooting](https://github.com/wsg138/EnthusiaStaff/wiki/Recovery-and-Troubleshooting).
 
 ## Database or network outage
 
@@ -104,7 +104,7 @@ current production tooling, rank limits, or recovery procedures.
 
 ## AI moderation alert or disputed classification
 
-1. Use the authorized [[AI Moderation Review]] queue while on duty.
+1. Use the authorized [AI Moderation Review](https://github.com/wsg138/EnthusiaStaff/wiki/AI-Moderation-Review) queue while on duty.
 2. Read the available context; distinguish the model label from established conduct.
 3. If context is incomplete, record the limitation and defer for review.
 4. Submit an authorized correction only when justified. Do not treat it as an issued sanction or model-training action.
@@ -116,4 +116,4 @@ current production tooling, rank limits, or recovery procedures.
 2. Check the existing status/history using the authorized interface; do not create a second submission.
 3. Distinguish database commit, approval, external enforcement and player notification.
 4. Escalate if the session expired or the effect remains ambiguous. Keep launch links and private evidence restricted.
-5. See [[Discord Moderation Platform]], [[Website and Web API]] and [[Recovery and Troubleshooting]].
+5. See [Discord Moderation Platform](https://github.com/wsg138/EnthusiaStaff/wiki/Discord-Moderation-Platform), [Website and Web API](https://github.com/wsg138/EnthusiaStaff/wiki/Website-and-Web-API) and [Recovery and Troubleshooting](https://github.com/wsg138/EnthusiaStaff/wiki/Recovery-and-Troubleshooting).

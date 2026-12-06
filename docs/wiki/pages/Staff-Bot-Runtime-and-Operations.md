@@ -2,7 +2,7 @@
 
 The Enthusia Staff Bot is a **separate JDA application (Java 25 build, normally Java 21 bytecode)** that owns the privileged Discord Gateway/JDA connection for EnthusiaStaff. It is not a Paper plugin, a Velocity plugin, or a DiscordSRV extension.
 
-Use this page when you need to build, run, configure, deploy, recover, or debug StaffBot. For product behavior and authorization rules, start with [[Discord Moderation Platform]]. For the browser moderation workspace and website APIs, use [[Website and Web API]].
+Use this page when you need to build, run, configure, deploy, recover, or debug StaffBot. For product behavior and authorization rules, start with [Discord Moderation Platform](https://github.com/wsg138/EnthusiaStaff/wiki/Discord-Moderation-Platform). For the browser moderation workspace and website APIs, use [Website and Web API](https://github.com/wsg138/EnthusiaStaff/wiki/Website-and-Web-API).
 
 ## Quick answer
 
@@ -49,7 +49,7 @@ Run the non-network smoke test with:
 java -jar staff-bot/build/libs/EnthusiaStaff-StaffBot-<version>.jar --smoke-test
 ```
 
-Use the complete repository validation gate before treating a revision as a release candidate. See [[Build and Testing]].
+Use the complete repository validation gate before treating a revision as a release candidate. See [Build and Testing](https://github.com/wsg138/EnthusiaStaff/wiki/Build-and-Testing).
 
 ## Startup and configuration
 
@@ -93,7 +93,7 @@ Key safety rules:
 - ambiguous external outcomes are verified/reconciled rather than blindly repeated.
 - native Discord effects must not be reported successful only because an API request was sent.
 
-See [[Discord Moderation Platform]] and [[Code Review Guide]].
+See [Discord Moderation Platform](https://github.com/wsg138/EnthusiaStaff/wiki/Discord-Moderation-Platform) and [Code Review Guide](https://github.com/wsg138/EnthusiaStaff/wiki/Code-Review-Guide).
 
 ## Health and readiness
 
@@ -105,7 +105,7 @@ Keep health endpoints on the intended private/loopback boundary. Do not open a p
 
 StaffBot uses private service boundaries for moderation reads and authority checks. A Bloom/Pterodactyl TCP allocation does not automatically create a safe public API.
 
-Use an approved private route or protected tunnel for the specific service that requires it. Browser traffic for the private workspace terminates at Cloudflare; protected read/action requests back to StaffBot are independently authenticated and replay-protected. Production configured Minecraft actions use the signed Paper authority service; staging remains simulated. See [[Website and Web API]].
+Use an approved private route or protected tunnel for the specific service that requires it. Browser traffic for the private workspace terminates at Cloudflare; protected read/action requests back to StaffBot are independently authenticated and replay-protected. Production configured Minecraft actions use the signed Paper authority service; staging remains simulated. See [Website and Web API](https://github.com/wsg138/EnthusiaStaff/wiki/Website-and-Web-API).
 
 ## Deployment and updates
 
@@ -125,7 +125,7 @@ When StaffBot is unhealthy:
 4. if needed, roll back through the normal release path to the previous known-good artifact;
 5. recheck health and outstanding durable reconciliation state before resuming destructive actions.
 
-For general incident handling, see [[Recovery and Troubleshooting]].
+For general incident handling, see [Recovery and Troubleshooting](https://github.com/wsg138/EnthusiaStaff/wiki/Recovery-and-Troubleshooting).
 
 ## Important source paths
 
@@ -158,18 +158,18 @@ Web/read bridge:
 
 ## What is still separate/in progress
 
-Merged source contains the command bridge, investigation runtime, role reconciliation/SHADOW and configured web actions. The broader cross-platform action and report-notification work, production role/chat/console retirement and exact live acceptance are separate; never infer cutover from an available class. See [[Discord Moderation Platform]] for the current status boundary.
+Merged source contains the command bridge, investigation runtime, role reconciliation/SHADOW and configured web actions. The broader cross-platform action and report-notification work, production role/chat/console retirement and exact live acceptance are separate; never infer cutover from an available class. See [Discord Moderation Platform](https://github.com/wsg138/EnthusiaStaff/wiki/Discord-Moderation-Platform) for the current status boundary.
 
 ## See also
 
-- [[Discord Moderation Platform]]
-- [[Website and Web API]]
-- [[Architecture]]
-- [[Configuration]]
-- [[Build and Testing]]
-- [[Code Review Guide]]
-- [[Recovery and Troubleshooting]]
+- [Discord Moderation Platform](https://github.com/wsg138/EnthusiaStaff/wiki/Discord-Moderation-Platform)
+- [Website and Web API](https://github.com/wsg138/EnthusiaStaff/wiki/Website-and-Web-API)
+- [Architecture](https://github.com/wsg138/EnthusiaStaff/wiki/Architecture)
+- [Configuration](https://github.com/wsg138/EnthusiaStaff/wiki/Configuration)
+- [Build and Testing](https://github.com/wsg138/EnthusiaStaff/wiki/Build-and-Testing)
+- [Code Review Guide](https://github.com/wsg138/EnthusiaStaff/wiki/Code-Review-Guide)
+- [Recovery and Troubleshooting](https://github.com/wsg138/EnthusiaStaff/wiki/Recovery-and-Troubleshooting)
 
 ## Chat and managed-role operation
 
-Use the [chat transport](https://github.com/wsg138/EnthusiaStaff/blob/main/docs/discord-chat-transport.md), [chat cutover](https://github.com/wsg138/EnthusiaStaff/blob/main/docs/discord-chat-cutover.md) and [role synchronization](https://github.com/wsg138/EnthusiaStaff/blob/main/docs/discord-role-sync.md) runbooks. The isolated TEST chat runner and shared-process TEST peer must not send production events or share production-only routes. A gateway disconnect must fence stale callbacks and expire replacement readiness; do not use chat health as a substitute for moderation authority. See [[Protocol and Network Traffic]].
+Use the [chat transport](https://github.com/wsg138/EnthusiaStaff/blob/main/docs/discord-chat-transport.md), [chat cutover](https://github.com/wsg138/EnthusiaStaff/blob/main/docs/discord-chat-cutover.md) and [role synchronization](https://github.com/wsg138/EnthusiaStaff/blob/main/docs/discord-role-sync.md) runbooks. The isolated TEST chat runner and shared-process TEST peer must not send production events or share production-only routes. A gateway disconnect must fence stale callbacks and expire replacement readiness; do not use chat health as a substitute for moderation authority. See [Protocol and Network Traffic](https://github.com/wsg138/EnthusiaStaff/wiki/Protocol-and-Network-Traffic).

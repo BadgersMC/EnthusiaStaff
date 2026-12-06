@@ -1,6 +1,6 @@
 # Helper Guide
 
-Helpers are the first level of staff support. Help players, handle ordinary permitted moderation, collect useful facts, and hand more complex incidents to an eligible Moderator or above. Read [[Staff Handbook]] first and use [[Moderator-Quick-Start]] as a command reference.
+Helpers are the first level of staff support. Help players, handle ordinary permitted moderation, collect useful facts, and hand more complex incidents to an eligible Moderator or above. Read [Staff Handbook](https://github.com/wsg138/EnthusiaStaff/wiki/Staff-Handbook) first and use [Moderator Quick Start](https://github.com/wsg138/EnthusiaStaff/wiki/Moderator-Quick-Start) as a command reference.
 
 ## Getting started as a Helper
 
@@ -20,7 +20,7 @@ There are no scheduled staff shifts. You can play normally and help when you are
 - Use your permitted inspection tools only for a relevant staff purpose.
 - Submit an approval request when the calculated outcome exceeds your authority.
 
-A configured temporary outcome may still be rejected because of the target, reason, scope, duty state or active policy. Do not assume that a visible button grants permission. The actual policy and [[Rank-Authority]] control what you may do.
+A configured temporary outcome may still be rejected because of the target, reason, scope, duty state or active policy. Do not assume that a visible button grants permission. The actual policy and [Rank Authority](https://github.com/wsg138/EnthusiaStaff/wiki/Rank-Authority) control what you may do.
 
 ## What to hand off
 
@@ -44,7 +44,7 @@ This is an example of the workflow, not an additional punishment rule. If the fa
 
 ## Discord and review queues
 
-Use only approved StaffBot commands in appropriate private staff channels. The linked Minecraft staff identity and current policy control your authority, not a Discord role alone. If you can access a report queue but not a punishment/alt queue, do not seek a workaround. [[AI Moderation Review]] access, if granted, is also separate; evaluate the available evidence independently.
+Use only approved StaffBot commands in appropriate private staff channels. The linked Minecraft staff identity and current policy control your authority, not a Discord role alone. If you can access a report queue but not a punishment/alt queue, do not seek a workaround. [AI Moderation Review](https://github.com/wsg138/EnthusiaStaff/wiki/AI-Moderation-Review) access, if granted, is also separate; evaluate the available evidence independently.
 
 ## Important boundaries
 
@@ -57,4 +57,4 @@ Use only approved StaffBot commands in appropriate private staff channels. The l
 
 When escalating, provide the report/case reference, a short factual summary, allowed evidence, actions already attempted, known outcome and what remains to decide.
 
-Further reading: [[Reports and Evidence]], [[Punishment System]], [[Staff-Mode-Vanish-and-Freeze]], [[Incident Playbooks]], [[Privacy and Data Handling]].
+Further reading: [Reports and Evidence](https://github.com/wsg138/EnthusiaStaff/wiki/Reports-and-Evidence), [Punishment System](https://github.com/wsg138/EnthusiaStaff/wiki/Punishment-System), [Staff Mode Vanish and Freeze](https://github.com/wsg138/EnthusiaStaff/wiki/Staff-Mode-Vanish-and-Freeze), [Incident Playbooks](https://github.com/wsg138/EnthusiaStaff/wiki/Incident-Playbooks), [Privacy and Data Handling](https://github.com/wsg138/EnthusiaStaff/wiki/Privacy-and-Data-Handling).

@@ -9,7 +9,7 @@ Source checkpoint: December 6, 2026, [main at 9411ce30](https://github.com/wsg13
 - The [current feature reference](https://github.com/wsg138/EnthusiaStaff/blob/main/docs/feature-reference.md) records that EnthusiaStaff is live and LiteBans has been removed from the current network. Older LiteBans migration/shadow instructions are historical or relevant to a separate migration/rollback, not ordinary staff procedure.
 - The November 11 owner-reported Paper 0.1.1 installation is not an independently verified current artifact hash or proof of deployment on every backend.
 - The [private production web runbook](https://github.com/wsg138/EnthusiaStaff/blob/main/docs/staff-bot-production-web.md) describes the production StaffBot and browser architecture. Individual live capabilities depend on the installed artifacts, authority configuration, service health and acceptance.
-- A merged fix, passing unit test, test-server demonstration, or documentation change does not by itself establish current production deployment. See [[Build and Testing]].
+- A merged fix, passing unit test, test-server demonstration, or documentation change does not by itself establish current production deployment. See [Build and Testing](https://github.com/wsg138/EnthusiaStaff/wiki/Build-and-Testing).
 
 ## Current feature map
 
@@ -53,7 +53,7 @@ The highest merged migration version is **V31**. Do not assume versions are cont
 | V28–V30 | Policy v2 persistence, remedy enforcement foundations and full-overturn orchestration |
 | V31 | Discord investigation state |
 
-Use the [actual migration directory](https://github.com/wsg138/EnthusiaStaff/tree/main/persistence/src/main/resources/db/migration) and [[Core Platform and Infrastructure]] when reviewing upgrades. A migration existing on an open branch does not make it part of the deployed schema.
+Use the [actual migration directory](https://github.com/wsg138/EnthusiaStaff/tree/main/persistence/src/main/resources/db/migration) and [Core Platform and Infrastructure](https://github.com/wsg138/EnthusiaStaff/wiki/Core-Platform-and-Infrastructure) when reviewing upgrades. A migration existing on an open branch does not make it part of the deployed schema.
 
 ## Recent changes worth knowing
 
@@ -73,10 +73,10 @@ Current development includes additional punishment GUI/approval and guided-polic
 
 ## Where to start
 
-Staff: [[Staff Handbook]], [[Moderator-Quick-Start]], [[AI Moderation Review]].
+Staff: [Staff Handbook](https://github.com/wsg138/EnthusiaStaff/wiki/Staff-Handbook), [Moderator Quick Start](https://github.com/wsg138/EnthusiaStaff/wiki/Moderator-Quick-Start), [AI Moderation Review](https://github.com/wsg138/EnthusiaStaff/wiki/AI-Moderation-Review).
 
-Operators: [[Configuration]], [[Installation]], [[Recovery and Troubleshooting]].
+Operators: [Configuration](https://github.com/wsg138/EnthusiaStaff/wiki/Configuration), [Installation](https://github.com/wsg138/EnthusiaStaff/wiki/Installation), [Recovery and Troubleshooting](https://github.com/wsg138/EnthusiaStaff/wiki/Recovery-and-Troubleshooting).
 
-Developers: [[Developer Guide Index]], [[Developer Code Guide]], [[Code Review Guide]].
+Developers: [Developer Guide Index](https://github.com/wsg138/EnthusiaStaff/wiki/Developer-Guide-Index), [Developer Code Guide](https://github.com/wsg138/EnthusiaStaff/wiki/Developer-Code-Guide), [Code Review Guide](https://github.com/wsg138/EnthusiaStaff/wiki/Code-Review-Guide).
 
-Feature hubs: [[Moderation, Punishments, and Reports]], [[Discord Moderation Platform]], [[Website and Web API]], [[Staff Tools, Investigations, and Player-State Safety]], [[Integrations, Migration, and Release Readiness]].
+Feature hubs: [Moderation, Punishments, and Reports](https://github.com/wsg138/EnthusiaStaff/wiki/Moderation%2C-Punishments%2C-and-Reports), [Discord Moderation Platform](https://github.com/wsg138/EnthusiaStaff/wiki/Discord-Moderation-Platform), [Website and Web API](https://github.com/wsg138/EnthusiaStaff/wiki/Website-and-Web-API), [Staff Tools, Investigations, and Player State Safety](https://github.com/wsg138/EnthusiaStaff/wiki/Staff-Tools%2C-Investigations%2C-and-Player-State-Safety), [Integrations, Migration, and Release Readiness](https://github.com/wsg138/EnthusiaStaff/wiki/Integrations%2C-Migration%2C-and-Release-Readiness).

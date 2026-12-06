@@ -2,20 +2,20 @@
 
 This is the day-to-day guide for Enthusia staff, from a new Helper to an experienced Moderator. Your job is to keep the community fair and enjoyable, not to catch the largest possible number of people or win arguments with players.
 
-EnthusiaStaff is in use on the network and continues to change. Use the tools approved and available in your environment. [[Implementation Status]] distinguishes merged features from deployment and acceptance; this handbook does not grant permissions or create new punishment rules.
+EnthusiaStaff is in use on the network and continues to change. Use the tools approved and available in your environment. [Implementation Status](https://github.com/wsg138/EnthusiaStaff/wiki/Implementation-Status) distinguishes merged features from deployment and acceptance; this handbook does not grant permissions or create new punishment rules.
 
 ## Start here
 
 | I need to… | Where to go |
 | --- | --- |
-| Learn the basic commands and workflow | [[Moderator-Quick-Start]] |
-| Understand what I can do as a Helper | [[Helper Guide]] |
-| Investigate a report or possible violation | [[Reports and Evidence]] |
-| Issue, review or correct a punishment | [[Punishment System]] |
-| Observe a player or use staff tools | [[Staff-Mode-Vanish-and-Freeze]] |
-| Handle an incident I have not seen before | [[Incident Playbooks]] |
-| Moderate Discord or use the private staff website | [[Discord Moderation Platform]], [[Website and Web API]] |
-| Check authority or resolve an error | [[Rank-Authority]], [[Recovery and Troubleshooting]] |
+| Learn the basic commands and workflow | [Moderator Quick Start](https://github.com/wsg138/EnthusiaStaff/wiki/Moderator-Quick-Start) |
+| Understand what I can do as a Helper | [Helper Guide](https://github.com/wsg138/EnthusiaStaff/wiki/Helper-Guide) |
+| Investigate a report or possible violation | [Reports and Evidence](https://github.com/wsg138/EnthusiaStaff/wiki/Reports-and-Evidence) |
+| Issue, review or correct a punishment | [Punishment System](https://github.com/wsg138/EnthusiaStaff/wiki/Punishment-System) |
+| Observe a player or use staff tools | [Staff Mode Vanish and Freeze](https://github.com/wsg138/EnthusiaStaff/wiki/Staff-Mode-Vanish-and-Freeze) |
+| Handle an incident I have not seen before | [Incident Playbooks](https://github.com/wsg138/EnthusiaStaff/wiki/Incident-Playbooks) |
+| Moderate Discord or use the private staff website | [Discord Moderation Platform](https://github.com/wsg138/EnthusiaStaff/wiki/Discord-Moderation-Platform), [Website and Web API](https://github.com/wsg138/EnthusiaStaff/wiki/Website-and-Web-API) |
+| Check authority or resolve an error | [Rank Authority](https://github.com/wsg138/EnthusiaStaff/wiki/Rank-Authority), [Recovery and Troubleshooting](https://github.com/wsg138/EnthusiaStaff/wiki/Recovery-and-Troubleshooting) |
 
 ## 1. Expectations on and off duty
 
@@ -38,14 +38,14 @@ Permanent rank is not the same as active duty. Enter Staff Mode when the workflo
 | Admin | Complex decisions, higher-level reviews, serious incidents, recovery coordination and configuration within assigned authority. |
 | Founder/Owner | Exceptional authorization, final policy and operational decisions, major incidents and owner-level recovery. |
 
-These are practical responsibilities, not a substitute for [[Rank-Authority]]. Permissions, current duty state, target protection, platform and the configured policy determine whether an individual action is allowed. Never use a different command, another staff account or another platform to bypass a denial or required approval.
+These are practical responsibilities, not a substitute for [Rank Authority](https://github.com/wsg138/EnthusiaStaff/wiki/Rank-Authority). Permissions, current duty state, target protection, platform and the configured policy determine whether an individual action is allowed. Never use a different command, another staff account or another platform to bypass a denial or required approval.
 
 ## 3. Helping while online
 
 Enthusia does not schedule staff shifts. Staff help whenever they are online and available. Joining the server does not mean you have to enter Staff Mode or stop normal gameplay. Use Staff Mode when you need it for staff work.
 
 1. When you are available to help, check staff chat and pending work. Use `/staffwho` to see the authorized staff roster and pending request count when available.
-2. Enter `/staff` when the staff action requires active duty. Helpers remain visible; vanish-capable ranks can choose visible or vanished entry. See [[Staff-Mode-Vanish-and-Freeze]].
+2. Enter `/staff` when the staff action requires active duty. Helpers remain visible; vanish-capable ranks can choose visible or vanished entry. See [Staff Mode Vanish and Freeze](https://github.com/wsg138/EnthusiaStaff/wiki/Staff-Mode-Vanish-and-Freeze).
 3. Open `/reports` or the appropriate authorized review queue. Take responsibility for one investigation rather than duplicating another staff member's work.
 4. Collect the facts, choose a response, and record the outcome using the workflow below.
 5. If you need to return to gameplay or log off, finish or hand off any investigation you have taken responsibility for. Release temporary restrictions you own when they are no longer justified, using the approved procedure.
@@ -93,7 +93,7 @@ Open `/punish` for the online-player picker, or `/punish <player>` for a specifi
 
 An unfinished review may be resumable with `/punish resume <player>`. A draft or preview is not a punishment. The configured ladder, not a remembered duration or an AI recommendation, governs the current authoritative workflow. Policy v2 shadow results and unmerged guided-punishment work must not be treated as authority.
 
-See [[Punishment System]] for creation/corrections and [[Moderator-Quick-Start]] for the concise command flow.
+See [Punishment System](https://github.com/wsg138/EnthusiaStaff/wiki/Punishment-System) for creation/corrections and [Moderator Quick Start](https://github.com/wsg138/EnthusiaStaff/wiki/Moderator-Quick-Start) for the concise command flow.
 
 ## 7. Reports, evidence and notes
 
@@ -109,7 +109,7 @@ A useful note separates observations from interpretations. Include:
 
 Example (fictional): “Repeated unsolicited advertising in public chat after a reminder. Relevant chat context retained in the report. Reviewed the advertising reason; request submitted for review. No sanction confirmed yet.”
 
-Do not paste raw private messages, unrelated player information, or passwords into notes, public reasons or Discord channels. Do not assume all historical messages or exact punishment explanations are retained; use only evidence the approved system actually provides. See [[Reports and Evidence]] and [[Privacy and Data Handling]].
+Do not paste raw private messages, unrelated player information, or passwords into notes, public reasons or Discord channels. Do not assume all historical messages or exact punishment explanations are retained; use only evidence the approved system actually provides. See [Reports and Evidence](https://github.com/wsg138/EnthusiaStaff/wiki/Reports-and-Evidence) and [Privacy and Data Handling](https://github.com/wsg138/EnthusiaStaff/wiki/Privacy-and-Data-Handling).
 
 ## 8. Discord, website and AI review
 
@@ -125,7 +125,7 @@ Use the authorized website appeal process for appeals. Keep staff evidence and d
 
 When configured and permitted, `/aireview` opens the in-game AI review queue while on duty. Read the original context available to you, judge the conduct independently and use only the permitted review/correction controls. Do not blindly approve a model result, manufacture missing evidence, or punish separately merely because an AI label exists. If context is insufficient or the service is stale/unavailable, defer and escalate. Review actions and actual sanctions are distinct.
 
-See [[AI Moderation Review]] for the detailed queue and permission guide, and [[Discord Moderation Platform]] and [[Website and Web API]] for current implementation boundaries.
+See [AI Moderation Review](https://github.com/wsg138/EnthusiaStaff/wiki/AI-Moderation-Review) for the detailed queue and permission guide, and [Discord Moderation Platform](https://github.com/wsg138/EnthusiaStaff/wiki/Discord-Moderation-Platform) and [Website and Web API](https://github.com/wsg138/EnthusiaStaff/wiki/Website-and-Web-API) for current implementation boundaries.
 
 ## 9. Communicating with players
 
@@ -144,7 +144,7 @@ Stop and involve the appropriate reviewer or Admin/Owner when a target is protec
 
 For a handoff, include the report or case reference, what you observed, permitted evidence, what you attempted, the result actually shown, and the outstanding decision. Do not submit the same sanction again just because Discord delivery, network enforcement or the GUI response is delayed. For inventory or Staff Mode failures, stop further changes and preserve the recovery record.
 
-See [[Incident Playbooks]], [[Recovery and Troubleshooting]] and [[Inventory and Confiscation Safety]].
+See [Incident Playbooks](https://github.com/wsg138/EnthusiaStaff/wiki/Incident-Playbooks), [Recovery and Troubleshooting](https://github.com/wsg138/EnthusiaStaff/wiki/Recovery-and-Troubleshooting) and [Inventory and Confiscation Safety](https://github.com/wsg138/EnthusiaStaff/wiki/Inventory-and-Confiscation-Safety).
 
 ## Before returning to gameplay or logging off
 

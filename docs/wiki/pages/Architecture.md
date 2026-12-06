@@ -4,13 +4,13 @@ EnthusiaStaff is a distributed moderation platform spanning Minecraft servers/pr
 
 ## Quick orientation
 
-- Current product state: [[Implementation Status]]
-- Detailed source map: [[Developer Code Guide]]
-- Discord product/runtime: [[Discord Moderation Platform]] and [[Staff Bot Runtime and Operations]]
-- Public site/web APIs: [[Website and Web API]]
-- Review invariants: [[Code Review Guide]]
-- Evidence: [[Build and Testing]]
-- Paper/Velocity transport: [[Protocol and Network Traffic]]
+- Current product state: [Implementation Status](https://github.com/wsg138/EnthusiaStaff/wiki/Implementation-Status)
+- Detailed source map: [Developer Code Guide](https://github.com/wsg138/EnthusiaStaff/wiki/Developer-Code-Guide)
+- Discord product/runtime: [Discord Moderation Platform](https://github.com/wsg138/EnthusiaStaff/wiki/Discord-Moderation-Platform) and [Staff Bot Runtime and Operations](https://github.com/wsg138/EnthusiaStaff/wiki/Staff-Bot-Runtime-and-Operations)
+- Public site/web APIs: [Website and Web API](https://github.com/wsg138/EnthusiaStaff/wiki/Website-and-Web-API)
+- Review invariants: [Code Review Guide](https://github.com/wsg138/EnthusiaStaff/wiki/Code-Review-Guide)
+- Evidence: [Build and Testing](https://github.com/wsg138/EnthusiaStaff/wiki/Build-and-Testing)
+- Paper/Velocity transport: [Protocol and Network Traffic](https://github.com/wsg138/EnthusiaStaff/wiki/Protocol-and-Network-Traffic)
 
 ## Deployable shape
 
@@ -122,7 +122,7 @@ There are distinct web boundaries:
 3. **`moderation-web/`** — private production browser staff workspace and separate staging preview.
 4. **StaffBot private moderation read/action API** — authenticated service boundary for the workspace.
 
-The browser/Cloudflare layer is not a privileged database client or punishment writer. See [[Website and Web API]].
+The browser/Cloudflare layer is not a privileged database client or punishment writer. See [Website and Web API](https://github.com/wsg138/EnthusiaStaff/wiki/Website-and-Web-API).
 
 ## Durable authority and migrations
 
@@ -212,11 +212,11 @@ Public/site/Discord projections use explicit allowlists. Raw database/domain obj
 
 ## Continue deeper
 
-- [[Developer Code Guide]] — exact source ownership.
-- [[Code Review Guide]] — failure/review checklist.
-- [[Discord Moderation Platform]] — Discord product behavior/status.
-- [[Staff Bot Runtime and Operations]] — bot build/config/deploy/recovery.
-- [[Website and Web API]] — public/private web architecture and routes.
-- [[Protocol and Network Traffic]] — Paper–Velocity transport.
-- [[Core Platform and Infrastructure]] — runtime/platform hub.
-- [[Build and Testing]] — evidence interpretation.
+- [Developer Code Guide](https://github.com/wsg138/EnthusiaStaff/wiki/Developer-Code-Guide) — exact source ownership.
+- [Code Review Guide](https://github.com/wsg138/EnthusiaStaff/wiki/Code-Review-Guide) — failure/review checklist.
+- [Discord Moderation Platform](https://github.com/wsg138/EnthusiaStaff/wiki/Discord-Moderation-Platform) — Discord product behavior/status.
+- [Staff Bot Runtime and Operations](https://github.com/wsg138/EnthusiaStaff/wiki/Staff-Bot-Runtime-and-Operations) — bot build/config/deploy/recovery.
+- [Website and Web API](https://github.com/wsg138/EnthusiaStaff/wiki/Website-and-Web-API) — public/private web architecture and routes.
+- [Protocol and Network Traffic](https://github.com/wsg138/EnthusiaStaff/wiki/Protocol-and-Network-Traffic) — Paper–Velocity transport.
+- [Core Platform and Infrastructure](https://github.com/wsg138/EnthusiaStaff/wiki/Core-Platform-and-Infrastructure) — runtime/platform hub.
+- [Build and Testing](https://github.com/wsg138/EnthusiaStaff/wiki/Build-and-Testing) — evidence interpretation.

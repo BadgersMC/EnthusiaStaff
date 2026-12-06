@@ -2,13 +2,13 @@
 
 EnthusiaStaff has several runtime/configuration boundaries now: Paper, Velocity, the standalone StaffBot application, the public site component, and the production and staging moderation web workspaces. Not every setting participates in one hot-reloadable tree.
 
-- Core/runtime status: [[Implementation Status]]
-- Discord/StaffBot behavior: [[Discord Moderation Platform]] and [[Staff Bot Runtime and Operations]]
-- Website/web boundaries: [[Website and Web API]]
-- Commands/permissions: [[Commands and Permissions]]
-- Provider settings: [[Integrations]]
-- Report-specific configuration: [[Report Configuration]]
-- Validation/reload evidence: [[Build and Testing]]
+- Core/runtime status: [Implementation Status](https://github.com/wsg138/EnthusiaStaff/wiki/Implementation-Status)
+- Discord/StaffBot behavior: [Discord Moderation Platform](https://github.com/wsg138/EnthusiaStaff/wiki/Discord-Moderation-Platform) and [Staff Bot Runtime and Operations](https://github.com/wsg138/EnthusiaStaff/wiki/Staff-Bot-Runtime-and-Operations)
+- Website/web boundaries: [Website and Web API](https://github.com/wsg138/EnthusiaStaff/wiki/Website-and-Web-API)
+- Commands/permissions: [Commands and Permissions](https://github.com/wsg138/EnthusiaStaff/wiki/Commands-and-Permissions)
+- Provider settings: [Integrations](https://github.com/wsg138/EnthusiaStaff/wiki/Integrations)
+- Report-specific configuration: [Report Configuration](https://github.com/wsg138/EnthusiaStaff/wiki/Report-Configuration)
+- Validation/reload evidence: [Build and Testing](https://github.com/wsg138/EnthusiaStaff/wiki/Build-and-Testing)
 
 ## Current configuration sources
 
@@ -58,7 +58,7 @@ Both must be supplied together for that mode. Partial/mixed configuration must f
 
 Destructive Discord enforcement is intentionally explicit and defaults disabled. Configuration must never make a routine restart/reload accidentally activate production moderation authority.
 
-See [[Staff Bot Runtime and Operations]].
+See [Staff Bot Runtime and Operations](https://github.com/wsg138/EnthusiaStaff/wiki/Staff-Bot-Runtime-and-Operations).
 
 ## Website/API configuration
 
@@ -69,7 +69,7 @@ The Velocity website API and Cloudflare/browser surfaces have different configur
 - The moderation workspace uses Cloudflare Worker/static assets plus signed launch/session/read/action configuration. Staging is simulation-only; production actions use separately enabled owning services.
 - StaffBot owns the private read/action API and launch issuer used by the workspace.
 
-Do not collapse these into one shared secret or one public endpoint. See [[Website and Web API]].
+Do not collapse these into one shared secret or one public endpoint. See [Website and Web API](https://github.com/wsg138/EnthusiaStaff/wiki/Website-and-Web-API).
 
 ## Reason IDs, aliases and removed reasons
 
@@ -151,12 +151,12 @@ Configuration/reload remains **partial** as a single platform-wide system. Sever
 
 ## Related pages
 
-- [[Core Platform and Infrastructure]]
-- [[Discord Moderation Platform]]
-- [[Staff Bot Runtime and Operations]]
-- [[Website and Web API]]
-- [[Report Configuration]]
-- [[Integrations]]
-- [[Code Review Guide]]
-- [[Build and Testing]]
-- [[Recovery and Troubleshooting]]
+- [Core Platform and Infrastructure](https://github.com/wsg138/EnthusiaStaff/wiki/Core-Platform-and-Infrastructure)
+- [Discord Moderation Platform](https://github.com/wsg138/EnthusiaStaff/wiki/Discord-Moderation-Platform)
+- [Staff Bot Runtime and Operations](https://github.com/wsg138/EnthusiaStaff/wiki/Staff-Bot-Runtime-and-Operations)
+- [Website and Web API](https://github.com/wsg138/EnthusiaStaff/wiki/Website-and-Web-API)
+- [Report Configuration](https://github.com/wsg138/EnthusiaStaff/wiki/Report-Configuration)
+- [Integrations](https://github.com/wsg138/EnthusiaStaff/wiki/Integrations)
+- [Code Review Guide](https://github.com/wsg138/EnthusiaStaff/wiki/Code-Review-Guide)
+- [Build and Testing](https://github.com/wsg138/EnthusiaStaff/wiki/Build-and-Testing)
+- [Recovery and Troubleshooting](https://github.com/wsg138/EnthusiaStaff/wiki/Recovery-and-Troubleshooting)
