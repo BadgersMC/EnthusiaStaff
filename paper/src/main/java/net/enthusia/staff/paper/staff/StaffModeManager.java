@@ -676,19 +676,6 @@ public final class StaffModeManager implements Listener {
     }
 
     /**
-     * Repairs staff-profile flags that leaked into a player's persistent state.
-     *
-     * <p>Staff mode owns the persistent invulnerability flag (Paper stores it in
-     * playerdata). When a session ended without its snapshot restore — a quit,
-     * crash, or failed transfer while on duty — the flag survived the relog, and
-     * the session-less join cleanup previously removed tools only, so nothing ever
-     * cleared it. Worse, the next staff-mode entry captured the leaked flag as the
-     * player's normal state, so every later exit faithfully restored it. Callers
-     * invoke this only where no staff profile is applied (no active session, or
-     * before the entry snapshot is captured). Unrestricted identities are exempt:
-     * their permanent duty context is deliberate.</p>
-     */
-    /**
      * Reads the stored invulnerability flag for the leak repair. A repair must
      * never break the session cleanup around it, so when the stored flag cannot
      * be verified for a player implementation the invulnerability check is
@@ -704,6 +691,19 @@ public final class StaffModeManager implements Listener {
         }
     }
 
+    /**
+     * Repairs staff-profile flags that leaked into a player's persistent state.
+     *
+     * <p>Staff mode owns the persistent invulnerability flag (Paper stores it in
+     * playerdata). When a session ended without its snapshot restore — a quit,
+     * crash, or failed transfer while on duty — the flag survived the relog, and
+     * the session-less join cleanup previously removed tools only, so nothing ever
+     * cleared it. Worse, the next staff-mode entry captured the leaked flag as the
+     * player's normal state, so every later exit faithfully restored it. Callers
+     * invoke this only where no staff profile is applied (no active session, or
+     * before the entry snapshot is captured). Unrestricted identities are exempt:
+     * their permanent duty context is deliberate.</p>
+     */
     private void repairLeakedStaffFlags(UUID playerId, Player player) {
         if (isUnrestricted(player)) {
             return;
