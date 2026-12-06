@@ -29,6 +29,21 @@ class StaffDutyCommandGateWiringTest {
     }
 
     @Test
+    void punishOffDutyExemptionRequiresTheDedicatedPermissionAndOnlyCoversPunish() {
+        java.util.function.Predicate<String> granted =
+                node -> node.equals(StaffDutyCommandGate.PUNISH_OFF_DUTY_PERMISSION);
+        java.util.function.Predicate<String> notGranted = node -> false;
+
+        assertTrue(StaffDutyCommandGate.punishExemptOffDuty("punish", granted));
+        assertFalse(StaffDutyCommandGate.punishExemptOffDuty("punish", notGranted));
+        // The typed sanction labels and other gated commands are never exempted.
+        assertFalse(StaffDutyCommandGate.punishExemptOffDuty("ban", granted));
+        assertFalse(StaffDutyCommandGate.punishExemptOffDuty("mute", granted));
+        assertFalse(StaffDutyCommandGate.punishExemptOffDuty("reports", granted));
+        assertFalse(StaffDutyCommandGate.punishExemptOffDuty(null, granted));
+    }
+
+    @Test
     void restrictedCommandsAcceptExplicitUnrestrictedIdentityAuthority() throws IOException {
         String source = Files.readString(SOURCE).replace("\r\n", "\n");
         int start = source.indexOf("private boolean requiresOnDuty");
