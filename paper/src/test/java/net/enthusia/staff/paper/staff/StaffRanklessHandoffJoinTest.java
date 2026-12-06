@@ -55,7 +55,7 @@ class StaffRanklessHandoffJoinTest {
         fixture.storageAvailable = false;
 
         fixture.manager.onJoin(new PlayerJoinEvent(fixture.player, (Component) null));
-        drainRecovery(fixture);
+        runRecoverySteps(fixture);
 
         assertFalse(fixture.closed);
         assertTrue(fixture.recoveryGate().retryable(StaffModeRecoveryFixture.PLAYER_ID));
@@ -95,12 +95,20 @@ class StaffRanklessHandoffJoinTest {
     }
 
     private static void drainRecovery(StaffModeRecoveryFixture fixture) {
+        runRecoverySteps(fixture);
+        assertTrue(fixture.workers.queued.isEmpty(), "recovery must finish within the bounded fixture");
+    }
+
+    // While storage is unavailable the scheduled recovery retry keeps
+    // re-queueing work for as long as the player stays online, so the queues
+    // intentionally do not quiesce; run the same steps without expecting
+    // them to empty.
+    private static void runRecoverySteps(StaffModeRecoveryFixture fixture) {
         for (int step = 0; step < 5; step++) {
             if (!fixture.workers.queued.isEmpty()) {
                 fixture.workers.runNext();
             }
             fixture.runEntityTasks();
         }
-        assertTrue(fixture.workers.queued.isEmpty(), "recovery must finish within the bounded fixture");
     }
 }
