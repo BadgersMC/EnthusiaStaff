@@ -2,7 +2,7 @@
 
 This hub covers the foundation every other EnthusiaStaff feature depends on: runtime artifacts, module boundaries, lifecycle, MariaDB/Flyway, authenticated Paper–Velocity communication, authority bridges, configuration, identity, health and validation.
 
-For Discord runtime/product behavior use [[Discord Moderation Platform]] and [[Staff Bot Runtime and Operations]]. For the public site and web APIs use [[Website and Web API]].
+For Discord runtime/product behavior use [Discord Moderation Platform](https://github.com/wsg138/EnthusiaStaff/wiki/Discord-Moderation-Platform) and [Staff Bot Runtime and Operations](https://github.com/wsg138/EnthusiaStaff/wiki/Staff-Bot-Runtime-and-Operations). For the public site and web APIs use [Website and Web API](https://github.com/wsg138/EnthusiaStaff/wiki/Website-and-Web-API).
 
 ## Quick status
 
@@ -64,7 +64,7 @@ integration-tests      validation only; never deployed
 
 `integration-contracts` and `discord-platform-api` are contract boundaries, not second homes for moderation policy. The owning domain/application service remains authoritative.
 
-See [[Architecture]] for the full dependency model.
+See [Architecture](https://github.com/wsg138/EnthusiaStaff/wiki/Architecture) for the full dependency model.
 
 ## Paper lifecycle
 
@@ -110,7 +110,7 @@ Important paths:
 
 The runtime uses bounded workers, explicit environment/application/guild fences and safe shutdown/reconnect behavior. Destructive Discord enforcement is explicitly gated and defaults off.
 
-See [[Staff Bot Runtime and Operations]].
+See [Staff Bot Runtime and Operations](https://github.com/wsg138/EnthusiaStaff/wiki/Staff-Bot-Runtime-and-Operations).
 
 ## MariaDB and Flyway
 
@@ -149,7 +149,7 @@ Discord native effects need special care: an ambiguous remote result may not be 
 
 The protocol provides persistent authenticated communication without requiring an online player. It is at-least-once; effect-level safety comes from replay protection, durable inbox/outbox, idempotent handlers, ACK semantics and bounded reconnect/retry.
 
-See [[Protocol and Network Traffic]].
+See [Protocol and Network Traffic](https://github.com/wsg138/EnthusiaStaff/wiki/Protocol-and-Network-Traffic).
 
 ## Configuration and authority modes
 
@@ -157,7 +157,7 @@ Paper, Velocity, StaffBot and web components have different configuration/lifecy
 
 Authority/enforcement modes are safety boundaries, not convenience toggles. A broken dependency must not be bypassed by enabling a destructive mode simply to make a feature respond.
 
-See [[Configuration]].
+See [Configuration](https://github.com/wsg138/EnthusiaStaff/wiki/Configuration).
 
 ## Identity and player directory
 
@@ -175,17 +175,17 @@ Relevant surfaces include Paper/Velocity runtime health, `/estaff status`/verifi
 
 The repository combines Java tests, MariaDB Testcontainers, runtime-JAR verification, coverage/static analysis, StaffBot smoke/runtime checks, Wiki validation, protected staging, and web/component validation. These are different evidence classes.
 
-Use [[Build and Testing]] for exact commands and interpretation.
+Use [Build and Testing](https://github.com/wsg138/EnthusiaStaff/wiki/Build-and-Testing) for exact commands and interpretation.
 
 ## Go deeper
 
-- [[Architecture]]
-- [[Developer Code Guide]]
-- [[Code Review Guide]]
-- [[Discord Moderation Platform]]
-- [[Staff Bot Runtime and Operations]]
-- [[Website and Web API]]
-- [[Protocol and Network Traffic]]
-- [[Configuration]]
-- [[Recovery and Troubleshooting]]
-- [[Implementation Status]]
+- [Architecture](https://github.com/wsg138/EnthusiaStaff/wiki/Architecture)
+- [Developer Code Guide](https://github.com/wsg138/EnthusiaStaff/wiki/Developer-Code-Guide)
+- [Code Review Guide](https://github.com/wsg138/EnthusiaStaff/wiki/Code-Review-Guide)
+- [Discord Moderation Platform](https://github.com/wsg138/EnthusiaStaff/wiki/Discord-Moderation-Platform)
+- [Staff Bot Runtime and Operations](https://github.com/wsg138/EnthusiaStaff/wiki/Staff-Bot-Runtime-and-Operations)
+- [Website and Web API](https://github.com/wsg138/EnthusiaStaff/wiki/Website-and-Web-API)
+- [Protocol and Network Traffic](https://github.com/wsg138/EnthusiaStaff/wiki/Protocol-and-Network-Traffic)
+- [Configuration](https://github.com/wsg138/EnthusiaStaff/wiki/Configuration)
+- [Recovery and Troubleshooting](https://github.com/wsg138/EnthusiaStaff/wiki/Recovery-and-Troubleshooting)
+- [Implementation Status](https://github.com/wsg138/EnthusiaStaff/wiki/Implementation-Status)

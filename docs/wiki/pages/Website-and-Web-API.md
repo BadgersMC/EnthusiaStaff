@@ -24,7 +24,7 @@ Use the supported StaffBot `/moderate` command or authorized user/message contex
 - Confirm once. For Minecraft, the server-side policy resolves configured sanctions and approval requirements; for Discord, the effect policy and guild hierarchy govern the request.
 - Use **Check status** or the durable punishment/case record if a confirmation response is lost. Expired sessions or restarts may require checking history before preparing another action.
 
-Do not treat a simulated preview or queued request as a completed sanction. Inventory/economy/asset operations and unsupported actions stay in their approved in-game or owning-provider workflow. See [[Staff Handbook]] and [[Discord Moderation Platform]].
+Do not treat a simulated preview or queued request as a completed sanction. Inventory/economy/asset operations and unsupported actions stay in their approved in-game or owning-provider workflow. See [Staff Handbook](https://github.com/wsg138/EnthusiaStaff/wiki/Staff-Handbook) and [Discord Moderation Platform](https://github.com/wsg138/EnthusiaStaff/wiki/Discord-Moderation-Platform).
 
 ## Public site and appeals
 
@@ -82,7 +82,7 @@ Do not publish private tunnel routes, signing keys, raw tokens, actual configura
 
 Public projections must be explicitly allowlisted and bounded. Do not expose reporter identity, staff notes, private messages, raw network/alt identity, sensitive coordinates, provider payloads, credentials or private recovery state. Private staff access still requires current permission and a legitimate moderation purpose.
 
-See [[Privacy and Data Handling]] and [[Code Review Guide]].
+See [Privacy and Data Handling](https://github.com/wsg138/EnthusiaStaff/wiki/Privacy-and-Data-Handling) and [Code Review Guide](https://github.com/wsg138/EnthusiaStaff/wiki/Code-Review-Guide).
 
 ## Developer and operator navigation
 
@@ -90,6 +90,6 @@ See [[Privacy and Data Handling]] and [[Code Review Guide]].
 - [StaffBot implementation](https://github.com/wsg138/EnthusiaStaff/tree/main/staff-bot/src/main/java/net/enthusia/staff/discordbot): moderation read/action API and launch issuance.
 - [Worker source and tests](https://github.com/wsg138/EnthusiaStaff/tree/main/moderation-web): session/security, action forwarding, production and staging builds.
 - [Public site component](https://github.com/wsg138/EnthusiaStaff/tree/main/components/enthusia-site): frontend, Pages Functions and synchronized integration contract.
-- [[Staff Bot Runtime and Operations]], [[Configuration]], [[Build and Testing]], [[Recovery and Troubleshooting]].
+- [Staff Bot Runtime and Operations](https://github.com/wsg138/EnthusiaStaff/wiki/Staff-Bot-Runtime-and-Operations), [Configuration](https://github.com/wsg138/EnthusiaStaff/wiki/Configuration), [Build and Testing](https://github.com/wsg138/EnthusiaStaff/wiki/Build-and-Testing), [Recovery and Troubleshooting](https://github.com/wsg138/EnthusiaStaff/wiki/Recovery-and-Troubleshooting).
 
 Review exact artifact/configuration identity, direct-access denial, launch replay, expired/stale authorization, CSRF, private reads, action prepare/confirm/status, public privacy, and actual end-to-end outcomes separately.

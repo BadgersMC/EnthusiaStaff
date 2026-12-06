@@ -2,12 +2,12 @@
 
 Optional integrations must degrade independently. A missing or incompatible provider should disable only behavior that actually depends on it, surface an actionable health state, and leave unrelated moderation available when that is safe.
 
-- Overall release/integration status: [[Integrations, Migration, and Release Readiness]]
-- Discord/StaffBot: [[Discord Moderation Platform]]
-- StaffBot operations: [[Staff Bot Runtime and Operations]]
-- Public site/web APIs: [[Website and Web API]]
-- Core health/config: [[Core Platform and Infrastructure]], [[Configuration]]
-- Review guidance: [[Code Review Guide]]
+- Overall release/integration status: [Integrations, Migration, and Release Readiness](https://github.com/wsg138/EnthusiaStaff/wiki/Integrations%2C-Migration%2C-and-Release-Readiness)
+- Discord/StaffBot: [Discord Moderation Platform](https://github.com/wsg138/EnthusiaStaff/wiki/Discord-Moderation-Platform)
+- StaffBot operations: [Staff Bot Runtime and Operations](https://github.com/wsg138/EnthusiaStaff/wiki/Staff-Bot-Runtime-and-Operations)
+- Public site/web APIs: [Website and Web API](https://github.com/wsg138/EnthusiaStaff/wiki/Website-and-Web-API)
+- Core health/config: [Core Platform and Infrastructure](https://github.com/wsg138/EnthusiaStaff/wiki/Core-Platform-and-Infrastructure), [Configuration](https://github.com/wsg138/EnthusiaStaff/wiki/Configuration)
+- Review guidance: [Code Review Guide](https://github.com/wsg138/EnthusiaStaff/wiki/Code-Review-Guide)
 
 ## Integration matrix
 
@@ -64,7 +64,7 @@ StaffBot integrates with:
 - current Enthusia staff authority through the approved private authority boundary;
 - the private moderation-read service used by the staging web workspace.
 
-A Discord role or visible command is not sufficient authority. See [[Discord Moderation Platform]].
+A Discord role or visible command is not sufficient authority. See [Discord Moderation Platform](https://github.com/wsg138/EnthusiaStaff/wiki/Discord-Moderation-Platform).
 
 ### Managed-role contract
 
@@ -83,7 +83,7 @@ StaffBot role reconciliation and managed-role SHADOW are merged; provider/consum
 
 Velocity’s webhook outbox remains a separate one-way notification integration. It has at-least-once delivery/retry/privacy semantics and does not own interactive moderation.
 
-See [[Discord Delivery]].
+See [Discord Delivery](https://github.com/wsg138/EnthusiaStaff/wiki/Discord-Delivery).
 
 ## Website integration boundaries
 
@@ -101,7 +101,7 @@ A site/browser request must not directly mutate MariaDB or bypass central sancti
 
 `moderation-web/` is a private Worker/static-assets staff workspace with production and staging configurations. It uses signed one-time launches, secure sessions/CSRF and independently authenticated StaffBot reads/actions.
 
-Staging is simulation-only. Production configured punishment actions go through the owning service; the browser is not itself a punishment authority. See [[Website and Web API]].
+Staging is simulation-only. Production configured punishment actions go through the owning service; the browser is not itself a punishment authority. See [Website and Web API](https://github.com/wsg138/EnthusiaStaff/wiki/Website-and-Web-API).
 
 ## Enthusia-owned providers
 
@@ -177,13 +177,13 @@ For `discord-platform-api`, the same rule applies in reverse: consumer plugins s
 
 ## See also
 
-- [[Integrations, Migration, and Release Readiness]]
-- [[Discord Moderation Platform]]
-- [[Staff Bot Runtime and Operations]]
-- [[Website and Web API]]
-- [[Discord Delivery]]
-- [[Core Platform and Infrastructure]]
-- [[Configuration]]
-- [[Commands and Permissions]]
-- [[Code Review Guide]]
-- [[Build and Testing]]
+- [Integrations, Migration, and Release Readiness](https://github.com/wsg138/EnthusiaStaff/wiki/Integrations%2C-Migration%2C-and-Release-Readiness)
+- [Discord Moderation Platform](https://github.com/wsg138/EnthusiaStaff/wiki/Discord-Moderation-Platform)
+- [Staff Bot Runtime and Operations](https://github.com/wsg138/EnthusiaStaff/wiki/Staff-Bot-Runtime-and-Operations)
+- [Website and Web API](https://github.com/wsg138/EnthusiaStaff/wiki/Website-and-Web-API)
+- [Discord Delivery](https://github.com/wsg138/EnthusiaStaff/wiki/Discord-Delivery)
+- [Core Platform and Infrastructure](https://github.com/wsg138/EnthusiaStaff/wiki/Core-Platform-and-Infrastructure)
+- [Configuration](https://github.com/wsg138/EnthusiaStaff/wiki/Configuration)
+- [Commands and Permissions](https://github.com/wsg138/EnthusiaStaff/wiki/Commands-and-Permissions)
+- [Code Review Guide](https://github.com/wsg138/EnthusiaStaff/wiki/Code-Review-Guide)
+- [Build and Testing](https://github.com/wsg138/EnthusiaStaff/wiki/Build-and-Testing)

@@ -2,7 +2,7 @@
 
 EnthusiaStaff Paper includes an AI moderation review interface for authorized staff. It connects to a separately configured moderation service; the review queue is not itself the punishment system and an AI label is not a finding of misconduct.
 
-See [[Staff Handbook]] for conduct and investigation expectations and [[Implementation Status]] for deployment boundaries.
+See [Staff Handbook](https://github.com/wsg138/EnthusiaStaff/wiki/Staff-Handbook) for conduct and investigation expectations and [Implementation Status](https://github.com/wsg138/EnthusiaStaff/wiki/Implementation-Status) for deployment boundaries.
 
 ## Staff workflow
 
@@ -40,4 +40,4 @@ The queue and alerts must be delivered only to currently authorized recipients, 
 
 Operators should verify the configured service, queue freshness, authorization, safe private output, correction outcomes and provider failure behavior on the exact deployed candidate. Do not disclose endpoints, access keys, real player context or internal moderation service records.
 
-Related: [[Moderator-Quick-Start]], [[Reports and Evidence]], [[Privacy and Data Handling]], [[Code Review Guide]].
+Related: [Moderator Quick Start](https://github.com/wsg138/EnthusiaStaff/wiki/Moderator-Quick-Start), [Reports and Evidence](https://github.com/wsg138/EnthusiaStaff/wiki/Reports-and-Evidence), [Privacy and Data Handling](https://github.com/wsg138/EnthusiaStaff/wiki/Privacy-and-Data-Handling), [Code Review Guide](https://github.com/wsg138/EnthusiaStaff/wiki/Code-Review-Guide).

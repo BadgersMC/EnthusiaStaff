@@ -2,7 +2,7 @@
 
 This hub covers provider boundaries, Discord/StaffBot, website/web APIs, historical LiteBans migration/rollback material, distributed client/runtime acceptance, failure testing, and the evidence required for current or future authority transitions.
 
-For Discord product behavior use [[Discord Moderation Platform]]. For StaffBot deployment/recovery use [[Staff Bot Runtime and Operations]]. For the public site, Velocity API, and moderation web workspace use [[Website and Web API]].
+For Discord product behavior use [Discord Moderation Platform](https://github.com/wsg138/EnthusiaStaff/wiki/Discord-Moderation-Platform). For StaffBot deployment/recovery use [Staff Bot Runtime and Operations](https://github.com/wsg138/EnthusiaStaff/wiki/Staff-Bot-Runtime-and-Operations). For the public site, Velocity API, and moderation web workspace use [Website and Web API](https://github.com/wsg138/EnthusiaStaff/wiki/Website-and-Web-API).
 
 ## Quick status
 
@@ -30,7 +30,7 @@ Merged `main` has several Discord-related subsystems with different responsibili
 
 `staff-bot` is the standalone Java/JDA runtime that owns the privileged Discord Gateway, staff moderation/read UX, linked-staff actor resolution, Discord punishment execution/reconciliation where enabled, private moderation-read service, signed web-workspace launch issuance, and health/readiness.
 
-See [[Discord Moderation Platform]] and [[Staff Bot Runtime and Operations]].
+See [Discord Moderation Platform](https://github.com/wsg138/EnthusiaStaff/wiki/Discord-Moderation-Platform) and [Staff Bot Runtime and Operations](https://github.com/wsg138/EnthusiaStaff/wiki/Staff-Bot-Runtime-and-Operations).
 
 ### Legacy webhook delivery
 
@@ -42,7 +42,7 @@ The older Velocity webhook subsystem remains a separate outbound notification pa
 - Discord delivery failure does not roll back an already valid moderation commit;
 - at-least-once delivery can duplicate around a remote-success/local-crash window.
 
-See [[Discord Delivery]].
+See [Discord Delivery](https://github.com/wsg138/EnthusiaStaff/wiki/Discord-Delivery).
 
 ### Managed-role platform contract
 
@@ -81,7 +81,7 @@ Primary paths:
 - [WebsiteApiRouter](https://github.com/wsg138/EnthusiaStaff/blob/main/velocity/src/main/java/net/enthusia/staff/velocity/WebsiteApiRouter.java)
 - [Website appeal workflow store](https://github.com/wsg138/EnthusiaStaff/blob/main/persistence/src/main/java/net/enthusia/staff/persistence/JdbcWebsiteAppealWorkflowStore.java)
 
-Current merged route list and privacy boundary: [[Website and Web API]].
+Current merged route list and privacy boundary: [Website and Web API](https://github.com/wsg138/EnthusiaStaff/wiki/Website-and-Web-API).
 
 ### Public site component
 
@@ -101,7 +101,7 @@ The browser/Cloudflare boundary never becomes moderation authority merely becaus
 
 ## Website appeal workflow
 
-Merged source includes V17 website appeal workflow persistence and exact-sanction appeal behavior. Current routes are documented in [[Website and Web API]].
+Merged source includes V17 website appeal workflow persistence and exact-sanction appeal behavior. Current routes are documented in [Website and Web API](https://github.com/wsg138/EnthusiaStaff/wiki/Website-and-Web-API).
 
 Appeal acceptance must flow through central sanction authority and target the intended sanction. The merged router also contains own-appeal, edit, reviewer claim/reopen and signed website account linking routes.
 
@@ -118,7 +118,7 @@ External projections should use explicit allowlists. Public/site/Discord outputs
 - credentials/signing material/private service topology;
 - internal recovery/quarantine/provider payloads.
 
-See [[Privacy and Data Handling]].
+See [Privacy and Data Handling](https://github.com/wsg138/EnthusiaStaff/wiki/Privacy-and-Data-Handling).
 
 ## Enthusia-owned provider boundaries
 
@@ -154,7 +154,7 @@ Automated/synthetic import evidence does not replace representative private Lite
 
 During the historical shadow procedure, LiteBans remained authoritative while EnthusiaStaff recorded comparisons. That material is retained as migration/rollback evidence; it is not a statement that LiteBans is still active on the current network.
 
-Operator pages: [[LiteBans Migration]] and [[Shadow Mode and Cutover]].
+Operator pages: [LiteBans Migration](https://github.com/wsg138/EnthusiaStaff/wiki/LiteBans-Migration) and [Shadow Mode and Cutover](https://github.com/wsg138/EnthusiaStaff/wiki/Shadow-Mode-and-Cutover).
 
 ## Cutover and rollback
 
@@ -201,17 +201,17 @@ Changing relevant source, migration, configuration, provider contract, signing/a
 
 ## Go deeper
 
-- [[Discord Moderation Platform]]
-- [[Staff Bot Runtime and Operations]]
-- [[Website and Web API]]
-- [[Discord Delivery]]
-- [[Integrations]]
-- [[LiteBans Migration]]
-- [[Shadow Mode and Cutover]]
-- [[Recovery and Troubleshooting]]
-- [[Protocol and Network Traffic]]
-- [[Privacy and Data Handling]]
-- [[Developer Code Guide]]
-- [[Code Review Guide]]
-- [[Build and Testing]]
-- [[Implementation Status]]
+- [Discord Moderation Platform](https://github.com/wsg138/EnthusiaStaff/wiki/Discord-Moderation-Platform)
+- [Staff Bot Runtime and Operations](https://github.com/wsg138/EnthusiaStaff/wiki/Staff-Bot-Runtime-and-Operations)
+- [Website and Web API](https://github.com/wsg138/EnthusiaStaff/wiki/Website-and-Web-API)
+- [Discord Delivery](https://github.com/wsg138/EnthusiaStaff/wiki/Discord-Delivery)
+- [Integrations](https://github.com/wsg138/EnthusiaStaff/wiki/Integrations)
+- [LiteBans Migration](https://github.com/wsg138/EnthusiaStaff/wiki/LiteBans-Migration)
+- [Shadow Mode and Cutover](https://github.com/wsg138/EnthusiaStaff/wiki/Shadow-Mode-and-Cutover)
+- [Recovery and Troubleshooting](https://github.com/wsg138/EnthusiaStaff/wiki/Recovery-and-Troubleshooting)
+- [Protocol and Network Traffic](https://github.com/wsg138/EnthusiaStaff/wiki/Protocol-and-Network-Traffic)
+- [Privacy and Data Handling](https://github.com/wsg138/EnthusiaStaff/wiki/Privacy-and-Data-Handling)
+- [Developer Code Guide](https://github.com/wsg138/EnthusiaStaff/wiki/Developer-Code-Guide)
+- [Code Review Guide](https://github.com/wsg138/EnthusiaStaff/wiki/Code-Review-Guide)
+- [Build and Testing](https://github.com/wsg138/EnthusiaStaff/wiki/Build-and-Testing)
+- [Implementation Status](https://github.com/wsg138/EnthusiaStaff/wiki/Implementation-Status)

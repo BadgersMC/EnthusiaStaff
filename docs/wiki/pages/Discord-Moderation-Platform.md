@@ -2,7 +2,7 @@
 
 EnthusiaStaff includes a standalone StaffBot, linked Discord/Minecraft identities, durable Discord punishments, private browser moderation, investigation tools, configured console bridging, chat transport and managed-role reconciliation. They have separate activation and acceptance boundaries.
 
-Start with [[Staff Handbook]] for staff procedure, [[Staff Bot Runtime and Operations]] for deployment, and [[Website and Web API]] for browser/API behavior.
+Start with [Staff Handbook](https://github.com/wsg138/EnthusiaStaff/wiki/Staff-Handbook) for staff procedure, [Staff Bot Runtime and Operations](https://github.com/wsg138/EnthusiaStaff/wiki/Staff-Bot-Runtime-and-Operations) for deployment, and [Website and Web API](https://github.com/wsg138/EnthusiaStaff/wiki/Website-and-Web-API) for browser/API behavior.
 
 ## What is available in source
 
@@ -16,7 +16,7 @@ Start with [[Staff Handbook]] for staff procedure, [[Staff Bot Runtime and Opera
 | Console | Authenticated allowlisted command bridge | Specific channel, target, rank, permission and live duty gate; not unrestricted remote console. |
 | Chat | RoseChat ↔ Paper/Velocity ↔ StaffBot transport and rich-preview integration | Ephemeral transport and readiness-gated cutover; keep staging isolated. |
 | Roles | Managed-role API, configured group-to-role reconciliation and SHADOW evaluation | Do not infer production role migration or DiscordSRV retirement. |
-| Browser | Production protected staff workspace plus separate staging preview | See [[Website and Web API]]; simulation is not enforcement. |
+| Browser | Production protected staff workspace plus separate staging preview | See [Website and Web API](https://github.com/wsg138/EnthusiaStaff/wiki/Website-and-Web-API); simulation is not enforcement. |
 
 ## Staff workflow
 
@@ -27,7 +27,7 @@ Start with [[Staff Handbook]] for staff procedure, [[Staff Bot Runtime and Opera
 5. Confirm once and check the durable outcome. A pending or uncertain response does not mean the punishment did not happen.
 6. Keep private notes, links and evidence within the appropriate authorized interface.
 
-Do not assume cross-platform scope is automatic. Verified-account sanction inheritance is a defined enforcement policy, not permission to add unrelated suspected accounts manually. See [[Alt Investigations]] and [[Rank-Authority]].
+Do not assume cross-platform scope is automatic. Verified-account sanction inheritance is a defined enforcement policy, not permission to add unrelated suspected accounts manually. See [Alt Investigations](https://github.com/wsg138/EnthusiaStaff/wiki/Alt-Investigations) and [Rank Authority](https://github.com/wsg138/EnthusiaStaff/wiki/Rank-Authority).
 
 The merged listener also supports configured investigation commands and `/moderate-minecraft`; visibility, enablement and rank depend on the registered runtime. Review queue access can differ by view (punishments, reports or alts).
 
@@ -50,7 +50,7 @@ A Discord identity may represent multiple Minecraft UUIDs, while each current Mi
 
 The main Minecraft account is presentation/default identity, not the only account relevant to verified relationships. Do not equate an unverified shared network relationship with a verified account link. Staff-only linking and investigation information must not be exposed in public punishment or chat output.
 
-The signed website account lookup and link-challenge endpoints are described in [[Website and Web API]].
+The signed website account lookup and link-challenge endpoints are described in [Website and Web API](https://github.com/wsg138/EnthusiaStaff/wiki/Website-and-Web-API).
 
 ## Chat and console replacement
 
@@ -79,8 +79,8 @@ Configured managed roles are the only reconciliation candidates. Unmanaged/prote
 | Role reconciliation | DiscordRoleSyncService, ManagedRoleShadowService, discord-platform-api |
 | Database | [Persistence migrations](https://github.com/wsg138/EnthusiaStaff/tree/main/persistence/src/main/resources/db/migration), JDBC stores and integration tests |
 
-Use [[Developer Code Guide]] for source tracing and [[Code Review Guide]] for authorization, replay and external-effect invariants. [[Discord Delivery]] covers the distinct legacy webhook/outbox subsystem.
+Use [Developer Code Guide](https://github.com/wsg138/EnthusiaStaff/wiki/Developer-Code-Guide) for source tracing and [Code Review Guide](https://github.com/wsg138/EnthusiaStaff/wiki/Code-Review-Guide) for authorization, replay and external-effect invariants. [Discord Delivery](https://github.com/wsg138/EnthusiaStaff/wiki/Discord-Delivery) covers the distinct legacy webhook/outbox subsystem.
 
 ## Release boundary
 
-Do not enable a production Discord effect, remove a legacy integration, or advertise full cross-platform coverage based solely on merged source. The production and staging configurations, provider behavior, current exact artifact, guild permissions and acceptance evidence determine what is operational. See [[Implementation Status]].
+Do not enable a production Discord effect, remove a legacy integration, or advertise full cross-platform coverage based solely on merged source. The production and staging configurations, provider behavior, current exact artifact, guild permissions and acceptance evidence determine what is operational. See [Implementation Status](https://github.com/wsg138/EnthusiaStaff/wiki/Implementation-Status).
