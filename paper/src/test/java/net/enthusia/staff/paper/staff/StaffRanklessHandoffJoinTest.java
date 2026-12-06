@@ -56,6 +56,12 @@ class StaffRanklessHandoffJoinTest {
 
         fixture.manager.onJoin(new PlayerJoinEvent(fixture.player, (Component) null));
         runRecoverySteps(fixture);
+        // A begun attempt is not retryable until it fails, and the last
+        // scheduled retry has begun an attempt whose body is still queued;
+        // run that body so the gate settles back into its retryable state.
+        if (!fixture.workers.queued.isEmpty()) {
+            fixture.workers.runNext();
+        }
 
         assertFalse(fixture.closed);
         assertTrue(fixture.recoveryGate().retryable(StaffModeRecoveryFixture.PLAYER_ID));
