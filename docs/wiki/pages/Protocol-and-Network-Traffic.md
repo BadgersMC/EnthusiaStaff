@@ -103,7 +103,7 @@ The website bridge is inbound from EnthusiaStaff's perspective. It should not be
 
 The current repository's direct webhook HTTP boundary is owned by `DiscordOutboxWorker`; redirects are disabled and request/route policy is bounded. See [[Discord Delivery]].
 
-Future interactive Discord staff-bot work is a separate runtime boundary. The merged Discord identity/persistence/authorization foundations described in [[Discord Moderation Platform]] do not currently create another live outbound Discord client on `main`.
+StaffBot is a separate merged JDA runtime with Discord effects, private web read/action APIs, signed authority requests and an authenticated auxiliary STAFFBOT peer for ephemeral chat. The latter is not a durable moderation backend or outbox quorum member. See [[Discord Moderation Platform]] and the [chat transport contract](https://github.com/wsg138/EnthusiaStaff/blob/main/docs/discord-chat-transport.md).
 
 ## Discord notification privacy
 
@@ -163,7 +163,7 @@ Important tests include protocol authenticator/replay/transport tests and networ
 
 - [[Architecture]] — module and runtime topology.
 - [[Discord Delivery]] — current webhook outbox/renderer/retry behavior.
-- [[Discord Moderation Platform]] — merged Discord foundations versus future bot runtime.
+- [[Discord Moderation Platform]] — Discord gateway, action, chat, console and role boundaries.
 - [[Privacy and Data Handling]] — data exposure boundaries.
 - [[Recovery and Troubleshooting]] — network/outbox failure procedure.
 - [[Developer Code Guide]] — exact source traces.

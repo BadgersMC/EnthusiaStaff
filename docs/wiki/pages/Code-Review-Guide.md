@@ -182,14 +182,17 @@ Check:
 
 ## Flyway migrations
 
-Current merged migration ceiling is **V20**.
+Current merged migration ceiling is **V31**; V22/V23 are absent at this checkpoint.
 
 Recent milestones:
 
 - V17 website appeal workflow;
 - V18 Cheat Tester session journal;
 - V19 Discord moderation persistence;
-- V20 Discord account linking.
+- V20 Discord account linking;
+- V21/V24–V27 staff/vanish/investigation and custom-duration state;
+- V28–V30 Policy v2 persistence, remedies and full overturn;
+- V31 Discord investigation state.
 
 Review that:
 
@@ -201,7 +204,7 @@ Review that:
 - existing data is handled deliberately rather than silently invented;
 - Flyway repair/history rewrite is not used as a convenience shortcut.
 
-Open PRs may contain V21+ migrations; those are not merged schema until their PR lands.
+Open PRs may contain additional migrations; those are not merged schema until their PR lands. Reconcile numbering with active migration owners.
 
 ## Paper–Velocity distributed behavior
 
@@ -249,9 +252,9 @@ Check:
 - CSRF/session/rate/media/security controls match the route’s trust level;
 - deployment assumptions are not inferred from source presence alone.
 
-## Staging moderation web
+## Private moderation web
 
-`moderation-web/` is a staging-only staff workspace. Review its boundary as untrusted browser + protected Worker/session + private StaffBot read API.
+`moderation-web/` contains a production workspace with configured action paths and a separate staging preview. Review its boundary as untrusted browser + protected Worker/session + private StaffBot read/action API + owning authority service.
 
 Check:
 
@@ -262,8 +265,10 @@ Check:
 - StaffBot read requests are independently signed/body-bound/replay-protected/rate-limited;
 - responses are private/no-store and explicitly allowlisted;
 - raw Discord bot token is never sent to Cloudflare/browser/logs/artifacts;
-- staging token-derived signing bootstrap is not described as ideal production key architecture;
-- UI previews cannot silently perform live punishment/message deletion/case mutation/Minecraft enforcement;
+- token-derived signing bootstrap is not described as ideal production key architecture;
+- staging UI previews cannot perform live actions; production prepare/confirm/status is bound to actor, target, session and policy, and reauthorizes at the service boundary;
+- browser input cannot grant rank, arbitrary sanctions, approval or asset mutation;
+- uncertain effects are reconciled against existing durable IDs rather than issuing a replacement;
 - a successful staging web deployment is not called production moderation acceptance.
 
 ## Moderation authority
@@ -278,6 +283,14 @@ Across command, GUI, Discord, website and integration entry points verify:
 - actor authority is rechecked after asynchronous work before commit;
 - operational/authority fencing fails closed;
 - cross-platform consequences are independently authorized.
+
+## AI moderation review and identity inheritance
+
+Verify queue/detail/correction permissions, usable active duty, stale response fencing, recipient-owned delivery, current authorization after asynchronous work and private context projection. Administrative override must be separately enabled and authorized. An AI correction is not a punishment or automatic retraining event. See [[AI Moderation Review]].
+
+For linked-account enforcement verify current verified ownership, active source sanction and revision-bound inheritance/reactivation, unlink/reassignment cleanup, idempotency and exact child/root sanction semantics. Never replace verified-link evidence with an unverified network association.
+
+For the off-duty punishment exception verify the exact permission and intended path; it must not widen other staff tools, approval paths or target hierarchy rules.
 
 ## Player safety
 

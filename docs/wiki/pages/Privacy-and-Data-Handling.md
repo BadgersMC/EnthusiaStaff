@@ -212,3 +212,11 @@ Curiosity is not a valid staff purpose.
 - [[Website and Web API]]
 - [[Code Review Guide]]
 - [[Recovery and Troubleshooting]]
+
+## Current staff web, AI and notification boundaries
+
+Production private web actions and review queues require current linked staff identity, session/CSRF/authentication and action-specific authorization. Do not share launch links, browser session data or private investigation identifiers outside the authorized workflow. A production capability does not authorize raw database access.
+
+AI review context, corrections and event identifiers are restricted staff data. Do not assume every raw message or exact punishment explanation is retained; record only what the approved evidence surface actually provides. Do not send unrelated player context into a model or external service as a workaround. See [[AI Moderation Review]].
+
+Curated punishment notifications and player identity presentation must use the approved projection. A successful embed/DM is not proof of a completed sanction, and notification rendering must not expose private notes, report identity, linked-account investigations or exact private evidence.

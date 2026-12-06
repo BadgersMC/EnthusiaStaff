@@ -20,7 +20,7 @@ Optional integrations must degrade independently. A missing or incompatible prov
 | Legacy Discord webhooks | One-way staff notifications | Queue/retry durably; never undo a valid moderation action because Discord is down |
 | Velocity website API | Public projections + authenticated appeal workflow | Reject invalid auth/replay/bounds; never expose privileged records directly |
 | Public `enthusia-site` | Website/UI and Pages Functions | Public projection only; server-side functions mediate privileged backend access |
-| `moderation-web` | Staging staff browser workspace | Read/simulation only; signed/session/replay boundaries fail closed |
+| `moderation-web` | Private staff browser workspace | Production configured actions via owning authority; staging simulation; signed/session/replay boundaries fail closed |
 | RoseChat | Staff/global channels, mute, vanish recipients, PM evidence, automod | Disable only affected chat features |
 | Simple Voice Chat | Voice mute / vanish-aware recipients | Text moderation may remain; report voice enforcement unavailable |
 | ViaVersion/ViaBackwards | Protocol/version evidence | Mark evidence unknown/unavailable |
@@ -77,7 +77,7 @@ Review the distinction carefully:
 - role ownership/reconciliation must not remove unrelated externally managed roles;
 - desired membership must account for the approved multi-Minecraft-to-one-Discord linking semantics.
 
-Role-sync replacement/parity remains active development until its provider/consumer migration is merged and accepted.
+StaffBot role reconciliation and managed-role SHADOW are merged; provider/consumer migration, parity and production role authority remain separate acceptance questions.
 
 ### Legacy webhook subsystem
 
@@ -99,9 +99,9 @@ A site/browser request must not directly mutate MariaDB or bypass central sancti
 
 ### Moderation web
 
-`moderation-web/` is a staging-only Worker/static-assets staff workspace. It uses signed one-time launches, secure sessions/CSRF and independently signed/replay-protected StaffBot reads.
+`moderation-web/` is a private Worker/static-assets staff workspace with production and staging configurations. It uses signed one-time launches, secure sessions/CSRF and independently authenticated StaffBot reads/actions.
 
-It is intentionally not a punishment writer or production authority. See [[Website and Web API]].
+Staging is simulation-only. Production configured punishment actions go through the owning service; the browser is not itself a punishment authority. See [[Website and Web API]].
 
 ## Enthusia-owned providers
 

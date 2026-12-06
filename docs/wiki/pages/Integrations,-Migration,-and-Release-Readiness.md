@@ -13,11 +13,11 @@ For Discord product behavior use [[Discord Moderation Platform]]. For StaffBot d
 | Discord punishment/reconciliation | **Implemented, not production-accepted** | Production cutover/authority acceptance is separate from implementation. |
 | Discord/Minecraft account linking | **Implemented** | Full DiscordSRV retirement/role-sync/console/chat migration is separate work. |
 | Provider-neutral managed-role API | **Implemented contract foundation** | Provider/consumer migration/parity is not complete merely because the contract exists. |
-| Discord console replacement | **In development** | Authenticated command bridge is not merged current behavior. |
-| Discord evidence/case/alert expansion | **In development** | Active draft work remains unmerged. |
-| Cross-platform Discord/Minecraft moderation expansion | **In development** | Current merged scopes must not be silently widened. |
+| Discord console bridge | **Implemented, configured scope** | Exact-channel/command/rank/duty gates; verify staging and retirement separately. |
+| Discord evidence/cases/alerts | **Implemented, V31 persistence** | Verify actual authorization, retention and deployment. Further report-delivery work remains separate. |
+| Cross-platform moderation and identity | **Implemented in defined scopes** | Private web Minecraft/Discord action paths and verified inheritance; wider combined flow and unlink reconciliation remain separate. |
 | Public Enthusia site + Velocity website API | **Implemented, not production-accepted as a complete service** | Deployment/security/provider/operational acceptance remains. |
-| Staging moderation web workspace | **Available for accepted staging read/simulation scope** | Intentionally no destructive/production authority. |
+| Private moderation web | **Production and staging implementations** | Production configured actions are distinct from staging simulation; verify actual deployment. |
 | Enthusia-owned provider contracts | **Partial/provider-dependent** | Some provider-side APIs/implementations/acceptance remain incomplete. |
 | LiteBans import/shadow/cutover | **Historical migration tooling/evidence** | LiteBans has been removed from the current network; retain the tooling and evidence for audit, rollback history, and legacy compatibility. |
 | Full topology/release acceptance | **Blocked/incomplete** | One exact candidate still needs coherent distributed/provider/client/load/recovery/cutover acceptance. |
@@ -64,7 +64,7 @@ Discord command visibility or a Discord role is not final moderation authority. 
 
 Destructive Discord enforcement is intentionally explicit/default-off in runtime configuration. Production authority should move only after the exact candidate’s Discord-specific staging/reconciliation/failure/cutover evidence is accepted.
 
-Current open work for console replacement, role-sync parity, broader evidence/case/alerts and cross-platform moderation is development-only until merged.
+Console bridging, Discord investigation state and managed-role SHADOW are now present in merged source. Full migration/retirement, broader combined actions, report delivery and exact live acceptance still have separate gates.
 
 ## Website and web boundaries
 
@@ -87,15 +87,15 @@ Current merged route list and privacy boundary: [[Website and Web API]].
 
 [`components/enthusia-site/`](https://github.com/wsg138/EnthusiaStaff/tree/main/components/enthusia-site) is the synchronized public static site/Cloudflare Pages Functions component. Server-side functions mediate approved API access; frontend/browser code must not become a direct privileged database client.
 
-### Staging moderation web
+### Private moderation web
 
-[`moderation-web/`](https://github.com/wsg138/EnthusiaStaff/tree/main/moderation-web) is a separate staging-only Cloudflare Worker/static-assets staff workspace.
+[`moderation-web/`](https://github.com/wsg138/EnthusiaStaff/tree/main/moderation-web) is a separate Cloudflare Worker/static-assets staff workspace with production and staging configurations.
 
-It uses short-lived signed launch tickets, one-time replay protection, secure browser sessions, CSRF material, signed/body-bound StaffBot reads, rate limits and allowlisted responses. Current merged behavior is read/simulation-oriented: it does not independently punish, delete Discord messages, mutate cases/notes/sanctions, enforce Minecraft, mutate LiteBans or take production authority.
+It uses short-lived signed launch tickets, one-time replay protection, secure browser sessions, CSRF material, signed/body-bound StaffBot reads, rate limits and allowlisted responses. Staging remains read/simulation-oriented. Production supports configured Minecraft and Discord punishment actions through the owning service; the browser is not an independent punishment writer and cannot grant itself authority.
 
-### StaffBot private read API
+### StaffBot private read/action API
 
-The moderation workspace obtains privileged data through StaffBot’s authenticated/replay-protected private read service rather than direct MariaDB access.
+The moderation workspace obtains privileged data through StaffBot’s authenticated/replay-protected private read/action service rather than direct MariaDB access.
 
 The browser/Cloudflare boundary never becomes moderation authority merely because it can render privileged data.
 
@@ -103,7 +103,7 @@ The browser/Cloudflare boundary never becomes moderation authority merely becaus
 
 Merged source includes V17 website appeal workflow persistence and exact-sanction appeal behavior. Current routes are documented in [[Website and Web API]].
 
-Appeal acceptance must flow through central sanction authority and target the intended sanction. Draft work expanding edit/claim/reopen lifecycle is not merged current behavior.
+Appeal acceptance must flow through central sanction authority and target the intended sanction. The merged router also contains own-appeal, edit, reviewer claim/reopen and signed website account linking routes.
 
 ## Public/private data boundary
 

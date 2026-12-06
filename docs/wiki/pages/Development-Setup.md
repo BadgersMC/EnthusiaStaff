@@ -80,7 +80,7 @@ See [[Website and Web API]].
 - do not copy production provider jars/configuration/data into committed paths;
 - never commit `.env`, secrets, runtime folders, DBs, logs, private evidence or generated reports.
 
-StaffBot’s file-backed configuration mode is staging-only and must use the supported complete secret-file pair. See [[Staff Bot Runtime and Operations]].
+StaffBot’s file-backed configuration requires the supported complete private file pair. The production startup and staging startup contracts use separately validated application identities; never reuse a production secret in a local test. See [[Staff Bot Runtime and Operations]].
 
 ## Repository shape
 

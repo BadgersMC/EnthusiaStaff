@@ -67,12 +67,12 @@ Stop unsafe startup/work and compare migrations with the exact runtime artifact.
 Current merged history is through:
 
 ```text
-V20__discord_account_linking.sql
+V31__discord_investigation_state.sql
 ```
 
-Recent milestones are V17 website appeals, V18 Cheat Tester recovery, V19 Discord moderation persistence, and V20 account linking.
+Recent milestones include V17 appeals, V18 Cheat Tester recovery, V19–V20 Discord moderation/linking, V21/V24–V27 staff/vanish/investigation state, V28–V30 Policy v2 and V31 Discord investigations. Some migration numbers are absent.
 
-Do not edit an applied migration or use Flyway repair merely to make a modified historical file pass. A V21+ file visible only on an open PR is not current merged schema.
+Do not edit an applied migration or use Flyway repair merely to make a modified historical file pass. A file visible only on an open PR is not current merged schema.
 
 ## Paper–Velocity channel failure
 
@@ -223,7 +223,7 @@ If a launch fails:
 6. confirm cookies/session/CSRF are behaving as designed;
 7. keep the raw Discord bot token out of Cloudflare/browser debugging.
 
-The current moderation workspace is read/simulation-oriented. Do not add an emergency direct MariaDB or punishment-write path to “restore” functionality.
+Staging is read/simulation-oriented; production has configured action paths via owning authority. If confirmation is uncertain, check the existing punishment/case ID and action status before preparing another. Do not add an emergency direct MariaDB or punishment-write path.
 
 ## Optional provider unavailable
 
@@ -280,3 +280,7 @@ Keep credentials, raw addresses, private messages, link/alt history, coordinates
 - [[Protocol and Network Traffic]]
 - [[LiteBans Migration]]
 - [[Shadow Mode and Cutover]]
+
+## AI review unavailable or stale
+
+Check the authorized AI review queue status and service health. Do not promote a stale label to a finding, repeat a correction with an unknown outcome, or widen permissions to restore queue visibility. Check current active duty, queue/detail/correction permissions and exact recorded outcome; use [[AI Moderation Review]] for the workflow.

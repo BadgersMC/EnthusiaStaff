@@ -79,12 +79,15 @@ Start with:
 - [`persistence/src/main/java/net/enthusia/staff/persistence/`](https://github.com/wsg138/EnthusiaStaff/tree/main/persistence/src/main/java/net/enthusia/staff/persistence)
 - [`db/migration/`](https://github.com/wsg138/EnthusiaStaff/tree/main/persistence/src/main/resources/db/migration)
 
-Current migration ceiling is **V20**:
+Current migration ceiling is **V31** (with gaps in numbering):
 
 - V17 — website appeal workflow;
 - V18 — Cheat Tester session journal;
 - V19 — Discord moderation persistence/reconciliation;
-- V20 — Discord/Minecraft account linking.
+- V20 — Discord/Minecraft account linking;
+- V21, V24–V27 — vanish game mode, investigation flags, custom-duration drafts, vanish preference and Staff preferences;
+- V28–V30 — Policy v2 persistence, remedy and full-overturn foundations;
+- V31 — Discord investigation state.
 
 When changing durable behavior, trace: domain port → JDBC implementation → transaction boundary → table/constraint/index/migration → integration tests → restart/recovery path.
 
@@ -287,7 +290,7 @@ Ask:
 
 ## Current development boundaries
 
-Open work may currently exist for DiscordSRV console replacement, managed-role parity, expanded Discord evidence/case/alerts, cross-platform moderation and expanded website appeal lifecycle. Those branches are useful review context but are **not** current source-of-truth behavior until merged.
+Console, Discord investigation, managed-role shadow, website appeal lifecycle and private browser actions now have merged paths. Current open work includes broader guided punishment, report delivery, unlink/relink and cross-platform integration. Inspect current main and open diffs separately; never treat draft code as current runtime.
 
 ## See also
 
@@ -299,3 +302,13 @@ Open work may currently exist for DiscordSRV console replacement, managed-role p
 - [[Website and Web API]]
 - [[Build and Testing]]
 - [[Implementation Status]]
+
+## Newer source paths
+
+| Feature | Start here |
+| --- | --- |
+| AI moderation review | [Paper aireview package](https://github.com/wsg138/EnthusiaStaff/tree/main/paper/src/main/java/net/enthusia/staff/paper/aireview), [[AI Moderation Review]] |
+| Discord investigation / console / chat / role sync | [StaffBot source](https://github.com/wsg138/EnthusiaStaff/tree/main/staff-bot/src/main/java/net/enthusia/staff/discordbot), [[Discord Moderation Platform]] |
+| Website account and appeal lifecycle | [Velocity WebsiteApiRouter](https://github.com/wsg138/EnthusiaStaff/blob/main/velocity/src/main/java/net/enthusia/staff/velocity/WebsiteApiRouter.java), [[Website and Web API]] |
+| Policy v2 shadow | [Policy v2 publication and shadow](https://github.com/wsg138/EnthusiaStaff/blob/main/docs/policy-v2-publication-shadow.md), V28–V30 persistence; distinct from authoritative Policy v1 |
+| Investigation flags | [Investigation tools](https://github.com/wsg138/EnthusiaStaff/blob/main/docs/investigation-tools.md), V24; inspect actual merged code/config for current wiring |
