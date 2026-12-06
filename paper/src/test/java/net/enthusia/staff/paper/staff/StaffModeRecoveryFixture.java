@@ -22,6 +22,7 @@ import java.util.UUID;
 import java.util.concurrent.AbstractExecutorService;
 import java.util.concurrent.TimeUnit;
 import java.util.function.BiFunction;
+import java.util.function.Consumer;
 import java.util.logging.Logger;
 import net.enthusia.staff.domain.ports.StaffSessionStore;
 import net.enthusia.staff.domain.staff.StaffSessionSnapshot;
@@ -79,7 +80,7 @@ final class StaffModeRecoveryFixture {
     });
     final Player player = proxy(Player.class, this::playerCall);
     final GlobalRegionScheduler global = proxy(GlobalRegionScheduler.class, (method, args) -> {
-        globalTasks.addLast((Runnable) args[1]);
+        globalTasks.addLast(asRunnable(args[1]));
         return null;
     });
     final PluginManager plugins = proxy(PluginManager.class, (method, args) -> null);
@@ -261,6 +262,24 @@ static final class QueuedWorkers extends AbstractExecutorService {
 
 // Paper/JUnit is not J2EE; the interface's defining loader guarantees proxy visibility.
 @SuppressWarnings("PMD.UseProperClassLoader")
+// Paper's GlobalRegionScheduler takes a Runnable for execute() but a
+// Consumer<ScheduledTask> for runDelayed()/runAtFixedRate(); the production
+// lambdas ignore the ScheduledTask, so adapt consumers to queue as Runnables.
+private static Runnable asRunnable(Object task) {
+    if (task instanceof Runnable runnable) {
+        return runnable;
+    }
+    if (task instanceof Consumer<?> consumer) {
+        return () -> acceptUnchecked(consumer);
+    }
+    throw new AssertionError("unexpected scheduler task: " + task);
+}
+
+@SuppressWarnings("unchecked")
+private static <T> void acceptUnchecked(Consumer<T> consumer) {
+    consumer.accept(null);
+}
+
 private static <T> T proxy(Class<T> type, BiFunction<Method, Object[], Object> call) {
     return type.cast(Proxy.newProxyInstance(type.getClassLoader(), new Class<?>[]{type},
             (instance, method, args) -> call.apply(method, args)));
