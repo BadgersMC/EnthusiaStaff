@@ -1,5 +1,6 @@
 package net.enthusia.staff.persistence;
 
+import java.math.BigDecimal;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -57,13 +58,16 @@ final class JdbcPunishmentDiscordIdentity {
                     return Optional.empty();
                 }
                 String username = row.getString("current_username");
-                String discordId = row.getString("discord_user_id");
+                // discord_user_id is DECIMAL(20,0) UNSIGNED: read it the way every other
+                // reader in this codebase does, never via getString.
+                BigDecimal discord = row.getBigDecimal("discord_user_id");
+                String discordId = discord == null ? null : discord.toBigIntegerExact().toString();
                 return Optional.of(new Identity(
                         safeMinecraftName(username) ? Optional.of(username) : Optional.empty(),
                         safeDiscordId(discordId) ? Optional.of(discordId) : Optional.empty()
                 ));
             }
-        } catch (SQLException ignored) {
+        } catch (SQLException | ArithmeticException ignored) {
             // Identity is optional presentation. Never roll back a punishment because
             // the link projection is temporarily unavailable.
             return Optional.empty();
