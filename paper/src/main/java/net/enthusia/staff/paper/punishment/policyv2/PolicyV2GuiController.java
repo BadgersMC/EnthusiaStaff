@@ -1,5 +1,6 @@
 package net.enthusia.staff.paper.punishment.policyv2;
 
+import net.enthusia.staff.domain.player.PlayerNames;
 import io.papermc.paper.event.player.AsyncChatEvent;
 import java.time.Clock;
 import java.util.Map;
@@ -83,7 +84,7 @@ public final class PolicyV2GuiController implements Listener {
         if (!enabled.getAsBoolean() || target == null || authorizedActor(viewer) == null) {
             return;
         }
-        String targetName = target.currentUsername().orElse(target.playerId().toString());
+        String targetName = PlayerNames.label(target);
         openState(viewer, navigator.start(
                 viewer.getUniqueId(), target.playerId(), targetName, clock.instant()
         ));

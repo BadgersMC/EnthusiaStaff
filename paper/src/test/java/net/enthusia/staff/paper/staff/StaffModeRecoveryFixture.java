@@ -293,8 +293,6 @@ static final class QueuedWorkers extends AbstractExecutorService {
     @Override public boolean awaitTermination(long timeout, TimeUnit unit) { return false; }
 }
 
-// Paper/JUnit is not J2EE; the interface's defining loader guarantees proxy visibility.
-@SuppressWarnings("PMD.UseProperClassLoader")
 // Paper's GlobalRegionScheduler takes a Runnable for execute() but a
 // Consumer<ScheduledTask> for runDelayed()/runAtFixedRate(); the production
 // lambdas ignore the ScheduledTask, so adapt consumers to queue as Runnables.
@@ -313,6 +311,8 @@ private static <T> void acceptUnchecked(Consumer<T> consumer) {
     consumer.accept(null);
 }
 
+// Paper/JUnit is not J2EE; the interface's defining loader guarantees proxy visibility.
+@SuppressWarnings("PMD.UseProperClassLoader")
 private static <T> T proxy(Class<T> type, BiFunction<Method, Object[], Object> call) {
     return type.cast(Proxy.newProxyInstance(type.getClassLoader(), new Class<?>[]{type},
             (instance, method, args) -> call.apply(method, args)));

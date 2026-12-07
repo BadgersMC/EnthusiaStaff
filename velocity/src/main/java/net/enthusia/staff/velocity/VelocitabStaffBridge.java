@@ -141,18 +141,20 @@ final class VelocitabStaffBridge implements AutoCloseable {
     }
 
     int publicOnlineCount() {
+        // One verified generation supplies freshness, membership and the public-hidden set
+        // (vanished plus visible-but-in-staff-mode staff) so a refresh cannot mix generations.
         VerifiedPresence current = verifiedPresence;
-        Set<UUID> vanished = current == null ? Set.of() : current.presence().vanished().keySet();
-        return PublicOnlineCountPolicy.count(fresh(current), current == null ? Set.of() : current.playerIds(), vanished);
+        Set<UUID> hidden = current == null ? Set.of() : current.presence().hiddenFromPublic();
+        return PublicOnlineCountPolicy.count(fresh(current), current == null ? Set.of() : current.playerIds(), hidden);
     }
 
     int localPublicOnlineCount(Player viewer) {
         VerifiedPresence current = verifiedPresence;
-        Set<UUID> vanished = current == null ? Set.of() : current.presence().vanished().keySet();
+        Set<UUID> hidden = current == null ? Set.of() : current.presence().hiddenFromPublic();
         String backend = viewer == null ? null : viewer.getCurrentServer()
                 .map(connection -> connection.getServerInfo().getName())
                 .orElse(null);
-        return LocalPublicOnlineCountPolicy.count(fresh(current), backend, currentBackends(), vanished);
+        return LocalPublicOnlineCountPolicy.count(fresh(current), backend, currentBackends(), hidden);
     }
 
     private Map<UUID, String> currentBackends() {
@@ -189,8 +191,10 @@ final class VelocitabStaffBridge implements AutoCloseable {
             return true;
         }
         VerifiedPresence current = verifiedPresence;
+        // Fresh: hide vanished and staff-mode staff. Stale: only a player verified as ordinary
+        // in the last generation stays listed; everyone else fails closed.
         boolean hidden = fresh(current)
-                ? current.presence().vanished().containsKey(player.get().getUniqueId())
+                ? current.presence().hiddenFromPublic(player.get().getUniqueId())
                 : !verifiedOrdinaryPlayer(current, player.get());
         return hidden || (boolean) integrationType.getMethod("isVanished", String.class).invoke(previous, name);
     }

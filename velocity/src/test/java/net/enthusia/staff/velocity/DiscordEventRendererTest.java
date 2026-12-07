@@ -5,8 +5,11 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.time.Instant;
+import java.util.Optional;
 import java.util.UUID;
 import net.enthusia.staff.domain.discord.DiscordOutboxMessage;
+import net.enthusia.staff.domain.player.PlayerIdentity;
+import net.enthusia.staff.domain.player.PlayerPlatform;
 import org.junit.jupiter.api.Test;
 
 final class DiscordEventRendererTest {
@@ -56,7 +59,7 @@ final class DiscordEventRendererTest {
     }
 
     @Test
-    void punishmentWebhookWithholdsPrivateExplanationWithoutHidingPublicAuditFields() {
+    void punishmentWebhookWithholdsPrivateExplanationAndTechnicalIds() {
         String rendered = renderer.render(message(
                 PUNISHMENTS,
                 "PUNISHMENT_CREATED",
@@ -67,11 +70,14 @@ final class DiscordEventRendererTest {
                         + "\"investigationNotes\":\"should-never-render\"}"
         ));
 
-        assertTrue(rendered.contains("caseId=case-privacy"));
-        assertTrue(rendered.contains("targetId=target-1"));
-        assertTrue(rendered.contains("publicReason=Damaging builds"));
-        assertTrue(rendered.contains("sanctionDetails=BAN (7 days)"));
-        // Internal identifiers are no longer part of the public card.
+        // The public reason and sanction details stay visible in the compact card.
+        assertTrue(rendered.contains("player=Unknown player"));
+        assertTrue(rendered.contains("reason=Damaging builds"));
+        assertTrue(rendered.contains("outcome=Ban (7 days)"));
+        // Internal identifiers are no longer part of the punishment card.
+        assertFalse(rendered.contains("case-privacy"));
+        assertFalse(rendered.contains("target-1"));
+        assertFalse(rendered.contains("griefing"));
         assertFalse(rendered.contains("reasonId="));
         assertFalse(rendered.contains("Private investigation notes"));
         assertFalse(rendered.contains("home IP"));
@@ -80,7 +86,7 @@ final class DiscordEventRendererTest {
     }
 
     @Test
-    void punishmentRenderingLeadsWithPlayerIdentityInCuratedOrder() {
+    void punishmentRenderingLeadsWithPersistedPlayerIdentityInCuratedOrder() {
         String rendered = renderer.render(message(
                 PUNISHMENTS,
                 "PUNISHMENT_CREATED",
@@ -91,17 +97,48 @@ final class DiscordEventRendererTest {
                         + "\"sanctionDetails\":[\"BAN (7 days)\"],\"issuedAt\":\"2026-12-05T00:00:00Z\"}"
         ));
 
-        assertTrue(rendered.contains("targetName=Steve"));
-        assertTrue(rendered.contains("targetDiscordUserId=123456789012345678"));
-        int nameIndex = rendered.indexOf("targetName=");
-        int actionIndex = rendered.indexOf("sanctionTypes=");
-        int reasonIndex = rendered.indexOf("publicReason=");
-        int staffIndex = rendered.indexOf("actorName=");
-        int caseIndex = rendered.indexOf("caseId=");
-        assertTrue(nameIndex >= 0 && nameIndex < actionIndex);
-        assertTrue(actionIndex < reasonIndex);
-        assertTrue(reasonIndex < staffIndex);
-        assertTrue(staffIndex < caseIndex);
+        // The payload's persisted name identifies the player when the directory has no entry.
+        assertTrue(rendered.startsWith("PUNISHMENT_CREATED\nplayer=Steve\n"));
+        assertTrue(rendered.contains("actor=ModMolly (Mod)"));
+        int nameIndex = rendered.indexOf("player=");
+        int reasonIndex = rendered.indexOf("reason=Griefing");
+        int outcomeIndex = rendered.indexOf("outcome=Ban (7 days)");
+        int staffIndex = rendered.indexOf("actor=");
+        assertTrue(nameIndex >= 0 && nameIndex < reasonIndex);
+        assertTrue(reasonIndex < outcomeIndex);
+        assertTrue(outcomeIndex < staffIndex);
+        // The compact card carries no case, target or verified-Discord-link identifiers.
+        assertFalse(rendered.contains("case-9"));
+        assertFalse(rendered.contains("target-9"));
+        assertFalse(rendered.contains("123456789012345678"));
+        assertFalse(rendered.contains("targetDiscordUserId"));
+    }
+
+    @Test
+    void punishmentPrefersCurrentDirectoryNameAndNeverShowsAPersistedUuidAsAName() {
+        UUID id = UUID.fromString("8667ba71-b85a-4004-af54-457a9734eed7");
+        DiscordEventRenderer resolved = new DiscordEventRenderer(key -> key.equals(id.toString())
+                ? Optional.of(identity(id, "Alex", PlayerPlatform.JAVA))
+                : Optional.empty());
+
+        String current = resolved.render(message(PUNISHMENTS, "PUNISHMENT_CREATED",
+                "{\"targetId\":\"" + id + "\",\"targetName\":\"OldAlexName\",\"publicReason\":\"Griefing\"}"));
+        assertTrue(current.contains("player=Alex"));
+        assertFalse(current.contains("OldAlexName"));
+
+        String uuidSnapshot = renderer.render(message(PUNISHMENTS, "PLAYER_FROZEN",
+                "{\"targetId\":\"" + id + "\",\"targetName\":\"" + id + "\",\"reason\":\"Check\"}"));
+        assertTrue(uuidSnapshot.contains("player=Unknown player"));
+        assertFalse(uuidSnapshot.contains(id.toString()));
+    }
+
+    @Test
+    void punishmentIdentifiesAnUnresolvedStaffActorWhenRankIsPresent() {
+        String actorId = "8667ba71-b85a-4004-af54-457a9734eed7";
+        String rendered = renderer.render(message(PUNISHMENTS, "PUNISHMENT_CREATED",
+                "{\"actorName\":\"" + actorId + "\",\"actorRank\":\"ADMIN\"}"));
+        assertTrue(rendered.contains("actor=Unknown player (Admin)"));
+        assertFalse(rendered.contains(actorId));
     }
 
     @Test
@@ -109,14 +146,69 @@ final class DiscordEventRendererTest {
         String rendered = renderer.render(message(
                 PUNISHMENTS,
                 "PUNISHMENT_CREATED",
+                "{\"caseId\":\"case-1\",\"sanctionDetails\":[\"WARNING\",\"KICK\",\"MUTE\",\"BAN\",\"FREEZE\","
+                        + "\"VOICE_MUTE\",\"PUBLIC_MUTE\",\"NETWORK_BAN\",\"NINTH\"],\"reasonId\":{\"raw\":\"secret\"}}"
+        ));
+
+        assertTrue(rendered.contains("outcome=Warning, kick, mute, ban, freeze, voice mute, public mute, network ban"));
+        assertFalse(rendered.contains("ninth"));
+        assertFalse(rendered.contains("case-1"));
+        assertFalse(rendered.contains("secret"));
+
+        // Without details, the sanction type list is the outcome and keeps the same bound.
+        String types = renderer.render(message(
+                PUNISHMENTS,
+                "PUNISHMENT_CREATED",
                 "{\"caseId\":\"case-1\",\"sanctionTypes\":[\"1\",\"2\",\"3\",\"4\",\"5\","
                         + "\"6\",\"7\",\"8\",\"9\"],\"reasonId\":{\"raw\":\"secret\"}}"
         ));
 
-        assertTrue(rendered.contains("caseId=case-1"));
-        assertTrue(rendered.contains("sanctionTypes=1, 2, 3, 4, 5, 6, 7, 8"));
-        assertFalse(rendered.contains(", 9"));
-        assertFalse(rendered.contains("secret"));
+        assertTrue(types.contains("outcome=1, 2, 3, 4, 5, 6, 7, 8"));
+        assertFalse(types.contains(", 9"));
+        assertFalse(types.contains("case-1"));
+        assertFalse(types.contains("secret"));
+    }
+
+    @Test
+    void requestRendersDirectoryNameAndReadableReasonFromLegacyPayload() {
+        UUID id = UUID.fromString("8667ba71-b85a-4004-af54-457a9734eed7");
+        DiscordEventRenderer resolved = new DiscordEventRenderer(key -> key.equals(id.toString())
+                ? Optional.of(identity(id, "Alex", PlayerPlatform.JAVA))
+                : Optional.empty());
+        String payload = "{\"targetId\":\"" + id + "\",\"reasonId\":\"identity.inappropriate-profile\","
+                + "\"requestId\":\"private-request\",\"actorName\":\"Moderator\",\"actorRank\":\"ADMIN\"}";
+
+        String rendered = resolved.render(message(PUNISHMENTS, "PUNISHMENT_REQUEST_EXPIRED", payload));
+
+        assertTrue(rendered.contains("player=Alex"));
+        assertTrue(rendered.contains("reason=Inappropriate Profile"));
+        assertTrue(rendered.contains("actor=Moderator (Admin)"));
+        assertTrue(rendered.contains("avatarId=8667ba71b85a4004af54457a9734eed7"));
+        assertFalse(rendered.contains("private-request"));
+        assertFalse(rendered.contains(id.toString()));
+    }
+
+    @Test
+    void unavailableOrNonJavaProfilesStillRenderWithoutGuessedAvatars() {
+        UUID id = UUID.fromString("8667ba71-b85a-4004-af54-457a9734eed7");
+        String payload = "{\"subjectId\":\"" + id + "\",\"publicReason\":\"Readable policy label\"}";
+        DiscordOutboxMessage event = message(PUNISHMENTS, "SANCTION_CHANGED", payload);
+        DiscordEventRenderer bedrock = new DiscordEventRenderer(
+                ignored -> Optional.of(identity(id, ".BedrockPlayer", PlayerPlatform.BEDROCK))
+        );
+        DiscordEventRenderer unavailable = new DiscordEventRenderer(ignored -> {
+            throw new IllegalStateException("directory unavailable");
+        });
+
+        String resolved = bedrock.render(event);
+        assertTrue(resolved.contains("player=.BedrockPlayer"));
+        assertTrue(resolved.contains("reason=Readable policy label"));
+        assertFalse(resolved.contains("avatarId="));
+        assertTrue(unavailable.render(event).contains("player=Unknown player"));
+    }
+
+    private static PlayerIdentity identity(UUID id, String name, PlayerPlatform platform) {
+        return new PlayerIdentity(id, Optional.of(name), platform, Instant.EPOCH, Instant.EPOCH);
     }
 
     @Test
@@ -125,12 +217,13 @@ final class DiscordEventRendererTest {
                 + "\"sourcePlayerId\":\"private-source\",\"sourceSanctionId\":\"private-sanction\","
                 + "\"relationshipState\":\"CONFIRMED_ALT\"}";
         String punishment = renderer.render(message(PUNISHMENTS, "SANCTION_INHERITED", payload));
-        assertTrue(punishment.contains("caseId=case-1"));
+        assertFalse(punishment.contains("case-1"));
         assertFalse(punishment.contains("private-source"));
         assertFalse(punishment.contains("private-sanction"));
         assertFalse(punishment.contains("relationshipState"));
         String alert = renderer.render(message(ALERTS, "ALT_EVASION_REVIEW", payload));
-        assertTrue(alert.contains("sourcePlayerId=private-source"));
+        assertTrue(alert.contains("sourcePlayerName=Unknown player"));
+        assertFalse(alert.contains("private-source"));
         assertTrue(alert.contains("relationshipState=CONFIRMED_ALT"));
     }
 
@@ -147,6 +240,21 @@ final class DiscordEventRendererTest {
     }
 
     @Test
+    void alertAndStaffLogShowNamesWithoutPlayerIdentifiers() {
+        UUID id = UUID.fromString("8667ba71-b85a-4004-af54-457a9734eed7");
+        DiscordEventRenderer resolved = new DiscordEventRenderer(key -> Optional.of(
+                identity(id, "Alex", PlayerPlatform.JAVA)));
+        String payload = "{\"targetId\":\"" + id + "\",\"staffId\":\"" + id + "\","
+                + "\"actorId\":\"" + id + "\"}";
+
+        for (String destination : new String[]{ALERTS, STAFF_LOGS}) {
+            String rendered = resolved.render(message(destination, "ALT_EVASION_REVIEW", payload));
+            assertTrue(rendered.contains("targetName=Alex"));
+            assertFalse(rendered.contains(id.toString()));
+        }
+    }
+
+    @Test
     void altReviewAlertShowsEvidenceCategoryWithoutRawNetworkAddress() {
         String rendered = renderer.render(message(
                 ALERTS, "ALT_EVASION_REVIEW",
@@ -155,7 +263,8 @@ final class DiscordEventRendererTest {
                         + "\"confidencePolicyGrade\":0.25,\"trigger\":\"JOIN\","
                         + "\"rawIp\":\"private-address\",\"caseId\":\"case-7\"}"
         ));
-        assertTrue(rendered.contains("relatedPlayerId=sanctioned"));
+        assertTrue(rendered.contains("relatedPlayerName=Unknown player"));
+        assertFalse(rendered.contains("relatedPlayerId="));
         assertTrue(rendered.contains("trigger=JOIN"));
         assertTrue(rendered.contains("confidencePolicyGrade=0.25"));
         assertFalse(rendered.contains("private-address"));
@@ -187,8 +296,9 @@ final class DiscordEventRendererTest {
                 "{\"reason\":\"" + reason + "\"}"
         ));
 
-        assertTrue(rendered.endsWith("…"));
-        assertFalse(Character.isHighSurrogate(rendered.charAt(rendered.length() - 2)));
+        String reasonField = rendered.lines().filter(line -> line.startsWith("reason=")).findFirst().orElseThrow();
+        assertTrue(reasonField.endsWith("…"));
+        assertFalse(Character.isHighSurrogate(reasonField.charAt(reasonField.length() - 2)));
     }
 
     @Test

@@ -17,6 +17,8 @@ import net.enthusia.staff.domain.auth.Actor;
 import net.enthusia.staff.domain.casefile.CaseReview;
 import net.enthusia.staff.domain.escalation.PunishmentStep;
 import net.enthusia.staff.domain.escalation.ReasonPolicy;
+import net.enthusia.staff.domain.player.PlayerIdentity;
+import net.enthusia.staff.domain.player.PlayerNames;
 import net.enthusia.staff.domain.history.ModerationHistoryEntry;
 import net.enthusia.staff.domain.sanction.ActiveSanction;
 import net.enthusia.staff.domain.sanction.SanctionLength;
@@ -404,7 +406,6 @@ final class PunishmentGuiRenderer {
         lore.add(booleanLine("Online", online));
         lore.add(Component.text("Last seen: " + formatInstant(state.target().lastSeenAt(), state.overview()),
                 NamedTextColor.GRAY));
-        lore.add(Component.text("ID: " + state.target().playerId(), NamedTextColor.DARK_GRAY));
         return playerHead(
                 state.target().playerId(),
                 targetName(state.target()),
@@ -770,7 +771,6 @@ final class PunishmentGuiRenderer {
                     NamedTextColor.WHITE,
                     List.of(
                             booleanLine("Online", true),
-                            Component.text(target.getUniqueId().toString(), NamedTextColor.DARK_GRAY),
                             Component.text("Click to open punishment categories.", NamedTextColor.YELLOW)
                     )
             ));
@@ -1025,8 +1025,8 @@ final class PunishmentGuiRenderer {
         return duration.toString();
     }
 
-    private static String targetName(net.enthusia.staff.domain.player.PlayerIdentity target) {
-        return target.currentUsername().orElse(target.playerId().toString());
+    private static String targetName(PlayerIdentity target) {
+        return PlayerNames.label(target);
     }
 
     private static String formatInstant(Instant instant, PunishmentGuiOverview overview) {

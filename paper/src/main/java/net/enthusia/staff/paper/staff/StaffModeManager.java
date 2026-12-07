@@ -1,6 +1,7 @@
 package net.enthusia.staff.paper.staff;
 
 import net.enthusia.staff.paper.presentation.StaffMessageStyle;
+import net.enthusia.staff.paper.presentation.FrontierStaffPresentation;
 import java.time.Clock;
 import java.time.Instant;
 import java.util.List;
@@ -97,6 +98,7 @@ public final class StaffModeManager implements Listener {
     private final AtomicBoolean rankReconciliationStarted = new AtomicBoolean();
     private volatile Consumer<UUID> exitListener = ignored -> {
     };
+    private volatile Consumer<UUID> presenceListener = ignored -> { };
     private volatile Consumer<StaffSessionSnapshot> activeSessionListener = ignored -> {
     };
     private volatile Consumer<UUID> gameModeTransitionGuardBegin = ignored -> {
@@ -201,6 +203,10 @@ public final class StaffModeManager implements Listener {
      */
     public StaffRank sessionRank(UUID playerId) {
         return playerId == null ? null : ranks.get(playerId);
+    }
+
+    public void setPresenceListener(Consumer<UUID> listener) {
+        presenceListener = java.util.Objects.requireNonNull(listener);
     }
 
     public CombatStatusAdapter combat() {
@@ -545,6 +551,7 @@ public final class StaffModeManager implements Listener {
             // recovery of an existing detached or closing session.
             // PREPARE is only a fast-path hint. The source detach may still be committing,
             // so use durable recovery/rebind instead of a one-shot new Staff entry.
+            // Rank loss still needs durable recovery to retire an eligible detached lease.
             recover(playerId, rank);
             return;
         }
@@ -1081,6 +1088,11 @@ public final class StaffModeManager implements Listener {
         }
         pendingLocalSessions.remove(playerId, session);
         handoffGaps.remove(playerId);
+        try {
+            presenceListener.accept(playerId);
+        } catch (RuntimeException exception) {
+            plugin.getLogger().log(Level.WARNING, "Staff presence callback failed", exception);
+        }
         try {
             activeSessionListener.accept(session);
         } catch (RuntimeException exception) {
@@ -1882,6 +1894,7 @@ public final class StaffModeManager implements Listener {
             applyStaffState(player, liveRank, true);
             ranks.put(playerId, liveRank);
             transitions.remove(playerId);
+            presenceListener.accept(playerId);
             player.sendMessage(StaffMessageStyle.style(Component.text("Your active staff-mode profile was updated for your current rank.")));
         } catch (RuntimeException exception) {
             plugin.getLogger().log(Level.SEVERE, "Staff rank profile reconciliation failed", exception);
@@ -2151,6 +2164,11 @@ public final class StaffModeManager implements Listener {
         pendingLocalSessions.remove(playerId);
         ranks.remove(playerId);
         toolSessions.remove(playerId);
+        try {
+            presenceListener.accept(playerId);
+        } catch (RuntimeException exception) {
+            plugin.getLogger().log(Level.WARNING, "Staff presence callback failed", exception);
+        }
     }
 
     private void applyStaffState(Player player, StaffRank rank, boolean preserveAllowedGameMode) {
@@ -2335,18 +2353,27 @@ public final class StaffModeManager implements Listener {
 
     private void sendInventoryEntryMessage(Player player) {
         boolean enabled = toolInventoryEnabled(player.getUniqueId());
+        boolean frontier = FrontierStaffPresentation.appliesTo(serverId);
         Component message = Component.text(
                         enabled
                                 ? "You have entered Staff Mode with the Staff inventory. "
                                 : "You have entered Staff Mode with an empty inventory. ",
-                        enabled ? NamedTextColor.GREEN : NamedTextColor.GRAY
+                        frontier ? FrontierStaffPresentation.PARCHMENT
+                                : enabled ? NamedTextColor.GREEN : NamedTextColor.GRAY
                 )
-                .append(Component.text("[Toggle inventory]", NamedTextColor.AQUA)
+                .append(Component.text("[Toggle inventory]", frontier
+                                ? FrontierStaffPresentation.GOLD : NamedTextColor.AQUA)
                         .clickEvent(ClickEvent.runCommand("/staff inventory"))
                         .hoverEvent(HoverEvent.showText(Component.text(
                                 enabled ? "Use an empty Staff inventory" : "Restore the Staff tools inventory"
                         ))));
-        player.sendMessage(message);
+        player.sendMessage(staffModeNotice(message));
+    }
+
+    private Component staffModeNotice(Component message) {
+        return FrontierStaffPresentation.appliesTo(serverId)
+                ? FrontierStaffPresentation.notice("Staff Mode", message)
+                : message;
     }
 
     private ItemStack item(UUID playerId, String toolSession, StaffToolDefinition tool) {
@@ -2448,7 +2475,7 @@ public final class StaffModeManager implements Listener {
     }
 
     private void message(UUID playerId, String message) {
-        onEntity(playerId, player -> player.sendMessage(StaffMessageStyle.style(Component.text(message))));
+        onEntity(playerId, player -> player.sendMessage(staffModeNotice(StaffMessageStyle.style(Component.text(message)))));
     }
 
     private void safeMessage(UUID playerId, String message) {

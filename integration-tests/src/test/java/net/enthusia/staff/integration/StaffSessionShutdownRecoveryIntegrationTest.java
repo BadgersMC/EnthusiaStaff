@@ -78,7 +78,6 @@ class StaffSessionShutdownRecoveryIntegrationTest extends PunishmentRequestMaria
         return runtime.staffSessionStore().begin(staffId, OTHER_SERVER, 1, checksum, bytes, NOW);
     }
 
-
     @Test
     void exactDetachedRetirementClosesWithoutRebindingOrReplacingSnapshot() throws Exception {
         try (MariaDbRuntime runtime = MariaDb.initialize(databaseConfig())) {

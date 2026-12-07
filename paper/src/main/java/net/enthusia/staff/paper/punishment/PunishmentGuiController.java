@@ -35,6 +35,7 @@ import net.enthusia.staff.domain.escalation.ReasonPolicy;
 import net.enthusia.staff.domain.history.HistoryQueryOptions;
 import net.enthusia.staff.domain.history.ModerationHistoryPage;
 import net.enthusia.staff.domain.player.PlayerIdentity;
+import net.enthusia.staff.domain.player.PlayerNames;
 import net.enthusia.staff.domain.ports.CaseReviewStore;
 import net.enthusia.staff.domain.ports.ModerationHistoryStore;
 import net.enthusia.staff.domain.ports.PlayerDirectory;
@@ -915,7 +916,7 @@ public final class PunishmentGuiController implements Listener {
             if (!applied.accepted().replayed() && state.assessment().isPresent()) {
                 PunishmentAssessment assessment = state.assessment().orElseThrow();
                 PunishmentPublicAnnouncement.publish(plugin, state.draft().visibility(), false,
-                        state.target().currentUsername().orElse(state.target().playerId().toString()),
+                        PlayerNames.label(state.target()),
                         assessment.sanctions(), assessment.policy().publicReason());
             }
             return;
@@ -1236,7 +1237,7 @@ public final class PunishmentGuiController implements Listener {
     }
 
     private static String targetName(PlayerIdentity target) {
-        return target.currentUsername().orElse(target.playerId().toString());
+        return PlayerNames.label(target);
     }
 
     public record Dependencies(

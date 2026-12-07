@@ -68,6 +68,7 @@ import net.enthusia.staff.domain.ports.DiscordOutboxStore;
 import net.enthusia.staff.domain.ports.EconomyJournalStore;
 import net.enthusia.staff.domain.ports.FreezeStore;
 import net.enthusia.staff.domain.ports.InventoryJournalStore;
+import net.enthusia.staff.domain.player.PlayerNames;
 import net.enthusia.staff.domain.ports.NetworkIdentityStore;
 import net.enthusia.staff.domain.ports.NetworkOutboxStore;
 import net.enthusia.staff.domain.ports.PlayerDirectory;
@@ -468,7 +469,7 @@ public final class EnthusiaStaffVelocityPlugin {
     private void initializeStorageResources(VelocityConfiguration loaded, MariaDbRuntime runtime) {
         initializeNetworkIdentity(loaded, runtime.networkIdentityStore());
         initializeChannel(loaded, runtime.networkOutboxStore());
-        initializeDiscord(loaded, runtime.discordOutboxStore());
+        initializeDiscord(loaded, runtime.discordOutboxStore(), runtime.playerDirectory());
         initializeWebsiteApi(loaded, runtime);
     }
 
@@ -968,7 +969,9 @@ public final class EnthusiaStaffVelocityPlugin {
         );
     }
 
-    private void initializeDiscord(VelocityConfiguration loaded, DiscordOutboxStore store) {
+    private void initializeDiscord(
+            VelocityConfiguration loaded, DiscordOutboxStore store, PlayerDirectory players
+    ) {
         if (!loaded.discordEnabled()) {
             logger.warn("Discord outbox delivery is disabled; events remain durable in MariaDB");
             return;
@@ -984,7 +987,8 @@ public final class EnthusiaStaffVelocityPlugin {
                 loaded.discordMaximumAttempts(),
                 loaded.discordFailureThreshold(),
                 Duration.ofSeconds(loaded.discordCircuitOpenSeconds()),
-                Duration.ofMillis(loaded.discordRequestTimeoutMillis())
+                Duration.ofMillis(loaded.discordRequestTimeoutMillis()),
+                players
         );
         worker.start();
         discordOutboxWorker = worker;
@@ -1241,7 +1245,7 @@ public final class EnthusiaStaffVelocityPlugin {
                 ActiveSanction sanction = sanctions.getFirst();
                 event.setResult(ResultedEvent.ComponentResult.denied(
                         VelocityPunishmentDisconnectRenderer.render(
-                                sanction, now, appealsUrl(), appealCode(sanction)
+                                sanction, event.getPlayer().getUsername(), now, appealsUrl(), appealCode(sanction)
                         )
                 ));
             }
@@ -1351,14 +1355,7 @@ public final class EnthusiaStaffVelocityPlugin {
             return;
         }
         if (event.getPreviousServer() == null) {
-            // Asset recovery owns the first hop. Do not let a separate Staff Mode
-            // reconnect redirect override a backend selected for durable asset recovery.
-            if (!selectedServerName(event).equalsIgnoreCase(
-                    event.getOriginalServer().getServerInfo().getName()
-            )) {
-                return;
-            }
-            enforceStaffReconnectOwnership(event);
+            // Initial asset routing invokes Staff reconnect only when no asset owns admission.
             return;
         }
         enforceModerationSwitchSafety(event);
@@ -1477,7 +1474,11 @@ public final class EnthusiaStaffVelocityPlugin {
         }
 
         Optional<String> owner = inventoryOwner.isPresent() ? inventoryOwner : economyOwner;
-        if (owner.isEmpty() || owner.orElseThrow().equalsIgnoreCase(requested)) {
+        if (owner.isEmpty()) {
+            enforceStaffReconnectOwnership(event);
+            return true;
+        }
+        if (owner.orElseThrow().equalsIgnoreCase(requested)) {
             return true;
         }
 
@@ -1536,6 +1537,9 @@ public final class EnthusiaStaffVelocityPlugin {
                     required,
                     requested
             );
+            if (remainingOwner.isEmpty()) {
+                enforceStaffReconnectOwnership(event);
+            }
             return true;
         }
 
@@ -1891,13 +1895,6 @@ public final class EnthusiaStaffVelocityPlugin {
         }
     }
 
-    private static String selectedServerName(ServerPreConnectEvent event) {
-        return event.getResult().getServer()
-                .orElse(event.getOriginalServer())
-                .getServerInfo()
-                .getName();
-    }
-
     private void denyServerSwitch(ServerPreConnectEvent event, String message) {
         event.setResult(ServerPreConnectEvent.ServerResult.denied());
         Component styled = VelocityMessageStyle.style(Component.text(message));
@@ -2131,7 +2128,9 @@ public final class EnthusiaStaffVelocityPlugin {
                         linkedAccounts.orElseGet(List::of),
                         linkedAccounts.isPresent(),
                         relationships,
-                        relatedPlayerNames(directory, relationships)
+                        // Per-response, bounded, identity-checked lookups on the alt worker;
+                        // resolves both network relationships and unnamed verified links.
+                        new PlayerNames(directory)
                 ).forEach(source::sendMessage);
             });
         }
@@ -2140,20 +2139,6 @@ public final class EnthusiaStaffVelocityPlugin {
         public boolean hasPermission(Invocation invocation) {
             return invocation.source().hasPermission("enthusiastaff.alts.view");
         }
-    }
-
-    /** Resolves display names for alt-related accounts; unknown accounts stay absent so the presentation falls back to the UUID. */
-    private Map<UUID, String> relatedPlayerNames(
-            net.enthusia.staff.domain.ports.PlayerDirectory directory,
-            List<AltRelationshipSummary> relationships
-    ) {
-        Map<UUID, String> names = new java.util.HashMap<>();
-        for (AltRelationshipSummary relationship : relationships) {
-            directory.find(relationship.otherPlayerId().toString())
-                    .flatMap(net.enthusia.staff.domain.player.PlayerIdentity::currentUsername)
-                    .ifPresent(name -> names.put(relationship.otherPlayerId(), name));
-        }
-        return Map.copyOf(names);
     }
 
     private Optional<List<CurrentLinkedMinecraftAccount>> currentLinkedAccounts(UUID playerId) {

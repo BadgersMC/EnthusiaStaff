@@ -3,6 +3,7 @@ package net.enthusia.staff.paper.report;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
+import java.util.function.Function;
 import net.enthusia.staff.domain.report.ReportAction;
 import net.enthusia.staff.domain.report.ReportDetails;
 import net.enthusia.staff.domain.report.ReportQueue;
@@ -25,6 +26,14 @@ final class ReportGuiRenderer {
     private static final String QUEUE_KEY_PREFIX = "queue-";
 
     Inventory render(ReportGuiState state, ReportGuiConfiguration configuration) {
+        return render(state, configuration, ReportGuiRenderer::displayName);
+    }
+
+    Inventory render(
+            ReportGuiState state,
+            ReportGuiConfiguration configuration,
+            Function<UUID, String> names
+    ) {
         ReportGuiHolder holder = new ReportGuiHolder(state, configuration);
         Inventory inventory = Bukkit.createInventory(
                 holder,
@@ -34,9 +43,9 @@ final class ReportGuiRenderer {
         holder.attach(inventory);
         fillControls(inventory, configuration);
         if (state instanceof ReportGuiState.Queue queue) {
-            renderQueue(inventory, queue, configuration);
+            renderQueue(inventory, queue, configuration, names);
         } else if (state instanceof ReportGuiState.Detail detail) {
-            renderDetail(inventory, detail, configuration);
+            renderDetail(inventory, detail, configuration, names);
         } else if (state instanceof ReportGuiState.Review review) {
             renderReview(inventory, review, configuration);
         }
@@ -46,11 +55,12 @@ final class ReportGuiRenderer {
     private static void renderQueue(
             Inventory inventory,
             ReportGuiState.Queue state,
-            ReportGuiConfiguration configuration
+            ReportGuiConfiguration configuration,
+            Function<UUID, String> names
     ) {
         int pageSize = configuration.pageSize();
         int offset = state.queuePage() * pageSize;
-        renderQueueEntries(inventory, state, configuration, pageSize, offset);
+        renderQueueEntries(inventory, state, configuration, pageSize, offset, names);
         renderQueueControls(inventory, state.queue(), configuration);
         renderQueueNavigation(inventory, state, configuration, pageSize);
     }
@@ -60,7 +70,8 @@ final class ReportGuiRenderer {
             ReportGuiState.Queue state,
             ReportGuiConfiguration configuration,
             int pageSize,
-            int offset
+            int offset,
+            Function<UUID, String> names
     ) {
         for (int index = 0; index < pageSize && offset + index < state.reports().size(); index++) {
             ReportSummary summary = state.reports().get(offset + index);
@@ -68,10 +79,10 @@ final class ReportGuiRenderer {
                     stateMaterial(summary.state(), configuration),
                     net.enthusia.staff.domain.report.ReportReasonLabel.display(summary.reasonId()),
                     List.of(
-                            Component.text("Target: " + displayName(summary.targetId()), NamedTextColor.WHITE),
-                            Component.text("Reporter: " + displayName(summary.reporterId()), NamedTextColor.GRAY),
+                            Component.text("Target: " + names.apply(summary.targetId()), NamedTextColor.WHITE),
+                            Component.text("Reporter: " + names.apply(summary.reporterId()), NamedTextColor.GRAY),
                             Component.text("State: " + summary.state(), NamedTextColor.GRAY),
-                            Component.text("Assigned: " + summary.assignedTo().map(ReportGuiRenderer::displayName).orElse("none"),
+                            Component.text("Assigned: " + summary.assignedTo().map(names).orElse("none"),
                                     NamedTextColor.GRAY),
                             Component.text("Server: " + summary.serverId(), NamedTextColor.DARK_GRAY),
                             Component.text("Updated: " + summary.updatedAt(), NamedTextColor.DARK_GRAY),
@@ -124,12 +135,13 @@ final class ReportGuiRenderer {
     private static void renderDetail(
             Inventory inventory,
             ReportGuiState.Detail state,
-            ReportGuiConfiguration configuration
+            ReportGuiConfiguration configuration,
+            Function<UUID, String> names
     ) {
         ReportDetails details = state.details();
         ReportSummary summary = details.summary();
-        renderDetailHeader(inventory, summary, configuration);
-        renderDetailIdentity(inventory, details, configuration);
+        renderDetailHeader(inventory, summary, configuration, names);
+        renderDetailIdentity(inventory, details, configuration, names);
         renderDetailEvidence(inventory, details, configuration);
         renderQueueControls(inventory, state.queue(), configuration);
         renderDetailNavigation(inventory, configuration);
@@ -139,15 +151,16 @@ final class ReportGuiRenderer {
     private static void renderDetailHeader(
             Inventory inventory,
             ReportSummary summary,
-            ReportGuiConfiguration configuration
+            ReportGuiConfiguration configuration,
+            Function<UUID, String> names
     ) {
         inventory.setItem(configuration.slot("detail-header"), item(
                 stateMaterial(summary.state(), configuration),
                 "Report " + shortId(summary.reportId()),
                 List.of(
                         Component.text(net.enthusia.staff.domain.report.ReportReasonLabel.display(summary.reasonId()), NamedTextColor.WHITE),
-                        Component.text("Reporter: " + displayName(summary.reporterId()), NamedTextColor.GRAY),
-                        Component.text("Target: " + displayName(summary.targetId()), NamedTextColor.WHITE),
+                        Component.text("Reporter: " + names.apply(summary.reporterId()), NamedTextColor.GRAY),
+                        Component.text("Target: " + names.apply(summary.targetId()), NamedTextColor.WHITE),
                         Component.text("Report ID: " + summary.reportId(), NamedTextColor.DARK_GRAY),
                         Component.text("State: " + summary.state(), NamedTextColor.GRAY),
                         Component.text("Revision: " + summary.revision(), NamedTextColor.DARK_GRAY),
@@ -160,14 +173,15 @@ final class ReportGuiRenderer {
     private static void renderDetailIdentity(
             Inventory inventory,
             ReportDetails details,
-            ReportGuiConfiguration configuration
+            ReportGuiConfiguration configuration,
+            Function<UUID, String> names
     ) {
         ReportSummary summary = details.summary();
         inventory.setItem(configuration.slot("detail-reporter"), item(
                 configuration.material("reporter"),
                 configuration.message("reporter"),
                 List.of(
-                        Component.text("Username: " + displayName(summary.reporterId()), NamedTextColor.WHITE),
+                        Component.text("Username: " + names.apply(summary.reporterId()), NamedTextColor.WHITE),
                         Component.text("Private staff-only report", NamedTextColor.DARK_GRAY)
                 )
         ));
@@ -175,7 +189,7 @@ final class ReportGuiRenderer {
                 configuration.material("target"),
                 configuration.message("target"),
                 List.of(
-                        Component.text("Username: " + displayName(summary.targetId()), NamedTextColor.WHITE),
+                        Component.text("Username: " + names.apply(summary.targetId()), NamedTextColor.WHITE),
                         Component.text("Identity verified internally", NamedTextColor.DARK_GRAY)
                 )
         ));

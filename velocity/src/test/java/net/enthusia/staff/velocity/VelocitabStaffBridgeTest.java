@@ -106,6 +106,36 @@ class VelocitabStaffBridgeTest {
         bridge.close();
     }
 
+    @Test
+    void freshStaffModeWithoutVanishIsPublicHiddenWhileStaleOrdinaryEntriesSurvive()
+            throws ReflectiveOperationException {
+        UUID ordinaryId = UUID.randomUUID();
+        UUID staffModeId = UUID.randomUUID();
+        UUID founderId = UUID.randomUUID();
+        Player ordinary = player(ordinaryId, ORDINARY, NO_STAFF_RANK, SMP_SERVER);
+        Player staffMode = player(staffModeId, STAFF, MOD_RANK, SMP_SERVER);
+        Player founder = player(founderId, "Founder", FOUNDER_RANK, SMP_SERVER);
+        FakeApi api = new FakeApi();
+        VelocitabStaffBridge bridge = bridge(api, List.of(ordinary, staffMode, founder));
+        StaffTabPresence snapshot = new StaffTabPresence(Map.of(), Set.of(staffModeId));
+        Map<UUID, StaffRank> ranks = Map.of(staffModeId, StaffRank.MOD, founderId, StaffRank.FOUNDER);
+        Set<UUID> players = Set.of(ordinaryId, staffModeId, founderId);
+
+        setPresence(bridge, snapshot, ranks, players, System.nanoTime());
+        assertTrue(api.integration.isVanished(STAFF), "staff mode without vanish stays out of public TAB");
+        assertFalse(api.integration.canSee(ORDINARY, STAFF));
+        assertTrue(api.integration.canSee("Founder", STAFF), "authorized staff still see staff-mode members");
+        assertFalse(api.integration.isVanished(ORDINARY));
+        assertEquals(2, bridge.publicOnlineCount());
+        assertEquals(2, bridge.localPublicOnlineCount(ordinary));
+
+        seedPresence(bridge, snapshot, ranks, players);
+        assertFalse(api.integration.isVanished(ORDINARY), "stale presence keeps verified ordinary TAB entries");
+        assertTrue(api.integration.isVanished(STAFF));
+        assertFalse(api.integration.canSee("Founder", STAFF), "stale staff visibility remains closed");
+        bridge.close();
+    }
+
     private static void seedPresence(VelocitabStaffBridge bridge, StaffTabPresence snapshot,
             Map<UUID, StaffRank> ranks, Set<UUID> players) throws ReflectiveOperationException {
         setPresence(bridge, snapshot, ranks, players,
